@@ -10,7 +10,7 @@
 
 - 配信 URL: `https://kim-xps12.github.io/b-sky-lab/`
 - リポジトリ: `kim-xps12/b-sky-lab`（本リポジトリ）
-- ブランチ: `gh-pages`（本番，GitHub Pages 配信元）
+- ブランチ: `main`（本番ソース．GitHub Actions がビルドして GitHub Pages に artifact デプロイ）
 - 言語: 日本語主体 + 英語の補助（タイトル・ラベル）
 
 ---
@@ -69,7 +69,7 @@ Jekyll 時代の遺物（`_config.yml` `Gemfile` `_layouts/` `_includes/` `_sass
 │   │   └── 404.astro
 │   └── styles/
 │       └── global.css
-├── dist/                    # astro build 成果物（コミット対象）
+├── dist/                    # astro build 成果物（.gitignore で除外．CI のみで生成）
 └── _posts/ _layouts/ _includes/ _sass/ _data/ _tools/  # Jekyll 時代の遺物
 ```
 
@@ -95,8 +95,10 @@ npm run preview      # dist/ をローカル配信して確認
 
 ### デプロイ
 
-- `gh-pages` ブランチへの push で GitHub Actions がビルド＆配信
-- Actions 設定は `.github/workflows/` 配下（未確認なら整備）
+- `main` ブランチへの push で GitHub Actions（`.github/workflows/deploy.yml`）が自動起動
+- CI 内で `npm ci && npm run build` し，`dist/` を `actions/upload-pages-artifact` → `actions/deploy-pages` で GitHub Pages に配信（artifact 方式）
+- GitHub リポ側の **Settings → Pages → Source は "GitHub Actions"** が前提（branch デプロイ方式に戻さない）
+- 旧 `gh-pages` ブランチは Jekyll 時代の遺物．移行完了後に削除する運用
 - Public リポジトリで運用するため追加コスト 0
 
 ---
