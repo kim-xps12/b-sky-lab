@@ -1,14 +1,8 @@
 The MIT License (MIT)
 
-copyright (c) 2021 kim-xps12 (B-SKY Lab)
+Copyright (c) 2021-2026 kim-xps12 (B-SKY Lab / Yutaro KIMURA)
 
-上記のコピーライトは、ブログ記事および著者が改変した設定等にのみ適用され、利用しているjekyllテーマに対し権利を主張するものではありません。
-
-本ブログにソースコードは、そのほとんどがLijia Yu氏によって製作されたjekyllテーマ「Freshman21」を利用しています。
-したがって、著者自身が改変・追記した箇所もLijia Yuの設定したMITライセンスを同様に課します。
-以下にFreshman21に掲載されたコピーライトおよびライセンス条文を示します。
-
-Copyright (c) 2014 Lijia Yu
+本ライセンスは，本リポジトリに含まれるソースコード（Astro コンポーネント・スクリプト・設定ファイル等）および著者が執筆したブログ記事・ポートフォリオ記事等のコンテンツに適用されます．`node_modules/` 配下の依存パッケージ（Astro，Tailwind CSS 等）はそれぞれの配布元が定めるライセンスに従います．
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -27,4 +21,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
