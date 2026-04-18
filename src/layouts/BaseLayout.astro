@@ -12,10 +12,12 @@ interface Props {
   ogType?: 'website' | 'article';
 }
 
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const {
   title = 'B-SKY Lab',
   description = 'B-SKY Lab — ロボティクスエンジニアのポートフォリオ & 技術ブログ',
-  ogImage = '/b-sky-lab/images/icon_mini.jpg',
+  ogImage = `${base}/images/icon_mini.jpg`,
   ogType = 'website',
 } = Astro.props;
 
@@ -32,7 +34,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <title>{siteTitle}</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/png" href="/b-sky-lab/favicon.png" />
+    <link rel="icon" type="image/png" href={`${base}/favicon.png`} />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
