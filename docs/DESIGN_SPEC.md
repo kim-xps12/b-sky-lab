@@ -439,7 +439,7 @@ PortfolioCard を薄く包むだけのラッパ。トップページの最新3�
 | アバター | 160px 角、`radius.full`（**本書で唯一許される `rounded-full`**）。`border 1px ink.900`、影なし |
 | アバター下メタ | `font.mono` `text.xs` `uppercase` `tracking-[0.14em]` で `ROBOTICS ENGINEER` `FREELANCE` `TOKYO, JP` を3行に縦並び |
 | 氏名 | `font.sans` 700 `text.3xl` 色 `ink.900`。右カラムの先頭 |
-| 氏名サブ | `font.mono` `text.sm` 色 `ink.500`。`YUTARO KIMURA / B-SKY LAB` |
+| 氏名サブ | `font.mono` `text.sm` 色 `ink.500`。`Yutaro KIMURA / B-SKY Lab` |
 | 自己紹介本文 | `font.sans` `text.base` 色 `ink.900`、最大幅 640px |
 | Skills | ラベル `SKILLS` を等幅で上に置く。値は平文のスラッシュ区切り。`Robotics / Embedded / PCB Design / ROS / M5Stack / C, C++, Python / CAD / 3D Printing / Servo Control`。**ピル形状は禁止**（§3） |
 
