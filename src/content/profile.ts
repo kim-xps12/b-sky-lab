@@ -7,33 +7,23 @@ export type TimelineEvent = {
 
 export const events: TimelineEvent[] = [
   {
-    year: '2018',
-    title: '大学でロボティクスを専攻',
-    description: 'ロボット工学・制御工学を学び、研究室で移動ロボットの制御に携わる',
+    year: '2013',
+    title: '高専ロボコン',
+    description: 'ロボットを作る一通りの基礎に触れる．',
   },
   {
     year: '2020',
-    title: '組込みエンジニアとして就職',
-    description: 'ロボット関連企業で組込みソフトウェア開発に従事',
+    title: '大学でロボティクスを専攻',
+    description: '主に自律移動ロボットやヘビ型ロボットの制御に関する研究へ従事．',
   },
   {
-    year: '2021',
-    title: 'B-SKY Lab 活動開始',
-    description: '個人でのロボット制作・技術発信をスタート。ブログ・SNSでの情報共有を開始',
-  },
-  {
-    year: '2022',
-    title: 'Maker Faire Tokyo 出展',
-    description: 'ヘビ型ロボットなどの自作ロボットを出展、多くの来場者と交流',
-  },
-  {
-    year: '2023',
-    title: 'フリーランスとして独立',
-    description: 'ロボティクスを中心としたフリーランスエンジニアとして活動を開始',
+    year: '2020',
+    title: 'IT企業へ就職',
+    description: 'SW開発の基礎を学ぶ．現在進行中．',
   },
   {
     year: '現在',
-    title: 'ロボティクスエンジニアとして活動中',
-    description: 'ロボット開発・基板設計・技術コンサルティングなど幅広く活動',
+    title: 'ロボット開発者として活動中',
+    description: '個人でのロボット開発を継続．興味や御縁の赴くままに色々なロボットに関わっています．',
   },
 ];
