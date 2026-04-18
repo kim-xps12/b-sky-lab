@@ -20,7 +20,11 @@ function postUrl(post: (typeof posts)[number]) {
 
 <BaseLayout title="Blog Archive" description="B-SKY Lab ブログ記事アーカイブ">
   <div class="max-w-3xl mx-auto px-4 py-12">
-    <h1 class="text-2xl md:text-3xl font-bold text-base-800 mb-8">Blog Archive</h1>
+    <h1 class="text-2xl md:text-3xl font-bold text-base-800 mb-4">Blog Archive</h1>
+
+    <p class="font-sans text-base text-ink-500 mb-2 max-w-[640px]">
+      このページは B-SKY Lab のページを個人ブログとして運用していたころの過去記事アーカイブです．
+    </p>
 
     <p class="text-base-500 mb-8">{posts.length} 件の記事</p>
 
