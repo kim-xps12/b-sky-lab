@@ -7,12 +7,23 @@ import SnsLinks from '../components/SnsLinks.astro';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const portfolioItems = (await getCollection('portfolio')).sort((a, b) => {
+const sortedPortfolio = (await getCollection('portfolio')).sort((a, b) => {
   const orderA = a.data.order ?? 999;
   const orderB = b.data.order ?? 999;
   if (orderA !== orderB) return orderA - orderB;
   return b.data.date.getTime() - a.data.date.getTime();
-}).slice(0, 3);
+});
+
+const categoryOrder = ['robot', 'board', 'gadget'] as const;
+const categoryLabels: Record<(typeof categoryOrder)[number], string> = {
+  robot: 'ROBOT',
+  board: 'BOARD',
+  gadget: 'GADGET',
+};
+const portfolioItems = categoryOrder.flatMap((cat) => {
+  const item = sortedPortfolio.find((i) => i.data.category === cat);
+  return item ? [item] : [];
+});
 ---
 
 <BaseLayout>
@@ -23,24 +34,37 @@ const portfolioItems = (await getCollection('portfolio')).sort((a, b) => {
     <header class="mb-8 md:mb-10">
       <div class="flex items-baseline justify-between">
         <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO. 01</p>
-        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">RECENT</p>
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">SELECTED</p>
       </div>
       <h2 class="mt-3 font-sans font-bold text-2xl md:text-3xl text-ink-900 tracking-tightish">Portfolio</h2>
-      <p class="mt-1 font-sans text-base text-ink-500">最新の制作</p>
+      <p class="mt-1 font-sans text-base text-ink-500">各カテゴリの代表作</p>
       <div class="mt-4 border-b-2 border-ink-900"></div>
     </header>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {portfolioItems.map((item) => (
-        <PortfolioCard
-          title={item.data.title}
-          titleEn={item.data.titleEn}
-          description={item.data.description}
-          thumbnail={item.data.thumbnail}
-          slug={item.id.replace(/\.md$/, '')}
-          category={item.data.category}
-          tags={item.data.tags}
-        />
+        <div>
+          <div class="flex items-baseline justify-between pb-2 mb-3 border-b border-ink-900">
+            <p class="font-mono text-base md:text-lg font-bold uppercase tracking-mono text-ink-900">
+              {categoryLabels[item.data.category]}
+            </p>
+            <a
+              href={`${base}/portfolio.html#${item.data.category}`}
+              class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+            >
+              More &rarr;
+            </a>
+          </div>
+          <PortfolioCard
+            title={item.data.title}
+            titleEn={item.data.titleEn}
+            description={item.data.description}
+            thumbnail={item.data.thumbnail}
+            slug={item.id.replace(/\.md$/, '')}
+            category={item.data.category}
+            tags={item.data.tags}
+          />
+        </div>
       ))}
     </div>
 
