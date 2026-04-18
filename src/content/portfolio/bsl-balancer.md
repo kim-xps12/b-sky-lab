@@ -85,6 +85,6 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、M5Stack Core2 と DYNAMIXEL 
 
 ## 関連リソース
 
-- cotorlab「PID 制御とは？」 — PID の基礎解説として参照
-- FreeRTOS `vTaskDelayUntil` 公式ドキュメント — 一定周期ループの実装根拠
-- Stack-Chan（@meganetaaan） — 大輪の花 face の意匠的な着想元
+- [こんとろラボ「PID制御とは？仕組みと動作イメージを分かりやすく解説！」](https://controlabo.com/pid-control-introduction/) — PID の基礎解説として参照
+- [FreeRTOS `vTaskDelayUntil()` 公式ドキュメント](https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/02-vTaskDelayUntil) — 一定周期ループの実装根拠
+- [Stack-Chan（@meganetaaan）](https://github.com/meganetaaan/stack-chan) — 大輪の花 face の意匠的な着想元
