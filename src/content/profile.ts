@@ -9,17 +9,38 @@ export const events: TimelineEvent[] = [
   {
     year: '2013',
     title: '高専ロボコン',
-    description: 'ロボットを作る一通りの基礎に触れる．',
+    description: '金属加工からシステム設計まで，ロボットを作る一通りの基礎に触れる．',
+  },
+  {
+    year: '2018',
+    title: 'つくばチャレンジ',
+    description:
+      '研究室チームでつくばチャレンジに参加．自律移動ロボットの基礎や，人間社会に適したロボットの形状デザインについて学ぶ．',
   },
   {
     year: '2020',
-    title: '大学でロボティクスを専攻',
+    title: '大学院でロボティクスを専攻',
     description: '主に自律移動ロボットやヘビ型ロボットの制御に関する研究へ従事．',
   },
   {
-    year: '2020',
+    year: '2022',
     title: 'IT企業へ就職',
     description: 'SW開発の基礎を学ぶ．現在進行中．',
+  },
+  {
+    year: '2023',
+    title: '自作ヘビロボ',
+    description: '受動輪型の自作ヘビ型ロボット[ｽﾈｰｸﾁｬﾝ]を開発．',
+  },
+  {
+    year: '2024',
+    title: '自作倒立振子',
+    description: '対抗二輪型倒立振子[ﾀｲﾘﾝﾁｬﾝ]をOSSとして公開．',
+  },
+  {
+    year: '2025',
+    title: '自作QDD二脚',
+    description: 'QDD BLDCを使った二脚ロボット[青舶]の開発を開始．',
   },
   {
     year: '現在',
