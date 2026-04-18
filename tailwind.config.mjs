@@ -12,11 +12,11 @@ export default {
         },
         paper: {
           0: '#FFFFFF',
-          50: '#FAFAF7',
-          100: '#F1F0EA',
+          50: '#F8F9FB',
+          100: '#EFF2F5',
         },
         rule: {
-          soft: '#E5E3DC',
+          soft: '#DEE2E7',
           hard: '#1A1A1F',
         },
         accent: {
