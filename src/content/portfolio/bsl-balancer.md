@@ -1,7 +1,7 @@
 ---
 title: "対向二輪型倒立振子 BSL-Balancer /ﾀｲﾘﾝﾁｬﾝ"
 titleEn: "Two-Wheeled Inverted Pendulum BSL-Balancer"
-description: "「安全×手軽×かわいい」を掲げ制御工学を実機で学べる教材として作った対向二輪型倒立振子。M5Stack Core2 と DYNAMIXEL XL330、単4乾電池3本で動き、メカ・エレキ・制御一式を MIT で Open Source Robot 公開。"
+description: "「安全×手軽×かわいい」を掲げ制御工学を実機で学べる教材として作った対向二輪型倒立振子．M5Stack Core2 と DYNAMIXEL XL330，単4乾電池3本で動き，メカ・エレキ・制御一式を MIT で Open Source Robot 公開．"
 descriptionEn: "A two-wheeled inverted pendulum themed on \"Safe × Easy × Cute\", designed as hands-on teaching material for control engineering. Driven by M5Stack Core2, DYNAMIXEL XL330 and three AAA batteries, with full mechanics / electronics / firmware released under the MIT license as an Open Source Robot."
 category: robot
 thumbnail: /b-sky-lab/images/portfolio/bsl-balancer/cover.jpg
@@ -17,24 +17,24 @@ order: 2
 
 ## 概要
 
-BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、ししかわ氏（[@meganetaaan](https://github.com/meganetaaan)）のすーぱーかわいいオープンソースロボット [ｽﾀｯｸﾁｬﾝ](https://github.com/meganetaaan/stack-chan) の派生開発として制作した、M5Stack Core2 と DYNAMIXEL XL330、単 4 乾電池 3 本で動く対向二輪型の倒立振子ロボットです。「制御が専門であるにもかかわらず自分で倒立振子を作ったことがなかった」という反省をきっかけに、**「制御工学を実機で手軽に学べる教材」** を目指してメカ・エレキ・制御・ソフトをフルスクラッチで開発。大輪の花を象ったｽﾀｯｸﾁｬﾝ風の顔（大輪の花 face）が特徴で、成果物一式を MIT ライセンスで公開し Open Source Robot (OSR) を実践しています。
+BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は，ししかわ氏（[@meganetaaan](https://github.com/meganetaaan)）のすーぱーかわいいオープンソースロボット [ｽﾀｯｸﾁｬﾝ](https://github.com/meganetaaan/stack-chan) の派生開発として制作した，M5Stack Core2 と DYNAMIXEL XL330，単 4 乾電池 3 本で動く対向二輪型の倒立振子ロボットです．「制御が専門であるにもかかわらず自分で倒立振子を作ったことがなかった」という反省をきっかけに，**「制御工学を実機で手軽に学べる教材」** を目指してメカ・エレキ・制御・ソフトをフルスクラッチで開発．大輪の花を象ったｽﾀｯｸﾁｬﾝ風の顔（大輪の花 face）が特徴で，成果物一式を MIT ライセンスで公開し Open Source Robot (OSR) を実践しています．
 
 ![BSL-Balancer 機体全景](/b-sky-lab/images/portfolio/bsl-balancer/01_overview.jpg)
 
 ## 推しポイント
 
-- **安全・安心な乾電池駆動** — LiPo 等を使わず単 4 乾電池 3 本で動き、教材として扱いやすい
-- **M5Stack 画面でゲインを触れる** — 普段は大輪の花 face、ボタン一つで PID ゲイン調整パネルに早変わり
-- **フルスクラッチのメカ＋自作 IF 基板** — Fusion360 でメカを、KiCad で DYNAMIXEL 通信基板を設計
+- **安全・安心な乾電池駆動** — LiPo 等を使わず単 4 乾電池 3 本で動き，教材として扱いやすい
+- **M5Stack 画面でゲインを触れる** — 普段は大輪の花 face，ボタン一つで PID ゲイン調整パネルに早変わり
+- **フルスクラッチのメカ＋自作 IF 基板** — Fusion360 でメカを，KiCad で DYNAMIXEL 通信基板を設計
 - **MIT ライセンスで全部公開** — CAD・回路図・ファームウェアまとめて Open Source Robot として配布
 - **コミュニティで「お迎え」が続く** — SNS で #ﾀｲﾘﾝﾁｬﾝ のお迎え報告と派生改造が続々
 
 ## コンセプト
 
 - **安全 × 手軽 × かわいい** — このコンセプト 3 点セットを常に判断軸にする
-- **制御だけに専念できる構成** — M5Stack と DYNAMIXEL という高品質・安定供給されている部品で組み、HW 側の細かい調整は極力不要にする
-- **M5Stack をフル活用したデザイン** — 普段はスタックチャン顔で親しみやすく、同時に制御パラメータの調整パネルとしても機能させる
-- **Open Source Robot (OSR)** — メカも制御も OSS として公開し、集合知によるブラッシュアップとコミュニティへの貢献を目指す
+- **制御だけに専念できる構成** — M5Stack と DYNAMIXEL という高品質・安定供給されている部品で組み，HW 側の細かい調整は極力不要にする
+- **M5Stack をフル活用したデザイン** — 普段はスタックチャン顔で親しみやすく，同時に制御パラメータの調整パネルとしても機能させる
+- **Open Source Robot (OSR)** — メカも制御も OSS として公開し，集合知によるブラッシュアップとコミュニティへの貢献を目指す
 
 ## 主要スペック
 
@@ -45,7 +45,7 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、ししかわ氏（[@meganeta
 | アクチュエータ | DYNAMIXEL XL330-M077-T（対向二輪） |
 | 電源 | DC 4.5V / 単 4 乾電池 3 本 |
 | フレーム | 3D プリント製 / eSUN PLA+ |
-| IF 基板 | DYNAMIXEL TTL UART Board v1.0（自作、別作例として[頒布中](/b-sky-lab/portfolio/dynamixel-servo-if-board.html)） |
+| IF 基板 | DYNAMIXEL TTL UART Board v1.0（自作，別作例として[頒布中](/b-sky-lab/portfolio/dynamixel-servo-if-board.html)） |
 | 制御 | PID 制御 + カルマンフィルタによる姿勢角推定 |
 | RTOS | FreeRTOS（ESP-IDF）+ マルチコア分離 |
 | メカ設計 | Autodesk Fusion 360 |
@@ -54,17 +54,17 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、ししかわ氏（[@meganeta
 
 ## 技術的なポイント
 
-- **Fusion360 でメカをフルスクラッチ**: M5Stack / DYNAMIXEL / ホイール等の 3D モデルが公開されている既製品を除き、フレーム・電池ケース・ホイールハブ等をすべてフルスクラッチ。3D プリント前提で PLA+ で出力
-- **KiCad で IF 基板を自作**: DYNAMIXEL の半二重 UART を M5Stack の GROVE 1 本で扱えるよう、指令送信と FB 受信を同居させた IF 基板を設計。MAX3485 をベースに独自回路で実装し、指令値と FB 値を 1 本のシリアルで両立
-- **M5Stack 画面を調整パネルに流用**: 通常はスタックチャン顔を表示、ボタン操作でゲイン調整画面に切り替え、Ref / Kp / Ki / Kd を画面上でその場調整。教材として「ゲインを触って挙動がどう変わるか」を即座に体感できる
+- **Fusion360 でメカをフルスクラッチ**: M5Stack / DYNAMIXEL / ホイール等の 3D モデルが公開されている既製品を除き，フレーム・電池ケース・ホイールハブ等をすべてフルスクラッチ．3D プリント前提で PLA+ で出力
+- **KiCad で IF 基板を自作**: DYNAMIXEL の半二重 UART を M5Stack の GROVE 1 本で扱えるよう，指令送信と FB 受信を同居させた IF 基板を設計．MAX3485 をベースに独自回路で実装し，指令値と FB 値を 1 本のシリアルで両立
+- **M5Stack 画面を調整パネルに流用**: 通常はスタックチャン顔を表示，ボタン操作でゲイン調整画面に切り替え，Ref / Kp / Ki / Kd を画面上でその場調整．教材として「ゲインを触って挙動がどう変わるか」を即座に体感できる
 
 ![Fusion360 によるメカ分解 CAD](/b-sky-lab/images/portfolio/bsl-balancer/02_mech_cad.jpg)
 
 ![KiCad による IF 基板の回路図](/b-sky-lab/images/portfolio/bsl-balancer/03_pcb_schematic.jpg)
 
-- **PID 制御 + カルマンフィルタ**: 出力 y を「倒立振子胴体の現在角度」、目標値 r を「胴体を直立に保つ角度」として PID 制御を構成。角度推定は M5Stack Core2 内蔵 MPU6886 の加速度・ジャイロをカルマンフィルタで融合
-- **RTOS × マルチコアで制御周期を担保**: FreeRTOS の `vTaskDelayUntil` で一定周期の制御ループを実現し、画面描画タスク（uiLoopTask）と制御計算タスク（controlLoopTask）を `xTaskCreatePinnedToCore` で別コアに割り当て。GUI が制御周期を乱さない構造を作った
-- **DYNAMIXEL XL330 の選定理由**: UART ベースの独自プロトコルで角度・角速度指令、電流制限やトルク制御にも対応。約 4000 円/個と比較的安価、小型軽量。一方でトルクが低めであることとタッピング締結前提の筐体はトレードオフとして許容
+- **PID 制御 + カルマンフィルタ**: 出力 y を「倒立振子胴体の現在角度」，目標値 r を「胴体を直立に保つ角度」として PID 制御を構成．角度推定は M5Stack Core2 内蔵 MPU6886 の加速度・ジャイロをカルマンフィルタで融合
+- **RTOS × マルチコアで制御周期を担保**: FreeRTOS の `vTaskDelayUntil` で一定周期の制御ループを実現し，画面描画タスク（uiLoopTask）と制御計算タスク（controlLoopTask）を `xTaskCreatePinnedToCore` で別コアに割り当て．GUI が制御周期を乱さない構造を作った
+- **DYNAMIXEL XL330 の選定理由**: UART ベースの独自プロトコルで角度・角速度指令，電流制限やトルク制御にも対応．約 4000 円/個と比較的安価，小型軽量．一方でトルクが低めであることとタッピング締結前提の筐体はトレードオフとして許容
 
 ![M5Stack 画面上のゲイン調整パネル](/b-sky-lab/images/portfolio/bsl-balancer/04_ui_gain_panel.jpg)
 
@@ -72,20 +72,20 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、ししかわ氏（[@meganeta
 
 ## 開発の経緯
 
-- **動機**: 制御が専門であるにもかかわらず倒立振子を作ったことがない、という反省からスタート。「制御工学を実機で手軽に学べる教材が欲しい」と言語化し、安全・安心な乾電池駆動という条件をまず固めた
-- **部品選定**: 家にあった M5Stack Core2 と DYNAMIXEL XL330 を軸に、単 4 乾電池 3 本の電源構成で組めるサイズ感を優先
-- **試作と検証**: Fusion 360 でメカをフルスクラッチ、KiCad で DYNAMIXEL TTL IF 基板を起こし、FreeRTOS × マルチコア構成で制御周期が担保できることを確認
-- **オープンソース化**: メカ CAD・回路図・ファームウェア一式を MIT ライセンスで GitHub 公開。整備にあたっては 3D プリンタ依存の寸法差、組立手順書、部品リストの整備が想定以上に重かったが、README とリポジトリ構造を段階的に改善して対応中
+- **動機**: 制御が専門であるにもかかわらず倒立振子を作ったことがない，という反省からスタート．「制御工学を実機で手軽に学べる教材が欲しい」と言語化し，安全・安心な乾電池駆動という条件をまず固めた
+- **部品選定**: 家にあった M5Stack Core2 と DYNAMIXEL XL330 を軸に，単 4 乾電池 3 本の電源構成で組めるサイズ感を優先
+- **試作と検証**: Fusion 360 でメカをフルスクラッチ，KiCad で DYNAMIXEL TTL IF 基板を起こし，FreeRTOS × マルチコア構成で制御周期が担保できることを確認
+- **オープンソース化**: メカ CAD・回路図・ファームウェア一式を MIT ライセンスで GitHub 公開．整備にあたっては 3D プリンタ依存の寸法差，組立手順書，部品リストの整備が想定以上に重かったが，README とリポジトリ構造を段階的に改善して対応中
 
 ## イベント出展履歴
 
-- **2024-07-14 スタックチャンお誕生日会 2024**（LT） — 開発記録と OSS 公開方針の発表。本ポートフォリオページは同 LT スライドを一次情報源として再構成
+- **2024-07-14 スタックチャンお誕生日会 2024**（LT） — 開発記録と OSS 公開方針の発表．本ポートフォリオページは同 LT スライドを一次情報源として再構成
 - **2024-09-07 NT 東京 2024** — 展示＆動作実演
 - **2024-09-15 Maker Faire Tokyo 2024** — BSL-Snake と並列で展示
-- **2025-09-06 NT 東京 2025** — 展示＆動作実演と、ﾀｲﾘﾝﾁｬﾝ部品セットの頒布
-- **2025-10-04 Maker Faire Tokyo 2025** — 展示＆動作実演に加え、ﾀｲﾘﾝﾁｬﾝ部品セットの頒布を実施
+- **2025-09-06 NT 東京 2025** — 展示＆動作実演と，ﾀｲﾘﾝﾁｬﾝ部品セットの頒布
+- **2025-10-04 Maker Faire Tokyo 2025** — 展示＆動作実演に加え，ﾀｲﾘﾝﾁｬﾝ部品セットの頒布を実施
 
-MIT ライセンスで公開後、コミュニティの皆さんから **「OSS としてお迎えしていただいた」** 報告を多数いただいています。下記はその一部の事例です。
+MIT ライセンスで公開後，コミュニティの皆さんから **「OSS としてお迎えしていただいた」** 報告を多数いただいています．下記はその一部の事例です．
 
 <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true">
   <a href="https://twitter.com/devemin/status/1779862737671327867">@devemin さんによる BSL-Balancer お迎え報告</a>
