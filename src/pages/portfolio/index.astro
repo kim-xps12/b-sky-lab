@@ -1,11 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PortfolioGrid from '../../components/PortfolioGrid.astro';
+import PortfolioList from '../../components/PortfolioList.astro';
 
 const items = await getCollection('portfolio');
 
-// Sort by order (ascending), then by date (descending) as tiebreaker
 items.sort((a, b) => {
   const orderA = a.data.order ?? 999;
   const orderB = b.data.order ?? 999;
@@ -13,33 +12,67 @@ items.sort((a, b) => {
   return b.data.date.getTime() - a.data.date.getTime();
 });
 
-// Group by category
 const categories = [
-  { key: 'robot', label: 'Robot' },
-  { key: 'board', label: 'Board' },
-  { key: 'gadget', label: 'Gadget' },
+  { key: 'robot',  label: 'ROBOT' },
+  { key: 'board',  label: 'BOARD' },
+  { key: 'gadget', label: 'GADGET' },
 ] as const;
 
 const grouped = categories
-  .map(({ key, label }) => ({
+  .map(({ key, label }, idx) => ({
     key,
     label,
+    no: String(idx + 1).padStart(2, '0'),
     items: items.filter((item) => item.data.category === key),
   }))
   .filter((group) => group.items.length > 0);
+
+// Running index across all groups (for PortfolioList NO. label)
+let runningStart = 1;
+const groupedWithStart = grouped.map((g) => {
+  const start = runningStart;
+  runningStart += g.items.length;
+  return { ...g, start };
+});
 ---
 
 <BaseLayout title="Portfolio" description="B-SKY Lab ポートフォリオ — ロボット・基板・ガジェットの制作実績">
-  <div class="max-w-5xl mx-auto px-4 py-12">
-    <h1 class="text-2xl md:text-3xl font-bold text-base-800 mb-2">Portfolio</h1>
-    <p class="text-base-500 mb-10">これまでの製作実績の一覧です</p>
+  <div class="max-w-page mx-auto px-6 md:px-10 py-12 md:py-20">
+    <!-- Page heading (§5.14) -->
+    <header>
+      <div class="flex items-baseline justify-between">
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">PORTFOLIO</p>
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">{items.length} WORKS</p>
+      </div>
+      <h1 class="mt-3 font-sans font-bold text-3xl md:text-4xl text-ink-900 tracking-tightish">Portfolio</h1>
+      <p class="mt-1 font-sans text-base text-ink-500">これまでの製作実績の一覧です</p>
+      <div class="mt-4 border-b-2 border-ink-900"></div>
+    </header>
 
-    {grouped.map(({ key, label, items: groupItems }) => (
-      <section class="mb-12" id={key}>
-        <h2 class="text-xl font-bold text-base-800 mb-6 border-b border-base-200 pb-2">
-          {label}
-        </h2>
-        <PortfolioGrid items={groupItems} />
+    <!-- Category tabs -->
+    <nav aria-label="カテゴリフィルタ" class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs uppercase tracking-mono">
+      <a href="#all" class="text-ink-900 no-underline hover:text-accent-500 hover:no-underline">ALL</a>
+      <span class="text-ink-300" aria-hidden="true">/</span>
+      {groupedWithStart.map((g, i) => (
+        <>
+          <a href={`#${g.key}`} class="text-ink-900 no-underline hover:text-accent-500 hover:no-underline">{g.label}</a>
+          {i < groupedWithStart.length - 1 && <span class="text-ink-300" aria-hidden="true">/</span>}
+        </>
+      ))}
+    </nav>
+
+    <div id="all"></div>
+
+    {groupedWithStart.map(({ key, label, no, items: groupItems, start }) => (
+      <section id={key} class="mt-16 md:mt-24 scroll-mt-24">
+        <header class="mb-6">
+          <div class="flex items-baseline justify-between">
+            <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO.&nbsp;{no}</p>
+            <p class="font-mono text-xs uppercase tracking-mono text-ink-500">{groupItems.length} WORKS</p>
+          </div>
+          <h2 class="mt-3 font-sans font-bold text-2xl md:text-3xl text-ink-900 tracking-tightish">{label}</h2>
+        </header>
+        <PortfolioList items={groupItems} startIndex={start} />
       </section>
     ))}
   </div>
