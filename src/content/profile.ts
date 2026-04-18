@@ -3,6 +3,7 @@ export type TimelineEvent = {
   title: string;
   description: string;
   tags?: string[];
+  link?: { label: string; href: string };
 };
 
 export const events: TimelineEvent[] = [
@@ -31,16 +32,19 @@ export const events: TimelineEvent[] = [
     year: '2023',
     title: '自作ヘビロボ',
     description: '受動輪型の自作ヘビ型ロボット[ｽﾈｰｸﾁｬﾝ]を開発．',
+    link: { label: 'BSL-Snake', href: '/portfolio/bsl-snake.html' },
   },
   {
     year: '2024',
     title: '自作倒立振子',
     description: '対抗二輪型倒立振子[ﾀｲﾘﾝﾁｬﾝ]をOSSとして公開．',
+    link: { label: 'BSL-Balancer', href: '/portfolio/bsl-balancer.html' },
   },
   {
     year: '2025',
     title: '自作QDD二脚',
     description: 'QDD BLDCを使った二脚ロボット[青舶]の開発を開始．',
+    link: { label: 'BSL-Droid', href: '/portfolio/bsl-droid.html' },
   },
   {
     year: '現在',
