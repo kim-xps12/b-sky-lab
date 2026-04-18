@@ -4,7 +4,7 @@ titleEn: "Snake Robot BSL-Snake"
 description: "ヨー7軸・ピッチ6軸を交互接続したフルスクラッチの受動輪型ヘビ型ロボット。Serpenoid Curve に基づく蛇行・捻転・Sinus-Lifting を M5Stack Core2 + Micro-ROS で実演する。"
 descriptionEn: "A fully scratch-built passive-wheel snake robot with seven yaw and six pitch joints interleaved, performing serpenoid curve locomotion, rolling, and sinus-lifting via M5Stack Core2 with Micro-ROS."
 category: robot
-thumbnail: /b-sky-lab/images/icon_mini.jpg
+thumbnail: /b-sky-lab/images/portfolio/bsl-snake/cover.jpg
 date: 2023-07-16
 tags: [Robot, Snake Robot, Feetech, M5Stack, Micro-ROS, 3D Printed]
 links:
@@ -18,6 +18,8 @@ order: 1
 ## 概要
 
 BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は、ヨー 7 軸・ピッチ 6 軸を交互に接続した三次元動作可能な受動輪型のヘビ型ロボットです。学生時代の研究テーマだったヘビ型ロボットを社会人になってから**公開情報のみ**で 1 から再構築する趣味プロジェクトとして始まり、メカ・エレキ・制御の全てをフルスクラッチで実装しています。Stack-Chan 由来の LCD 顔を搭載し、Maker Faire Tokyo 2023 / 2024 などで実演しています。
+
+![BSL-Snake 全景](/b-sky-lab/images/portfolio/bsl-snake/01_overview.jpg)
 
 ## コンセプト
 
@@ -47,10 +49,22 @@ BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は、ヨー 7 軸・ピッチ 6 軸�
 - **半二重 RS485 変換基板を自作**: Feetech 純正の変換基板が大きすぎたため、M5Stack の背面に収まるサイズの RS485 ドライバ基板を pcbe で引き、M5 Proto Module に手ハンダ実装（後に[Feetech サーボ用 IF 基板](/b-sky-lab/portfolio/feetech-servo-if-board.html)として独立）
 - **家庭用 3D プリンタでの積層異方性対策**: 皿ザグリを避け、積層を剥がす方向に負荷をかけない配置・厚みを確保し、サーボホーンを嵌め込む部材は 4 辺全てで折り曲げ負荷を受ける形状にして組立を片手で完結できるよう設計
 
+![Fusion360 によるサーボ連結アングルの設計](/b-sky-lab/images/portfolio/bsl-snake/03_mech_cad.jpg)
+
+![受動輪ベアリング固定構造](/b-sky-lab/images/portfolio/bsl-snake/04_wheel.jpg)
+
+![M5Stack Core2 と自作 RS485 基板の固定](/b-sky-lab/images/portfolio/bsl-snake/05_m5_mount.jpg)
+
+![自作 RS485 ドライバ基板（pcbe 設計／手ハンダ実装）](/b-sky-lab/images/portfolio/bsl-snake/06_rs485_board.jpg)
+
+![ROS 2 + Micro-ROS の通信構成](/b-sky-lab/images/portfolio/bsl-snake/07_ros2_arch.jpg)
+
 ## 開発の経緯
 
 - 大学院在学中にヘビ型ロボットを研究（〜2022）。卒業で実機とお別れになるのが惜しく、秋月電子で買えるようになったシリアルサーボ STS3215 を使って**趣味で 1 から作り直そう**と着想
 - 試作 v0（ヨー 3 軸・超薄車輪）→ v1（ヨー 5 軸）→ 試作 1 号機 v0（ピッチ追加）と段階的に更新し、三次元動作に耐える車輪固定とベアリング保持を確立
+
+![試作 0 号機 v0 / v1 / 試作 1 号機 v0 の比較](/b-sky-lab/images/portfolio/bsl-snake/02_prototypes.jpg)
 - 2023 年半ばに Stack-Chan 基板（m5-pantilt）の KiCad データを改造した専用シリアルサーボ制御基板を試作、LCD 顔を搭載して「ヘビ型ｽﾀｯｸﾁｬﾝ」に進化
 
 ## イベント出展履歴
