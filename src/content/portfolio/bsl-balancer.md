@@ -4,7 +4,7 @@ titleEn: "Two-Wheeled Inverted Pendulum BSL-Balancer"
 description: "制御工学を実機で学ぶための教材を志向した対向二輪型倒立振子。M5Stack Core2 + DYNAMIXEL XL330 + 乾電池駆動で、メカ・エレキ・制御の全てを MIT ライセンスで公開している。"
 descriptionEn: "A two-wheeled inverted pendulum designed as hands-on teaching material for control engineering, driven by M5Stack Core2, DYNAMIXEL XL330 and AAA batteries, with full mechanics / electronics / firmware released under the MIT license."
 category: robot
-thumbnail: /b-sky-lab/images/icon_mini.jpg
+thumbnail: /b-sky-lab/images/portfolio/bsl-balancer/cover.jpg
 date: 2022-12-31
 tags: [Robot, Inverted Pendulum, PID, DYNAMIXEL, M5Stack, OSR]
 links:
@@ -18,6 +18,8 @@ order: 2
 ## 概要
 
 BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、M5Stack Core2 と DYNAMIXEL XL330、単 4 乾電池 3 本で動く対向二輪型の倒立振子ロボットです。制御が専門であるにもかかわらず自分で倒立振子を作ったことがなかった、という動機から始まり、**「制御工学を実機で手軽に学べる教材」** を目標にメカ・エレキ・制御・ソフトの全てをフルスクラッチで開発。成果物は MIT ライセンスで公開し、Open Source Robot(OSR) の文化を広げる試みも兼ねています。
+
+![BSL-Balancer 全景](/b-sky-lab/images/portfolio/bsl-balancer/01_overview.jpg)
 
 ## コンセプト
 
@@ -47,6 +49,12 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、M5Stack Core2 と DYNAMIXEL 
 - **M5Stack 画面を調整パネルに流用**: 通常は Stack-Chan 顔を表示、ボタン操作でゲイン調整画面に切り替え。追加ハードウェアなしで試行錯誤のループを速く回せる
 - **DYNAMIXEL 通信 IF は自作基板で集約**: 半二重 UART を M5Stack の GROVE から 1 本で扱えるよう、DYNAMIXEL TTL IF 基板を自作・頒布。BSL-Balancer に組み込み済
 
+![Fusion360 によるメカ組立 CAD](/b-sky-lab/images/portfolio/bsl-balancer/02_mech_cad.jpg)
+
+![KiCAD による IF 基板の回路図](/b-sky-lab/images/portfolio/bsl-balancer/03_pcb_schematic.jpg)
+
+![RTOS × マルチコアによる制御周期担保のコード](/b-sky-lab/images/portfolio/bsl-balancer/04_rtos_code.jpg)
+
 ## 開発の経緯 / イベント出展履歴
 
 - **動機**: 制御が専門であるにも関わらず倒立振子を作ったことがない、という反省からスタート。家にあった部品で組めるサイズ感を優先して DYNAMIXEL XL330 と M5Stack Core2 を選定
@@ -54,6 +62,8 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、M5Stack Core2 と DYNAMIXEL 
 - 2024-07-14 **スタックチャンお誕生日会 2024 LT** で OSS 公開を発表
 - 2024 **Maker Faire Tokyo 2024** で BSL-Snake と並列展示
 - 2026-04 時点: コミュニティで「お迎え」報告・派生改造の投稿が続いており、Twitter ハッシュタグ #ﾀｲﾘﾝﾁｬﾝ で追跡可能
+
+![コミュニティからの「お迎え」報告](/b-sky-lab/images/portfolio/bsl-balancer/05_community.jpg)
 
 ## オープンソース化の方針
 
