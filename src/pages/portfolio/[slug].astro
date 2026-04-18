@@ -12,87 +12,108 @@ export async function getStaticPaths() {
 
 const { item } = Astro.props;
 const { Content } = await item.render();
-const { title, titleEn, description, thumbnail, date, tags, links, category } = item.data;
+const { title, titleEn, description, thumbnail, date, tags, links, category, order } = item.data;
 
-const formatted = date.toLocaleDateString('ja-JP', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-});
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const y = date.getFullYear();
+const m = String(date.getMonth() + 1).padStart(2, '0');
+const d = String(date.getDate()).padStart(2, '0');
+const formattedDate = `${y}.${m}.${d}`;
 
 const categoryLabels: Record<string, string> = {
-  robot: 'Robot',
-  board: 'Board',
-  gadget: 'Gadget',
+  robot: 'ROBOT',
+  board: 'BOARD',
+  gadget: 'GADGET',
 };
+const categoryLabel = categoryLabels[category] ?? category.toUpperCase();
+
+const noLabel = order !== undefined ? String(order).padStart(2, '0') : '—';
 ---
 
 <BaseLayout title={title} description={description} ogImage={thumbnail} ogType="article">
-  <article class="max-w-3xl mx-auto px-4 py-12">
+  <article class="max-w-prose mx-auto px-6 md:px-10 py-12 md:py-20">
     <!-- Back link -->
-    <a href="/b-sky-lab/portfolio.html" class="inline-flex items-center gap-1 text-sm text-base-500 hover:text-accent no-underline mb-6">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-      </svg>
-      Portfolio一覧に戻る
-    </a>
+    <p class="mb-10">
+      <a
+        href={`${base}/portfolio.html`}
+        class="font-mono text-xs uppercase tracking-mono text-ink-500 no-underline hover:text-accent-500 hover:no-underline"
+      >
+        ← PORTFOLIO
+      </a>
+    </p>
 
-    <!-- Thumbnail -->
-    <div class="aspect-video bg-base-100 rounded-lg overflow-hidden mb-8">
-      <img src={thumbnail} alt={title} class="w-full h-full object-cover" />
+    <!-- Page heading (§5.14) -->
+    <header>
+      <div class="flex items-baseline justify-between">
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO.&nbsp;{noLabel}</p>
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">[{categoryLabel}]</p>
+      </div>
+      <h1 class="mt-3 font-sans font-bold text-3xl md:text-4xl text-ink-900 tracking-tightish">
+        {title}
+      </h1>
+      <p class="mt-2 font-mono text-xs uppercase tracking-mono text-ink-500">{titleEn}</p>
+      <div class="mt-4 border-b-2 border-ink-900"></div>
+    </header>
+
+    <!-- Main visual -->
+    <div class="mt-10 aspect-[16/9] border border-ink-900 overflow-hidden bg-paper-100">
+      <img
+        src={thumbnail}
+        alt={title}
+        class="w-full h-full object-cover"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
 
-    <!-- Title -->
-    <h1 class="text-2xl md:text-3xl font-bold text-base-800 mb-1">{title}</h1>
-    <p class="text-base text-base-400 mb-4">{titleEn}</p>
-
-    <!-- Meta -->
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-base-500 mb-6">
-      <span class="inline-flex items-center gap-1">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <rect x="3" y="4" width="18" height="18" rx="2" />
-          <path d="M16 2v4M8 2v4M3 10h18" />
-        </svg>
-        {formatted}
-      </span>
-      <span class="inline-block bg-accent/10 text-accent rounded px-2 py-0.5 text-xs font-medium">
-        {categoryLabels[category] ?? category}
-      </span>
-    </div>
-
-    {tags && tags.length > 0 && (
-      <div class="flex flex-wrap gap-1 mb-8">
-        {tags.map((tag) => (
-          <span class="inline-block bg-base-100 text-base-600 rounded px-2 py-0.5 text-xs">
-            #{tag}
-          </span>
-        ))}
+    <!-- Meta block -->
+    <dl class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 font-mono text-xs uppercase tracking-mono border-t border-b border-rule-soft py-6">
+      <div>
+        <dt class="text-ink-300">DATE</dt>
+        <dd class="mt-2 text-ink-900">{formattedDate}</dd>
       </div>
-    )}
-
-    <!-- Links -->
-    {links && links.length > 0 && (
-      <div class="flex flex-wrap gap-3 mb-8">
-        {links.map(({ label, url }) => (
-          <a
-            href={url}
-            target={url.startsWith('http') ? '_blank' : undefined}
-            rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
-            class="inline-flex items-center gap-1 text-sm text-accent hover:text-accent-dark no-underline border border-accent/30 rounded-md px-3 py-1.5 hover:bg-accent/5 transition-colors"
-          >
-            {label}
-            {url.startsWith('http') && (
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-              </svg>
-            )}
-          </a>
-        ))}
+      <div>
+        <dt class="text-ink-300">CATEGORY</dt>
+        <dd class="mt-2 text-ink-900">[{categoryLabel}]</dd>
       </div>
-    )}
+      <div>
+        <dt class="text-ink-300">TAGS</dt>
+        <dd class="mt-2 text-ink-900 leading-relaxed break-words">
+          {(tags ?? []).length > 0
+            ? (tags ?? []).map((t, idx) => (
+                <>
+                  {idx > 0 && <span class="text-ink-300">&nbsp;·&nbsp;</span>}
+                  <span>#{t}</span>
+                </>
+              ))
+            : <span class="text-ink-300">—</span>}
+        </dd>
+      </div>
+      <div>
+        <dt class="text-ink-300">LINKS</dt>
+        <dd class="mt-2 text-ink-900 leading-relaxed break-words">
+          {links && links.length > 0
+            ? links.map(({ label, url }, idx) => (
+                <>
+                  {idx > 0 && <span class="text-ink-300">&nbsp;·&nbsp;</span>}
+                  <a
+                    href={url}
+                    target={url.startsWith('http') ? '_blank' : undefined}
+                    rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    class="text-accent-500 no-underline hover:underline hover:text-accent-700"
+                  >
+                    {label}{url.startsWith('http') && <span aria-hidden="true">&nbsp;↗</span>}
+                  </a>
+                </>
+              ))
+            : <span class="text-ink-300">—</span>}
+        </dd>
+      </div>
+    </dl>
 
     <!-- Body -->
-    <div class="prose text-base-700 prose-headings:text-base-800 prose-a:text-accent hover:prose-a:text-accent-dark max-w-none">
+    <div class="prose prose-bsl mt-12">
       <Content />
     </div>
   </article>
