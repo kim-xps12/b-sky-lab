@@ -12,7 +12,7 @@
 詳細仕様は `.claude/skills/create-portfolio/SKILL.md` §12.5 を参照。
 
 Usage:
-    uv run slide/_tools/extract_pptx.py <pptx-path> [--repo-root <path>]
+    uv run .claude/skills/create-portfolio/extract_pptx.py <pptx-path> [--repo-root <path>]
 
 依存（python-pptx / Pillow / pymupdf）は PEP 723 インラインメタデータ経由で uv が
 自動解決する。
@@ -39,7 +39,7 @@ try:
 except ImportError:
     sys.exit(
         "python-pptx が未導入です。uv で起動してください:\n"
-        "  uv run slide/_tools/extract_pptx.py <pptx-path>"
+        "  uv run .claude/skills/create-portfolio/extract_pptx.py <pptx-path>"
     )
 
 try:
@@ -47,7 +47,7 @@ try:
 except ImportError:
     sys.exit(
         "Pillow が未導入です。uv で起動してください:\n"
-        "  uv run slide/_tools/extract_pptx.py <pptx-path>"
+        "  uv run .claude/skills/create-portfolio/extract_pptx.py <pptx-path>"
     )
 
 

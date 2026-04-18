@@ -265,7 +265,7 @@ links:
 | 依存管理・実行 | `uv` | PEP 723 インラインメタデータで python-pptx / Pillow を自動解決。初回実行時にキャッシュ生成 |
 | pptx パース | Python `python-pptx` | スライド順序・テキスト・スピーカーノート・画像を構造化取得 |
 | 画像変換 | Python `Pillow` | PNG → JPEG 変換、長辺 1600px へのリサイズ |
-| 抽出スクリプト | `slide/_tools/extract_pptx.py` | 整備済み。実装仕様は §12.5 を参照。shebang `#!/usr/bin/env -S uv run --script` |
+| 抽出スクリプト | `.claude/skills/create-portfolio/extract_pptx.py` | 整備済み。実装仕様は §12.5 を参照。shebang `#!/usr/bin/env -S uv run --script` |
 
 **採用根拠**: `python-pptx` はスライド順とシェイプ種別（text / picture / notes）を保ったまま抽出でき、`unzip` で XML 直読みするより堅牢。`libreoffice --convert-to pdf` → PDF 抽出はテキスト／画像の対応が崩れるため避ける。依存解決は `uv` に統一し、`pip install` を直接使わない（PEP 723 スクリプト形式のため `uv run <script>` で完結）。
 
@@ -299,7 +299,7 @@ links:
 #### Step 2: pptx → staging 抽出
 
 ```bash
-uv run slide/_tools/extract_pptx.py path/to/event/deck.pptx
+uv run .claude/skills/create-portfolio/extract_pptx.py path/to/event/deck.pptx
 ```
 
 `python` を挟む `uv run python <script>` 形式は PEP 723 メタデータが読まれないため使わない。初回実行時に `uv` が `python-pptx` / `Pillow` / `pymupdf` を自動導入し、以降はキャッシュから起動する。
@@ -386,7 +386,7 @@ slide/.extracted/
 
 ### 12.5 抽出スクリプト `extract_pptx.py` の実装仕様
 
-`slide/_tools/extract_pptx.py` は以下の仕様で整備済み。改修時は本節の仕様を維持する:
+`.claude/skills/create-portfolio/extract_pptx.py` は以下の仕様で整備済み。改修時は本節の仕様を維持する:
 
 - **入力**: pptx パス（コマンドライン引数 1 個）
 - **出力先**: `slide/.extracted/{event-dir}/{pptx-stem}/`（既存なら上書き可、`.excluded/` は温存）
@@ -411,7 +411,7 @@ slide/.extracted/
 
 ### 12.6 実行時の分岐ポイント
 
-- `uv` 未導入 → `brew install uv`（macOS）等で導入後に `uv run slide/_tools/extract_pptx.py ...` を実行。`python-pptx` / `Pillow` は PEP 723 メタデータから uv が自動解決する
+- `uv` 未導入 → `brew install uv`（macOS）等で導入後に `uv run .claude/skills/create-portfolio/extract_pptx.py ...` を実行。`python-pptx` / `Pillow` は PEP 723 メタデータから uv が自動解決する
 - 依存解決エラーが出る → `uv cache clean` で uv キャッシュをクリアしてから再実行
 - pptx 内に埋込動画 → 静止画化不可。`exclusion_log.md` に「動画（手動対応必要）」で記録し本文では触れない
 - pptx が複数作例を跨ぐ（Robot Makers Talk 想定） → スライド範囲を作例ごとに区切り、slug ごとに Step 4 以降を独立実行
@@ -430,7 +430,7 @@ slide/.extracted/
 | §6 画像 | `CLAUDE.md` §2（BASE_URL） |
 | §7 リンク | `REQUIREMENTS.md` §4.5 / `src/pages/portfolio/[slug].astro` L96-110 |
 | §8 禁じ手 | `DESIGN_SPEC.md` §3 / `CLAUDE.md` §6 |
-| §12 ブラッシュアップ | `slide/` 配下 pptx / `slide/_tools/extract_pptx.py` |
+| §12 ブラッシュアップ | `slide/` 配下 pptx / `.claude/skills/create-portfolio/extract_pptx.py` |
 | 一覧の並び順 | `src/pages/portfolio/index.astro`（order 昇順 → date 降順） |
 | カード仕様 | `DESIGN_SPEC.md` §5.7（PortfolioCard）/ §5.8（PortfolioList） |
 
