@@ -64,6 +64,7 @@ const noLabel = order !== undefined ? String(order).padStart(2, '0') : '—';
         class="w-full h-full object-cover"
         loading="eager"
         fetchpriority="high"
+        data-zoomable
       />
     </div>
 
@@ -118,4 +119,13 @@ const noLabel = order !== undefined ? String(order).padStart(2, '0') : '—';
     </div>
   </article>
   <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+  <script>
+    import mediumZoom from 'medium-zoom';
+    mediumZoom('.prose img, [data-zoomable]', {
+      background: '#0c0c0c',
+      margin: 24,
+      scrollOffset: 40,
+    });
+  </script>
 </BaseLayout>
