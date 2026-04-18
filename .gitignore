@@ -14,3 +14,9 @@ node_modules/
 dist/
 .astro/
 node_modules
+
+# macOS
+.DS_Store
+
+# slide pptx 抽出の中間成果物（pptx から再生成可能）
+slide/.extracted/
