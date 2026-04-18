@@ -17,7 +17,7 @@ import { events } from '../content/profile';
           <h3 class="font-sans font-bold text-lg text-ink-900">{title}</h3>
           <p class="font-sans text-base text-ink-500 mt-2">{description}</p>
           {tags && tags.length > 0 && (
-            <p class="font-mono text-xs uppercase tracking-mono text-ink-300 mt-3">
+            <p class="font-mono text-xs uppercase tracking-mono text-ink-500 mt-3">
               {tags.map((t) => `# ${t}`).join('   ')}
             </p>
           )}

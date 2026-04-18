@@ -70,15 +70,15 @@ const noLabel = order !== undefined ? String(order).padStart(2, '0') : '—';
     <!-- Meta block -->
     <dl class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 font-mono text-xs uppercase tracking-mono border-t border-b border-rule-soft py-6">
       <div>
-        <dt class="text-ink-300">DATE</dt>
+        <dt class="text-ink-500">DATE</dt>
         <dd class="mt-2 text-ink-900">{formattedDate}</dd>
       </div>
       <div>
-        <dt class="text-ink-300">CATEGORY</dt>
+        <dt class="text-ink-500">CATEGORY</dt>
         <dd class="mt-2 text-ink-900">[{categoryLabel}]</dd>
       </div>
       <div>
-        <dt class="text-ink-300">TAGS</dt>
+        <dt class="text-ink-500">TAGS</dt>
         <dd class="mt-2 text-ink-900 leading-relaxed break-words">
           {(tags ?? []).length > 0
             ? (tags ?? []).map((t, idx) => (
@@ -87,11 +87,11 @@ const noLabel = order !== undefined ? String(order).padStart(2, '0') : '—';
                   <span>#{t}</span>
                 </>
               ))
-            : <span class="text-ink-300">—</span>}
+            : <span class="text-ink-500">—</span>}
         </dd>
       </div>
       <div>
-        <dt class="text-ink-300">LINKS</dt>
+        <dt class="text-ink-500">LINKS</dt>
         <dd class="mt-2 text-ink-900 leading-relaxed break-words">
           {links && links.length > 0
             ? links.map(({ label, url }, idx) => (
@@ -107,7 +107,7 @@ const noLabel = order !== undefined ? String(order).padStart(2, '0') : '—';
                   </a>
                 </>
               ))
-            : <span class="text-ink-300">—</span>}
+            : <span class="text-ink-500">—</span>}
         </dd>
       </div>
     </dl>
