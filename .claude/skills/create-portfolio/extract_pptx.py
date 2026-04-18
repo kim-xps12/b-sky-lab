@@ -7,15 +7,15 @@
 #   "pymupdf>=1.26",
 # ]
 # ///
-"""pptx から本文テキスト・スピーカーノート・画像を staging 領域に抽出する。
+"""pptx から本文テキスト・スピーカーノート・画像を staging 領域に抽出する．
 
-詳細仕様は `.claude/skills/create-portfolio/SKILL.md` §12.5 を参照。
+詳細仕様は `.claude/skills/create-portfolio/SKILL.md` §12.5 を参照．
 
 Usage:
     uv run .claude/skills/create-portfolio/extract_pptx.py <pptx-path> [--repo-root <path>]
 
 依存（python-pptx / Pillow / pymupdf）は PEP 723 インラインメタデータ経由で uv が
-自動解決する。
+自動解決する．
 
 出力先: slide/.extracted/{event-dir}/{pptx-stem}/
   ├── text.md           # スライド順に ## Slide NN: {title} / ### Body / ### Notes
@@ -38,7 +38,7 @@ try:
     from pptx import Presentation
 except ImportError:
     sys.exit(
-        "python-pptx が未導入です。uv で起動してください:\n"
+        "python-pptx が未導入です．uv で起動してください:\n"
         "  uv run .claude/skills/create-portfolio/extract_pptx.py <pptx-path>"
     )
 
@@ -46,7 +46,7 @@ try:
     from PIL import Image
 except ImportError:
     sys.exit(
-        "Pillow が未導入です。uv で起動してください:\n"
+        "Pillow が未導入です．uv で起動してください:\n"
         "  uv run .claude/skills/create-portfolio/extract_pptx.py <pptx-path>"
     )
 
@@ -61,7 +61,7 @@ SHAPE_TYPE_GROUP = 6
 
 
 def slide_title(slide) -> str:
-    """スライドのタイトル placeholder を取得。無ければ先頭の text フレームの 1 行目で代替"""
+    """スライドのタイトル placeholder を取得．無ければ先頭の text フレームの 1 行目で代替"""
     if slide.shapes.title is not None:
         t = slide.shapes.title.text_frame.text.strip()
         if t:
@@ -84,7 +84,7 @@ def iter_non_title_text_frames(slide):
 
 
 def iter_pictures(shapes):
-    """picture shape を走査。グループは再帰して内部も拾う"""
+    """picture shape を走査．グループは再帰して内部も拾う"""
     for shape in shapes:
         if shape.shape_type == SHAPE_TYPE_PICTURE:
             yield shape
@@ -93,7 +93,7 @@ def iter_pictures(shapes):
 
 
 def normalize_image(blob: bytes, ext: str) -> tuple[bytes, str]:
-    """長辺 1600px 以下へリサイズし、PNG は JPEG へ変換する。
+    """長辺 1600px 以下へリサイズし，PNG は JPEG へ変換する．
     戻り値: (正規化後バイト列, 最終拡張子)
     """
     ext = ext.lower().lstrip(".")
@@ -130,14 +130,14 @@ def render_slides_from_pdf(
     max_edge: int,
     quality: int,
 ) -> tuple[int, list[str]]:
-    """pdf_path の各ページを長辺 max_edge px の JPEG として slides_dir に書き出す。
+    """pdf_path の各ページを長辺 max_edge px の JPEG として slides_dir に書き出す．
     戻り値: (成功ページ数, slides_map.md 用の行リスト)
     """
     try:
         import pymupdf  # type: ignore
     except ImportError as e:
         print(
-            f"WARN: pymupdf の import に失敗（{e}）。スライド合成画像のレンダリングをスキップ",
+            f"WARN: pymupdf の import に失敗（{e}）．スライド合成画像のレンダリングをスキップ",
             file=sys.stderr,
         )
         return 0, []
@@ -333,8 +333,8 @@ def extract(pptx_path: Path, repo_root: Path) -> int:
         print(f"Rendered {slides_ok} slide composites from {pdf_path.name}")
     else:
         print(
-            f"INFO: sidecar PDF ({pdf_path.name}) が見つからず、スライド合成画像は生成しません。"
-            " pptx を PDF に書き出して並置するとレンダリングされます。",
+            f"INFO: sidecar PDF ({pdf_path.name}) が見つからず，スライド合成画像は生成しません．"
+            " pptx を PDF に書き出して並置するとレンダリングされます．",
             file=sys.stderr,
         )
 
@@ -351,7 +351,7 @@ def main() -> int:
         "--repo-root",
         type=Path,
         default=None,
-        help="リポジトリのルート。未指定時は pptx のパスから自動検出",
+        help="リポジトリのルート．未指定時は pptx のパスから自動検出",
     )
     args = parser.parse_args()
 
@@ -365,7 +365,7 @@ def main() -> int:
         repo_root = detect_repo_root(pptx_path)
     if repo_root is None:
         print(
-            "ERROR: repo root を検出できません。--repo-root で明示してください",
+            "ERROR: repo root を検出できません．--repo-root で明示してください",
             file=sys.stderr,
         )
         return 1
