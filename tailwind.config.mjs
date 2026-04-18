@@ -70,6 +70,9 @@ export default {
         page: '1120px',
         wide: '1200px',
       },
+      transitionTimingFunction: {
+        'out-quart': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
     },
   },
   plugins: [
