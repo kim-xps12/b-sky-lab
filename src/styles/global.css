@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --astro-code-foreground: #0B0B0F;
+  --astro-code-background: #EFF2F5;
+  --astro-code-token-comment: #8B8B93;
+  --astro-code-token-keyword: #083A80;
+  --astro-code-token-string: #0C7A43;
+  --astro-code-token-string-expression: #0C7A43;
+  --astro-code-token-constant: #B4261A;
+  --astro-code-token-function: #0B0B0F;
+  --astro-code-token-parameter: #2A2A30;
+  --astro-code-token-punctuation: #4A4A52;
+  --astro-code-token-link: #0B4FAD;
+}
+
 @layer base {
   body {
     @apply bg-paper-50 text-ink-900 font-sans;

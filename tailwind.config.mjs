@@ -143,6 +143,16 @@ export default {
               fontFamily: theme('fontFamily.mono').join(', '),
               borderRadius: '0',
               padding: '16px',
+              border: `1px solid ${theme('colors.rule.soft')}`,
+              fontSize: '0.85em',
+              lineHeight: '1.6',
+            },
+            'pre code': {
+              backgroundColor: 'transparent',
+              color: 'inherit',
+              padding: '0',
+              fontSize: 'inherit',
+              fontWeight: 'inherit',
             },
             blockquote: {
               fontStyle: 'normal',

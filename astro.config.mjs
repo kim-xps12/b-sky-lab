@@ -12,6 +12,10 @@ export default defineConfig({
     format: 'file',
   },
   markdown: {
+    shikiConfig: {
+      theme: 'css-variables',
+      wrap: false,
+    },
     remarkPlugins: [remarkMath],
     rehypePlugins: [
       [rehypeKatex, { strict: false }],
