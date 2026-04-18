@@ -38,7 +38,7 @@ function isActive(key: string): boolean {
   id="mobile-menu-panel"
   class="fixed top-0 right-0 z-50 h-full w-72 bg-paper-0 border-l border-rule-soft transform translate-x-full transition-transform duration-300"
   aria-label="モバイルナビゲーション"
-  aria-hidden="true"
+  inert
 >
   <div class="flex items-center justify-between h-16 px-6 border-b border-rule-soft">
     <span class="font-mono text-sm uppercase tracking-mono text-ink-500">MENU</span>
@@ -96,7 +96,7 @@ function isActive(key: string): boolean {
         panel.classList.remove('translate-x-full');
       });
       btn.setAttribute('aria-expanded', 'true');
-      panel.setAttribute('aria-hidden', 'false');
+      panel.removeAttribute('inert');
       document.body.style.overflow = 'hidden';
       closeBtn.focus();
       isOpen = true;
@@ -106,7 +106,7 @@ function isActive(key: string): boolean {
       overlay.classList.add('opacity-0');
       panel.classList.add('translate-x-full');
       btn.setAttribute('aria-expanded', 'false');
-      panel.setAttribute('aria-hidden', 'true');
+      panel.setAttribute('inert', '');
       document.body.style.overflow = '';
       setTimeout(() => overlay.classList.add('hidden'), 300);
       isOpen = false;
