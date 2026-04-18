@@ -223,7 +223,20 @@ npm run astro -- --help
 
 # 依存関係の更新（Claude Code は原則やらない。ユーザー判断）
 npm outdated
+
+# テスト（型検査 → ビルド → ブログ URL 不変性 → リンク切れ検出，一気通貫）
+npm test
+
+# テストを個別に実行
+npm run check      # astro check：型と frontmatter スキーマの検査
+npm run test:urls  # 既存ブログ 41 記事の URL が変わっていないかを snapshot と照合（build 後に実行）
+npm run test:links # dist/ 内部リンク切れ検出（build 後に実行）
+
+# ブログ URL snapshot の更新（意図的に URL を変えた時のみ）
+node scripts/check-blog-urls.mjs --update
 ```
+
+テストの内訳と意図は `scripts/check-blog-urls.mjs` の冒頭コメントと `tests/blog-urls.snapshot.json` の `description` を参照．`npm test` は必ず `npm run build` を内部で呼ぶため，事前に手動ビルド不要．
 
 ---
 
