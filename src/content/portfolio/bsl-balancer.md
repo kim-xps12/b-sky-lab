@@ -99,7 +99,7 @@ MIT ライセンスで公開後、コミュニティの皆さんから **「OSS 
   <a href="https://twitter.com/necobut/status/1954914009469309121">@necobut さんによる BSL-Balancer お迎え報告</a>
 </blockquote>
 
-## 関連リソース
+## 参考
 
 - [こんとろラボ「PID制御とは？仕組みと動作イメージを分かりやすく解説！」](https://controlabo.com/pid-control-introduction/) — PID の基礎解説として参照
 - [FreeRTOS `vTaskDelayUntil()` 公式ドキュメント](https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/02-vTaskDelayUntil) — 一定周期ループの実装根拠

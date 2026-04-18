@@ -57,7 +57,7 @@ ROBOTIS 社の DYNAMIXEL TTL シリアルサーボを M5Stack から制御する
 - 余剰ロットを BOOTH にて頒布開始、GitHub に回路データ一式を MIT で公開
 - コミュニティから派生製作の報告が上がるなど、Open Source Robot 活動の一翼としても機能
 
-## 関連リソース
+## 参考
 
 - Qiita アドベントカレンダー記事（DYNAMIXEL × M5Stack の接続回路解説）
 - 同系統の[Feetech サーボ用 IF 基板](/b-sky-lab/portfolio/feetech-servo-if-board.html)（信号レベル・通信仕様違いで別基板として設計）
