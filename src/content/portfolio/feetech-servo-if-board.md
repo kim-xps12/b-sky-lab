@@ -12,6 +12,8 @@ links:
     url: "https://github.com/kim-xps12"
   - label: "関連ブログ記事"
     url: "/b-sky-lab/technology/2023/05/31/feetech_serial_board.html"
+  - label: "関連作例（BSL-Snake）"
+    url: "/b-sky-lab/portfolio/bsl-snake.html"
 order: 1
 ---
 
