@@ -17,61 +17,19 @@
 
 ## 技術スタック
 
-| レイヤ | 採用技術 | バージョン目安 |
-|---|---|---|
-| SSG | Astro | 5.7.x |
-| CSS | Tailwind CSS | 3.4.x |
-| Tailwind プラグイン | `@tailwindcss/typography` | 0.5.x |
-| Astro 連携 | `@astrojs/tailwind` | 6.x |
-| 数式レンダ（既存ブログ用） | `remark-math` + `rehype-katex` | — |
-| ランタイム | Node.js / npm | — |
-| デプロイ | GitHub Actions → GitHub Pages | — |
-
-Jekyll 時代の遺物（`_config.yml` `Gemfile` `_layouts/` `_includes/` `_sass/` `css/main.scss` `index.html` `404.html` `feed.xml` など）がルートに残っていますが，**Astro 移行後は参照されません**．削除・整理は REQUIREMENTS.md の要件「既存ブログ記事の `.md` ファイルのみを継承」に沿って段階的に行ってください．
+Astro + Tailwind CSS + `@tailwindcss/typography`．既存ブログの数式用に `remark-math` + `rehype-katex`．GitHub Actions → GitHub Pages で配信．バージョンは `package.json` を参照．
 
 ---
 
 ## ディレクトリ構造（要点）
 
-```
-.
-├── CLAUDE.md                # 本ファイル（Claude Code 自動読込のためルート直下固定）
-├── docs/
-│   ├── DESIGN_SPEC.md         # デザイン仕様書（最優先参照）
-│   ├── REQUIREMENTS.md        # 要件定義
-│   └── HANDOFF.md             # Claude Code への引き継ぎ書
-├── .claude/skills/
-│   └── create-portfolio/      # ポートフォリオ作例作成ルールの skill
-│       ├── SKILL.md           # 作成ルール本体（旧 docs/PORTFOLIO_AUTHORING.md）
-│       └── template.md        # 作例 .md の雛形（コピペ用）
-├── astro.config.mjs         # base: '/b-sky-lab' 必須
-├── tailwind.config.mjs      # DESIGN_SPEC §2 のトークンに沿って整備
-├── package.json
-├── public/                  # 静的配信リソース
-│   ├── favicon.png
-│   └── images/              # サイト画像。既存ブログ画像は子ディレクトリに温存
-├── src/
-│   ├── content/
-│   │   ├── config.ts        # Content Collections 型定義
-│   │   ├── blog/            # 既存ブログ41件の .md（手を入れない）
-│   │   └── portfolio/       # ポートフォリオ作例の .md（5件）
-│   ├── layouts/
-│   │   └── BaseLayout.astro
-│   ├── components/          # 再設計対象。詳細は DESIGN_SPEC §5
-│   ├── pages/
-│   │   ├── index.astro           # Top
-│   │   ├── about.astro
-│   │   ├── portfolio/
-│   │   │   ├── index.astro       # 一覧
-│   │   │   └── [slug].astro      # 詳細
-│   │   ├── blog/                 # 一覧（新規 or 既存）
-│   │   ├── [...slug].astro       # 既存ブログ記事の動的ルーティング
-│   │   └── 404.astro
-│   └── styles/
-│       └── global.css
-├── dist/                    # astro build 成果物（.gitignore で除外．CI のみで生成）
-└── _posts/ _layouts/ _includes/ _sass/ _data/ _tools/  # Jekyll 時代の遺物
-```
+一般的な Astro プロジェクト配置．本書で強調したい非自明な点のみ挙げる:
+
+- `src/content/blog/`: 既存ブログ 41 件の `.md`．frontmatter も本文も触らない（§1 既存 URL 保持）
+- `src/content/portfolio/`: ポートフォリオ作例の `.md`．追加・編集は `.claude/skills/create-portfolio/SKILL.md` が唯一の一次情報源
+- `src/pages/[...slug].astro`: 既存ブログの `/:categories/:year/:month/:day/:slug.html` 形式を再現する動的ルート
+- `docs/`: `REQUIREMENTS.md`（要件）／`DESIGN_SPEC.md`（デザイン仕様）／`HANDOFF.md`（実装段取り）
+- `dist/` は `.gitignore`，CI のみで生成．ルートに残る `_posts/` は Jekyll 時代の元ネタで Astro からは参照されない（`src/content/blog/` に移行済み，削除可）
 
 ---
 
@@ -109,9 +67,12 @@ npm run preview      # dist/ をローカル配信して確認
 
 REQUIREMENTS §4.5 の通り，既存41件のブログ記事 URL `/:categories/:year/:month/:day/:slug.html` を**絶対に変更しない**こと．外部リンクと SEO 資産を守るための最優先制約です．該当ファイルは `src/content/blog/*.md`，ルーティングは `src/pages/[...slug].astro`．
 
-### 2. BASE_URL の一貫性
+### 2. BASE_URL の扱い
 
-GitHub Pages は `https://kim-xps12.github.io/b-sky-lab/` 配信のため，`astro.config.mjs` の `base: '/b-sky-lab'` を前提に**全ての内部リンク・画像パスを組み立てる**こと．ハードコードした `/b-sky-lab/...` が混在しているので，可能な限り `import.meta.env.BASE_URL` 経由に統一してください．
+GitHub Pages は `https://kim-xps12.github.io/b-sky-lab/` 配信で，`astro.config.mjs` の `base: '/b-sky-lab'` が前提．パスの書き方は配置ごとに使い分ける:
+
+- **`.astro` / `.ts` / `.js`**: `import.meta.env.BASE_URL` を基点に組み立てる（`const base = import.meta.env.BASE_URL.replace(/\/$/, '')` がリポジトリ共通イディオム）．ハードコードの `/b-sky-lab/...` は書かない
+- **`.md`（Content Collections）**: Markdown は `import.meta.env.BASE_URL` を補間できないため，`/b-sky-lab/...` の絶対パスで書く（意図的）．frontmatter の `thumbnail` `links.url`・本文の画像・内部リンクすべてに適用．詳細は `.claude/skills/create-portfolio/SKILL.md` §3.1 / §6.3 / §7.1
 
 ### 3. `.md` だけで新規作例・記事が追加できる体制の維持
 
@@ -141,33 +102,9 @@ REQUIREMENTS §4.6．`BaseLayout.astro` に既に組み込み済み．改修時�
 
 ## コンテンツデータ
 
-### ポートフォリオ作例（5件）
-
-| slug | カテゴリ | タイトル |
-|---|---|---|
-| `bsl-snake` | robot | ヘビ型ロボット BSL-Snake /ｽﾈｰｸﾁｬﾝ |
-| `bsl-balancer` | robot | 対向二輪型倒立振子 BSL-Balancer /ﾀｲﾘﾝﾁｬﾝ |
-| `feetech-servo-if-board` | board | Feetechサーボ用M5Stack向けIF基板 |
-| `dynamixel-servo-if-board` | board | DYNAMIXELサーボ用M5Stack向けIF基板 |
-| `wireless-split-keyboard` | gadget | 完全無線型左右分割キーボード |
-
-**サムネイル画像は現在全件プレースホルダ（`icon_mini.jpg`）**．実写画像は後日ユーザーが差し込みます．
-
-### SNS リンク
-
-| プラットフォーム | アカウント | 説明 |
-|---|---|---|
-| Twitter/X | `@eternalfriend17` | 日々の発信 |
-| GitHub | `kim-xps12` | OSS公開 |
-| Qiita | `B-SKY-Lab` | ソフトウェアのニッチ・細かいトピック |
-| note | `b_sky_lab` | 技術記事全般 |
-| LinkedIn | 木村優太郎 | 節目で更新 |
-
-詳細は REQUIREMENTS §2.4，現状実装は `src/components/SnsLinks.astro` と `src/components/Footer.astro`．
-
-### Timeline（略歴）
-
-`src/components/Timeline.astro` 内の `events` 配列は**仮データ**（2018年大学入学〜2023年独立など，未確認）．実経歴の差し替えはユーザー側の後続作業で，Claude Code はデータ構造を触りません．ただし差し替えを容易にするため，`events` を `src/content/profile.ts` に切り出すリファクタは推奨．
+- **ポートフォリオ作例**: 一覧は `src/content/portfolio/` 配下の `.md` を参照．追加・編集ルールは `.claude/skills/create-portfolio/SKILL.md`．
+- **SNS リンク**: 実装は `src/components/SnsLinks.astro` と `src/components/Footer.astro`．詳細は REQUIREMENTS §2.4．
+- **Timeline（略歴）**: `src/components/Timeline.astro` の `events` は実経歴差し替え待ち．Claude Code はデータ構造（型・配列形状）を触らず，差し替えはユーザーが行う．
 
 ---
 
@@ -273,9 +210,4 @@ node scripts/check-blog-urls.mjs --update
 
 ---
 
-## 改訂履歴
-
-| 日付 | 版 | 変更者 | 変更概要 |
-|---|---|---|---|
-| 2026-04-18 | 1.0 | 孔明 / Cowork | 初版作成 |
-| 2026-04-18 | 1.1 | 孔明 / Claude Code | 冒頭プロジェクト概要の肩書きを「フリーランス」から「IT企業SWエンジニア＋博士後期課程＋個人でロボット開発」に修正 |
+改訂履歴は `git log CLAUDE.md` を参照．
