@@ -4,7 +4,7 @@ titleEn: "DYNAMIXEL Servo Interface Board for M5Stack"
 description: "DYNAMIXEL 系シリアルサーボを M5Stack の GROVE ポートから 1 本で制御するためのコンパクトな半二重 UART IF 基板。BSL-Balancer の支援基板として設計し、MIT ライセンスで公開＋ BOOTH で頒布中。"
 descriptionEn: "A compact half-duplex UART interface board that lets an M5Stack drive DYNAMIXEL TTL servos over a single GROVE cable. Designed to support BSL-Balancer, released under MIT and distributed via BOOTH."
 category: board
-thumbnail: /b-sky-lab/images/icon_mini.jpg
+thumbnail: /b-sky-lab/images/portfolio/dynamixel-servo-if-board/cover.jpg
 date: 2023-09-12
 tags: [PCB, DYNAMIXEL, M5Stack, Serial Servo, KiCad, Interface Board]
 links:
@@ -18,6 +18,8 @@ order: 2
 ## 概要
 
 ROBOTIS 社の DYNAMIXEL TTL シリアルサーボを M5Stack から制御するための半二重 UART インターフェース基板です。M5Stack の GROVE ケーブル 1 本だけで指令値送信と FB 値受信の双方向通信を完結できます。[BSL-Balancer](/b-sky-lab/portfolio/bsl-balancer.html) の支援基板として設計し、余剰を BOOTH で頒布、回路データ一式を MIT ライセンスで GitHub 公開しています。
+
+![BSL-Balancer に組み込まれた IF 基板](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/01_integrated.jpg)
 
 ## コンセプト
 
@@ -43,6 +45,10 @@ ROBOTIS 社の DYNAMIXEL TTL シリアルサーボを M5Stack から制御する
 - **M5Stack 親和形状**: GROVE ケーブル 1 本で完結する配置にし、Core2 / Basic / StickC 系のいずれからも使えるよう汎用化
 - **組み込みやすいコンパクトサイズ**: 実機（BSL-Balancer）への組み込みを優先し、胴体サイズを圧迫しないフットプリントに収めている
 - **FB 値取得にも対応**: 位置・電流・温度などサーボ側の FB を Protocol 2.0 経由で読み出せるため、教材として PID 応答の可視化や外乱観測にも使える
+
+![KiCAD 回路図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/02_schematic.jpg)
+
+![KiCAD パターン図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/03_pattern.jpg)
 
 ## 開発の経緯 / 頒布
 
