@@ -1,43 +1,83 @@
 ---
 const navItems = [
-  { label: 'Top', href: '/b-sky-lab/' },
-  { label: 'Portfolio', href: '/b-sky-lab/portfolio.html' },
-  { label: 'Blog Archive', href: '/b-sky-lab/blog.html' },
-  { label: 'About', href: '/b-sky-lab/about.html' },
+  { key: 'top',       label: 'TOP',       href: '/b-sky-lab/',              title: 'トップ' },
+  { key: 'portfolio', label: 'PORTFOLIO', href: '/b-sky-lab/portfolio.html', title: 'ポートフォリオ' },
+  { key: 'blog',      label: 'BLOG',      href: '/b-sky-lab/blog.html',      title: 'ブログアーカイブ' },
+  { key: 'about',     label: 'ABOUT',     href: '/b-sky-lab/about.html',     title: 'プロフィール・略歴' },
 ];
+
+const rawPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const stripped = rawPath.startsWith(base) ? rawPath.slice(base.length) : rawPath;
+const path = stripped === '' ? '/' : stripped;
+
+function isActive(key: string): boolean {
+  if (key === 'top') {
+    return path === '/' || path === '/index.html';
+  }
+  if (key === 'portfolio') {
+    return path === '/portfolio.html' || path.startsWith('/portfolio/');
+  }
+  if (key === 'blog') {
+    if (path === '/blog.html' || path.startsWith('/blog/')) return true;
+    return /^\/[^/]+\/\d{4}\/\d{2}\/\d{2}\/.+\.html$/.test(path);
+  }
+  if (key === 'about') {
+    return path === '/about.html';
+  }
+  return false;
+}
 ---
 
-<!-- Overlay -->
 <div
   id="mobile-menu-overlay"
-  class="fixed inset-0 z-40 bg-base-950/50 hidden transition-opacity duration-300 opacity-0"
+  class="fixed inset-0 z-40 bg-ink-900/50 hidden opacity-0 transition-opacity duration-300"
 ></div>
 
-<!-- Slide-in Panel -->
-<div
+<aside
   id="mobile-menu-panel"
-  class="fixed top-0 right-0 z-50 h-full w-64 bg-white shadow-xl transform translate-x-full transition-transform duration-300"
+  class="fixed top-0 right-0 z-50 h-full w-72 bg-paper-0 border-l border-rule-soft transform translate-x-full transition-transform duration-300"
+  aria-label="モバイルナビゲーション"
+  aria-hidden="true"
 >
-  <div class="flex items-center justify-between p-4 border-b border-base-200">
-    <span class="font-bold text-base-800">Menu</span>
-    <button id="mobile-menu-close" class="p-2 text-base-600 hover:text-accent" aria-label="メニューを閉じる">
+  <div class="flex items-center justify-between h-16 px-6 border-b border-rule-soft">
+    <span class="font-mono text-sm uppercase tracking-mono text-ink-500">MENU</span>
+    <button
+      id="mobile-menu-close"
+      class="p-3 -mr-3 text-ink-900 hover:text-accent-700 transition-colors"
+      aria-label="メニューを閉じる"
+    >
       <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
 
-  <nav class="flex flex-col p-4 gap-1">
-    {navItems.map(({ label, href }) => (
-      <a
-        href={href}
-        class="block px-4 py-3 rounded-lg text-base-700 hover:bg-base-100 hover:text-accent no-underline font-medium transition-colors"
-      >
-        {label}
-      </a>
-    ))}
+  <nav aria-label="モバイルメニュー">
+    <ul class="divide-y divide-rule-soft border-b border-rule-soft">
+      {navItems.map(({ key, label, href, title }) => {
+        const active = isActive(key);
+        return (
+          <li>
+            <a
+              href={href}
+              title={title}
+              aria-current={active ? 'page' : undefined}
+              class:list={[
+                'block px-6 py-4 font-mono text-sm uppercase tracking-mono no-underline hover:no-underline transition-colors',
+                active
+                  ? 'text-accent-500'
+                  : 'text-ink-900 hover:text-accent-700',
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
   </nav>
-</div>
+</aside>
 
 <script is:inline>
   document.addEventListener('DOMContentLoaded', () => {
@@ -45,6 +85,9 @@ const navItems = [
     const overlay = document.getElementById('mobile-menu-overlay');
     const panel = document.getElementById('mobile-menu-panel');
     const closeBtn = document.getElementById('mobile-menu-close');
+    if (!btn || !overlay || !panel || !closeBtn) return;
+
+    let isOpen = false;
 
     function open() {
       overlay.classList.remove('hidden');
@@ -53,17 +96,28 @@ const navItems = [
         panel.classList.remove('translate-x-full');
       });
       btn.setAttribute('aria-expanded', 'true');
+      panel.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      closeBtn.focus();
+      isOpen = true;
     }
 
     function close() {
       overlay.classList.add('opacity-0');
       panel.classList.add('translate-x-full');
       btn.setAttribute('aria-expanded', 'false');
+      panel.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
       setTimeout(() => overlay.classList.add('hidden'), 300);
+      isOpen = false;
+      btn.focus();
     }
 
     btn.addEventListener('click', open);
     overlay.addEventListener('click', close);
     closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen) close();
+    });
   });
 </script>
