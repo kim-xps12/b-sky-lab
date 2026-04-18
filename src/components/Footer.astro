@@ -2,7 +2,10 @@
 const year = new Date().getFullYear();
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-const navColumns = [
+type NavItem = { label: string; href: string; external?: boolean };
+type NavColumn = { heading: string; items: NavItem[] };
+
+const navColumns: NavColumn[] = [
   {
     heading: 'NAVIGATION',
     items: [
