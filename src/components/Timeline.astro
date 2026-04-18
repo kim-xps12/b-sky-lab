@@ -1,21 +1,34 @@
 ---
 import { events } from '../content/profile';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="py-12 border-t-2 border-b-2 border-ink-900">
-  <h2 class="sr-only">Timeline</h2>
+<section class="py-12 border-b-2 border-ink-900">
+  <header class="mb-8 md:mb-10">
+    <h2 class="font-sans font-bold text-2xl md:text-3xl text-ink-900 tracking-tightish">Timeline</h2>
+    <div class="mt-4 border-b-2 border-ink-900"></div>
+  </header>
 
   <ul class="space-y-12">
-    {events.map(({ year, title, description, tags }) => (
+    {events.map(({ year, title, description, tags, link }) => (
       <li class="grid grid-cols-12 gap-x-6">
         <div class="col-span-4 md:col-span-3">
-          <span class="block font-mono font-medium text-3xl md:text-4xl text-ink-900 leading-none">
+          <span class="block font-mono font-medium text-2xl md:text-3xl text-ink-900 leading-none">
             {year}
           </span>
         </div>
         <div class="col-span-8 md:col-span-9">
           <h3 class="font-sans font-bold text-lg text-ink-900">{title}</h3>
           <p class="font-sans text-base text-ink-500 mt-2">{description}</p>
+          {link && (
+            <a
+              href={`${base}${link.href}`}
+              class="inline-block mt-3 font-mono text-xs tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+            >
+              → {link.label}
+            </a>
+          )}
           {tags && tags.length > 0 && (
             <p class="font-mono text-xs uppercase tracking-mono text-ink-500 mt-3">
               {tags.map((t) => `# ${t}`).join('   ')}
