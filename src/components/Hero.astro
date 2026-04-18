@@ -1,45 +1,55 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 
-<section class="relative overflow-hidden bg-gradient-to-br from-base-50 via-white to-blue-50">
-  <div class="max-w-5xl mx-auto px-4 py-20 md:py-28 text-center">
-    <!-- Icon -->
-    <img
-      src="/b-sky-lab/images/icon_mini.jpg"
-      alt="B-SKY Lab"
-      class="w-24 h-24 rounded-full mx-auto mb-6 border-2 border-base-200 shadow-md"
-    />
+<section class="relative bg-paper-50 border-b border-rule-hard">
+  <div class="max-w-wide mx-auto px-6 md:px-10 py-20 md:py-28">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-x-6 gap-y-10 items-start">
+      <div class="md:col-span-9">
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">
+          B-SKY LAB&nbsp;/&nbsp;ROBOTICS ENGINEERING PORTFOLIO&nbsp;/&nbsp;EST. 2020
+        </p>
 
-    <!-- Site Name -->
-    <h1 class="text-4xl md:text-5xl font-bold text-base-800 mb-4">
-      B-SKY Lab
-    </h1>
+        <div class="mt-10 flex items-baseline gap-4">
+          <h1 class="font-mono font-medium text-4xl md:text-5xl text-ink-900 tracking-tightish">
+            B-SKY Lab
+          </h1>
+          <span class="font-mono text-xs uppercase tracking-mono text-ink-300" aria-hidden="true">
+            # 001
+          </span>
+        </div>
 
-    <!-- Catchcopy -->
-    <p class="text-lg md:text-xl text-base-500 mb-8 max-w-xl mx-auto">
-      ロボティクスエンジニアのポートフォリオ &amp; 技術ブログ
-    </p>
+        <p class="mt-6 font-sans font-medium text-lg md:text-xl text-ink-900 tracking-jpNormal leading-snug">
+          ロボティクスの制作と、<br />その周辺の記録。
+        </p>
 
-    <!-- CTA Buttons -->
-    <div class="flex flex-wrap items-center justify-center gap-4">
-      <a
-        href="/b-sky-lab/portfolio.html"
-        class="inline-flex items-center gap-2 bg-accent hover:bg-accent-dark text-white font-medium px-6 py-3 rounded-lg transition-colors no-underline"
-      >
-        Portfolio
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
-      </a>
-      <a
-        href="/b-sky-lab/about.html"
-        class="inline-flex items-center gap-2 border border-base-300 hover:border-accent text-base-700 hover:text-accent font-medium px-6 py-3 rounded-lg transition-colors no-underline"
-      >
-        About
-      </a>
+        <p class="mt-6 font-sans text-base text-ink-500 max-w-[560px]">
+          ロボット・基板・ガジェットの制作ログと、ソフトウェア／ハードウェアにまつわる技術の備忘録。フリーランスのロボティクスエンジニアによる個人ポートフォリオです。
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <a
+            href={`${base}/portfolio.html`}
+            class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+          >
+            → PORTFOLIO
+          </a>
+          <a
+            href={`${base}/about.html`}
+            class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+          >
+            → ABOUT
+          </a>
+        </div>
+      </div>
+
+      <aside class="md:col-span-3 md:text-right" aria-label="サイト計測メタ">
+        <dl class="font-mono text-xs uppercase tracking-mono text-ink-500 leading-6 not-italic">
+          <div><dt class="inline">LAT</dt> <dd class="inline">35.68</dd></div>
+          <div><dt class="inline">LON</dt> <dd class="inline">139.76</dd></div>
+          <div><dt class="inline">UPD</dt> <dd class="inline">2026.04</dd></div>
+        </dl>
+      </aside>
     </div>
   </div>
-
-  <!-- Decorative element -->
-  <div class="absolute -bottom-1 left-0 right-0 h-8 bg-gradient-to-t from-base-50 to-transparent"></div>
 </section>
