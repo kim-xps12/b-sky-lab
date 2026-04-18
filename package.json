@@ -7,7 +7,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check": "astro check",
+    "test:urls": "node scripts/check-blog-urls.mjs",
+    "test:links": "linkinator dist --recurse --skip \"^https?://(?!localhost)\" --url-rewrite-search \"/b-sky-lab/\" --url-rewrite-replace \"/\"",
+    "test": "npm run check && npm run build && npm run test:urls && npm run test:links"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -21,5 +25,10 @@
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0",
     "tailwindcss": "^3.4.17"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "linkinator": "^6.1.2",
+    "typescript": "^5.7.3"
   }
 }
