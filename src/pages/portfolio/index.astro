@@ -35,7 +35,7 @@ const grouped = categories
     <p class="text-ink-500 mb-10">これまでの製作実績の一覧です</p>
 
     {grouped.map(({ key, label, items: groupItems }) => (
-      <section class="mb-12" id={key}>
+      <section class="mb-12 scroll-mt-20 md:scroll-mt-24" id={key}>
         <h2 class="text-xl font-bold text-ink-900 mb-6 border-b border-rule-soft pb-2">
           {label}
         </h2>
