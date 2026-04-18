@@ -81,8 +81,10 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、M5Stack Core2 と DYNAMIXEL 
 
 - **2024-07-14 スタックチャンお誕生日会 2024**（LT） — 開発記録と OSS 公開方針の発表。本ポートフォリオページは同 LT スライドを一次情報源として再構成
 
+MIT ライセンスで公開後、コミュニティの皆さんから **「OSS としてお迎えしていただいた」** 報告を多数いただいています。下記は @necobut さんの事例です。
+
 <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true">
-  <a href="https://twitter.com/necobut/status/1954914009469309121">コミュニティからの「お迎え」報告（@necobut）</a>
+  <a href="https://twitter.com/necobut/status/1954914009469309121">@necobut さんによる BSL-Balancer お迎え報告</a>
 </blockquote>
 
 ## 関連リソース
