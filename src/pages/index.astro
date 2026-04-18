@@ -32,7 +32,7 @@ const snsLinks = [
         View all &rarr;
       </a>
     </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div class="border-t border-ink-900 pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {portfolioItems.map((item) => (
         <PortfolioCard
           title={item.data.title}
@@ -40,6 +40,7 @@ const snsLinks = [
           description={item.data.description}
           thumbnail={item.data.thumbnail}
           slug={item.id.replace(/\.md$/, '')}
+          category={item.data.category}
           tags={item.data.tags}
         />
       ))}
