@@ -1,4 +1,11 @@
 ---
+interface Props {
+  showHeading?: boolean;
+  sectionClass?: string;
+}
+
+const { showHeading = true, sectionClass = 'py-12' } = Astro.props;
+
 const snsLinks = [
   {
     label: 'Twitter / X',
@@ -38,8 +45,10 @@ const snsLinks = [
 ];
 ---
 
-<section class="py-12">
-  <h2 class="font-sans font-bold text-xl text-ink-900 mb-6">Links</h2>
+<section class={sectionClass}>
+  {showHeading && (
+    <h2 class="font-sans font-bold text-xl text-ink-900 mb-6">Links</h2>
+  )}
 
   <ul class="border-t border-rule-soft">
     {snsLinks.map(({ label, handle, href, description, icon }) => (
