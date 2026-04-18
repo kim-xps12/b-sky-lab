@@ -4,7 +4,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
 
-// Latest portfolio items (up to 3)
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const portfolioItems = (await getCollection('portfolio')).sort((a, b) => {
   const orderA = a.data.order ?? 999;
   const orderB = b.data.order ?? 999;
@@ -13,26 +14,34 @@ const portfolioItems = (await getCollection('portfolio')).sort((a, b) => {
 }).slice(0, 3);
 
 const snsLinks = [
-  { label: 'Twitter / X', handle: '@eternalfriend17', href: 'https://x.com/eternalfriend17', icon: 'x' },
-  { label: 'GitHub', handle: 'kim-xps12', href: 'https://github.com/kim-xps12', icon: 'github' },
-  { label: 'Qiita', handle: 'B-SKY-Lab', href: 'https://qiita.com/B-SKY-Lab', icon: 'qiita' },
-  { label: 'note', handle: 'b_sky_lab', href: 'https://note.com/b_sky_lab', icon: 'note' },
+  { label: 'Twitter / X', href: 'https://x.com/eternalfriend17', icon: 'x' },
+  { label: 'GitHub', href: 'https://github.com/kim-xps12', icon: 'github' },
+  { label: 'Qiita', href: 'https://qiita.com/B-SKY-Lab', icon: 'qiita' },
+  { label: 'note', href: 'https://note.com/b_sky_lab', icon: 'note' },
+  {
+    label: 'LinkedIn',
+    href: 'https://www.linkedin.com/in/%E5%84%AA%E5%A4%AA%E9%83%8E-%E6%9C%A8%E6%9D%91-b52684196/',
+    icon: 'linkedin',
+  },
 ];
 ---
 
 <BaseLayout>
-  <!-- Hero -->
   <Hero />
 
-  <!-- Latest Portfolio -->
-  <section class="max-w-wide mx-auto px-6 md:px-10 py-12">
-    <div class="flex items-center justify-between mb-6">
-      <h2 class="text-xl md:text-2xl font-bold text-base-800">Portfolio</h2>
-      <a href="/b-sky-lab/portfolio.html" class="text-sm text-accent hover:text-accent-dark no-underline font-medium">
-        View all &rarr;
-      </a>
-    </div>
-    <div class="border-t border-ink-900 pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+  <!-- NO. 01 / RECENT WORK -->
+  <section class="max-w-page mx-auto px-6 md:px-10 py-12 md:py-20">
+    <header>
+      <div class="flex items-baseline justify-between">
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO. 01</p>
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">RECENT</p>
+      </div>
+      <h2 class="mt-3 font-sans font-bold text-3xl text-ink-900 tracking-tightish">Recent Work</h2>
+      <p class="mt-1 font-sans text-base text-ink-500">最新の制作</p>
+      <div class="mt-4 border-b-2 border-ink-900"></div>
+    </header>
+
+    <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
       {portfolioItems.map((item) => (
         <PortfolioCard
           title={item.data.title}
@@ -45,63 +54,99 @@ const snsLinks = [
         />
       ))}
     </div>
+
+    <p class="mt-10 text-right">
+      <a
+        href={`${base}/portfolio.html`}
+        class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+      >
+        → VIEW ALL PORTFOLIO
+      </a>
+    </p>
   </section>
 
-  <!-- About & SNS -->
-  <section class="bg-base-100">
-    <div class="max-w-5xl mx-auto px-4 py-12">
-      <div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
-        <!-- Mini Profile -->
-        <div class="flex-1 text-center md:text-left">
-          <div class="flex items-center gap-4 mb-4 justify-center md:justify-start">
-            <img src="/b-sky-lab/images/icon_mini.jpg" alt="B-SKY Lab" class="w-16 h-16 rounded-full border border-base-200" />
-            <div>
-              <h2 class="text-xl font-bold text-base-800">孔明</h2>
-              <p class="text-sm text-base-400">Robotics Engineer / Freelance</p>
-            </div>
-          </div>
-          <p class="text-sm text-base-600 leading-relaxed mb-4">
-            ロボティクスをメインに活動するフリーランスエンジニア。ロボット制作・基板設計・ガジェット制作が趣味です。
-          </p>
-          <a href="/b-sky-lab/about.html" class="text-sm text-accent hover:text-accent-dark no-underline font-medium">
-            More about me &rarr;
-          </a>
-        </div>
-
-        <!-- SNS Links -->
-        <div class="shrink-0 w-full md:w-auto">
-          <h3 class="text-sm font-semibold text-base-500 uppercase tracking-wide mb-3 text-center md:text-left">Links</h3>
-          <div class="grid grid-cols-2 gap-3">
-            {snsLinks.map(({ label, handle, href, icon }) => (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="flex items-center gap-3 p-3 rounded-lg border border-base-200 hover:border-accent hover:shadow-sm transition-all no-underline group"
-              >
-                <span class="shrink-0 w-8 h-8 flex items-center justify-center rounded-full bg-white text-base-400 group-hover:text-accent transition-colors">
-                  {icon === 'x' && (
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                    </svg>
-                  )}
-                  {icon === 'github' && (
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-                      <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
-                    </svg>
-                  )}
-                  {icon === 'qiita' && <span class="text-sm font-bold">Q</span>}
-                  {icon === 'note' && <span class="text-sm font-bold">n</span>}
-                </span>
-                <div class="min-w-0">
-                  <span class="block text-sm font-medium text-base-700 group-hover:text-accent transition-colors">{label}</span>
-                  <span class="block text-xs text-base-400 truncate">{handle}</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
+  <!-- NO. 02 / SHORT BIO -->
+  <section class="max-w-page mx-auto px-6 md:px-10 py-12 md:py-20">
+    <header>
+      <div class="flex items-baseline justify-between">
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO. 02</p>
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">ABOUT</p>
       </div>
+      <h2 class="mt-3 font-sans font-bold text-3xl text-ink-900 tracking-tightish">Short Bio</h2>
+      <p class="mt-1 font-sans text-base text-ink-500">プロフィール要約</p>
+      <div class="mt-4 border-b-2 border-ink-900"></div>
+    </header>
+
+    <div class="mt-10 max-w-[640px]">
+      <p class="font-sans text-base text-ink-900 leading-[1.85]">
+        本業はIT企業のソフトウェアエンジニア．博士後期課程在学中．専門はロボット工学や制御工学です．メカ/エレキ/ソフト/デザイン，一通り全部自分で作ります．「可愛く動く機械」が好きです．
+      </p>
+      <p class="mt-8">
+        <a
+          href={`${base}/about.html`}
+          class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+        >
+          → MORE ABOUT ME
+        </a>
+      </p>
     </div>
+  </section>
+
+  <!-- NO. 03 / LINKS -->
+  <section class="max-w-page mx-auto px-6 md:px-10 py-12 md:py-20">
+    <header>
+      <div class="flex items-baseline justify-between">
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO. 03</p>
+        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">SNS</p>
+      </div>
+      <h2 class="mt-3 font-sans font-bold text-3xl text-ink-900 tracking-tightish">Links</h2>
+      <p class="mt-1 font-sans text-base text-ink-500">SNS / 発信</p>
+      <div class="mt-4 border-b-2 border-ink-900"></div>
+    </header>
+
+    <ul class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      {snsLinks.map(({ label, href, icon }) => (
+        <li>
+          <a
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+            class="inline-flex items-center justify-center w-12 h-12 text-ink-900 hover:text-accent-500 transition-colors no-underline hover:no-underline"
+          >
+            {icon === 'x' && (
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            )}
+            {icon === 'github' && (
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            )}
+            {icon === 'qiita' && (
+              <span class="font-mono font-bold text-lg leading-none">Q</span>
+            )}
+            {icon === 'note' && (
+              <span class="font-mono font-bold text-lg leading-none">n</span>
+            )}
+            {icon === 'linkedin' && (
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-8">
+      <a
+        href={`${base}/about.html#links`}
+        class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+      >
+        → VIEW ALL LINKS
+      </a>
+    </p>
   </section>
 </BaseLayout>
