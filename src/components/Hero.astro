@@ -1,5 +1,27 @@
 ---
+import { getCollection } from 'astro:content';
+
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const [portfolio, blog] = await Promise.all([
+  getCollection('portfolio'),
+  getCollection('blog'),
+]);
+
+const worksCount = portfolio.length;
+const postsCount = blog.length;
+
+const latestMs = [
+  ...portfolio.map((e) => e.data.date.getTime()),
+  ...blog.map((e) =>
+    (e.data.lastupdate ?? e.data.firstposted ?? e.data.date).getTime()
+  ),
+].reduce((a, b) => (b > a ? b : a), 0);
+
+const latestDate = latestMs > 0 ? new Date(latestMs) : new Date();
+const lastUpdated = `${latestDate.getFullYear()}.${String(latestDate.getMonth() + 1).padStart(2, '0')}`;
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
 ---
 
 <section class="relative bg-paper-50 border-b border-rule-hard">
@@ -10,14 +32,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
           B-SKY LAB&nbsp;/&nbsp;ROBOTICS ENGINEERING PORTFOLIO&nbsp;/&nbsp;EST. 2020
         </p>
 
-        <div class="mt-10 flex items-baseline gap-4">
-          <h1 class="font-mono font-medium text-4xl md:text-5xl text-ink-900 tracking-tightish">
-            B-SKY Lab
-          </h1>
-          <span class="font-mono text-xs uppercase tracking-mono text-ink-300" aria-hidden="true">
-            # 001
-          </span>
-        </div>
+        <h1 class="mt-10 font-mono font-medium text-4xl md:text-5xl text-ink-900 tracking-tightish">
+          B-SKY Lab
+        </h1>
 
         <p class="mt-6 font-sans font-medium text-lg md:text-xl text-ink-900 tracking-jpNormal leading-snug">
           ロボティクスの制作と、<br />その周辺の記録。
@@ -43,11 +60,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
       </div>
 
-      <aside class="md:col-span-3 md:text-right" aria-label="サイト計測メタ">
-        <dl class="font-mono text-xs uppercase tracking-mono text-ink-500 leading-6 not-italic">
-          <div><dt class="inline">LAT</dt> <dd class="inline">35.68</dd></div>
-          <div><dt class="inline">LON</dt> <dd class="inline">139.76</dd></div>
-          <div><dt class="inline">UPD</dt> <dd class="inline">2026.04</dd></div>
+      <aside class="md:col-span-3 md:text-right" aria-label="サイト指標">
+        <dl class="font-mono text-xs uppercase tracking-mono text-ink-500 leading-6">
+          <div><dt class="inline">Last Updated</dt> <dd class="inline ml-2">{lastUpdated}</dd></div>
+          <div><dt class="inline">Works</dt> <dd class="inline ml-2">{pad2(worksCount)}</dd></div>
+          <div><dt class="inline">Posts</dt> <dd class="inline ml-2">{pad2(postsCount)}</dd></div>
         </dl>
       </aside>
     </div>
