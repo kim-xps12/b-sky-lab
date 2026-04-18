@@ -1,43 +1,69 @@
 ---
 const navItems = [
-  { label: 'Top', href: '/b-sky-lab/' },
-  { label: 'Portfolio', href: '/b-sky-lab/portfolio.html' },
-  { label: 'Blog Archive', href: '/b-sky-lab/blog.html' },
-  { label: 'About', href: '/b-sky-lab/about.html' },
+  { key: 'top',       label: 'TOP',       href: '/b-sky-lab/',              title: 'トップ' },
+  { key: 'portfolio', label: 'PORTFOLIO', href: '/b-sky-lab/portfolio.html', title: 'ポートフォリオ' },
+  { key: 'blog',      label: 'BLOG',      href: '/b-sky-lab/blog.html',      title: 'ブログアーカイブ' },
+  { key: 'about',     label: 'ABOUT',     href: '/b-sky-lab/about.html',     title: 'プロフィール・略歴' },
 ];
 
-const currentPath = Astro.url.pathname;
+const rawPath = Astro.url.pathname;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const stripped = rawPath.startsWith(base) ? rawPath.slice(base.length) : rawPath;
+const path = stripped === '' ? '/' : stripped;
+
+function isActive(key: string): boolean {
+  if (key === 'top') {
+    return path === '/' || path === '/index.html';
+  }
+  if (key === 'portfolio') {
+    return path === '/portfolio.html' || path.startsWith('/portfolio/');
+  }
+  if (key === 'blog') {
+    if (path === '/blog.html' || path.startsWith('/blog/')) return true;
+    return /^\/[^/]+\/\d{4}\/\d{2}\/\d{2}\/.+\.html$/.test(path);
+  }
+  if (key === 'about') {
+    return path === '/about.html';
+  }
+  return false;
+}
 ---
 
-<header class="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-base-200">
-  <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/b-sky-lab/" class="flex items-center gap-2 text-base-800 hover:text-accent no-underline">
-      <img src="/b-sky-lab/favicon.png" alt="" class="h-8 w-8" />
-      <span class="font-bold text-lg">B-SKY Lab</span>
+<header class="sticky top-0 z-30 bg-paper-50/85 backdrop-blur-sm border-b border-rule-soft">
+  <div class="max-w-wide mx-auto px-6 md:px-10 h-16 md:h-[72px] flex items-center justify-between">
+    <a
+      href="/b-sky-lab/"
+      class="flex items-center gap-3 text-ink-900 hover:text-ink-900 hover:no-underline"
+      aria-label="B-SKY Lab ホーム"
+    >
+      <img src="/b-sky-lab/favicon.png" alt="" class="h-7 w-7" />
+      <span class="font-mono text-sm uppercase tracking-mono">B-SKY Lab</span>
     </a>
 
-    <!-- Desktop Nav -->
-    <nav class="hidden md:flex items-center gap-6">
-      {navItems.map(({ label, href }) => (
-        <a
-          href={href}
-          class:list={[
-            'text-sm font-medium no-underline transition-colors',
-            currentPath === href || (href !== '/b-sky-lab/' && currentPath.startsWith(href.replace('.html', '')))
-              ? 'text-accent'
-              : 'text-base-600 hover:text-accent',
-          ]}
-        >
-          {label}
-        </a>
-      ))}
+    <nav class="hidden md:flex items-center gap-8" aria-label="グローバルナビゲーション">
+      {navItems.map(({ key, label, href, title }) => {
+        const active = isActive(key);
+        return (
+          <a
+            href={href}
+            title={title}
+            aria-current={active ? 'page' : undefined}
+            class:list={[
+              'font-mono text-xs uppercase tracking-mono transition-colors',
+              active
+                ? 'text-accent-500 underline underline-offset-8 decoration-1 decoration-accent-500'
+                : 'text-ink-900 no-underline hover:no-underline hover:text-accent-700',
+            ]}
+          >
+            {label}
+          </a>
+        );
+      })}
     </nav>
 
-    <!-- Hamburger Button (mobile) -->
     <button
       id="mobile-menu-btn"
-      class="md:hidden p-2 text-base-600 hover:text-accent"
+      class="md:hidden p-2 -mr-2 text-ink-900 hover:text-accent-700 transition-colors"
       aria-label="メニューを開く"
       aria-expanded="false"
     >
