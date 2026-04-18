@@ -17,7 +17,7 @@ order: 2
 
 ## 概要
 
-BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、M5Stack Core2 と DYNAMIXEL XL330、単 4 乾電池 3 本で動く対向二輪型の倒立振子ロボットです。「制御が専門であるにもかかわらず自分で倒立振子を作ったことがなかった」という反省をきっかけに、**「制御工学を実機で手軽に学べる教材」** を目指してメカ・エレキ・制御・ソフトをフルスクラッチで開発。大輪の花を象ったスタックチャン風の顔が特徴で、成果物一式を MIT ライセンスで公開し Open Source Robot (OSR) を実践しています。
+BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は、ししかわ氏（[@meganetaaan](https://github.com/meganetaaan)）のすーぱーかわいいオープンソースロボット [ｽﾀｯｸﾁｬﾝ](https://github.com/meganetaaan/stack-chan) の派生開発として制作した、M5Stack Core2 と DYNAMIXEL XL330、単 4 乾電池 3 本で動く対向二輪型の倒立振子ロボットです。「制御が専門であるにもかかわらず自分で倒立振子を作ったことがなかった」という反省をきっかけに、**「制御工学を実機で手軽に学べる教材」** を目指してメカ・エレキ・制御・ソフトをフルスクラッチで開発。大輪の花を象ったｽﾀｯｸﾁｬﾝ風の顔（大輪の花 face）が特徴で、成果物一式を MIT ライセンスで公開し Open Source Robot (OSR) を実践しています。
 
 ![BSL-Balancer 機体全景](/b-sky-lab/images/portfolio/bsl-balancer/01_overview.jpg)
 
@@ -103,4 +103,4 @@ MIT ライセンスで公開後、コミュニティの皆さんから **「OSS 
 
 - [こんとろラボ「PID制御とは？仕組みと動作イメージを分かりやすく解説！」](https://controlabo.com/pid-control-introduction/) — PID の基礎解説として参照
 - [FreeRTOS `vTaskDelayUntil()` 公式ドキュメント](https://www.freertos.org/Documentation/02-Kernel/04-API-references/02-Task-control/02-vTaskDelayUntil) — 一定周期ループの実装根拠
-- [Stack-Chan（@meganetaaan）](https://github.com/meganetaaan/stack-chan) — 大輪の花 face の意匠的な着想元
+- [Stack-Chan（@meganetaaan）](https://github.com/meganetaaan/stack-chan) — すーぱーかわいいオープンソースロボット[ｽﾀｯｸﾁｬﾝ]のリポジトリ
