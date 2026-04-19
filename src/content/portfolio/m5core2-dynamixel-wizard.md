@@ -10,6 +10,8 @@ tags: [M5Core2, PlatformIO, Arduino, DYNAMIXEL, GUI, Tool]
 links:
   - label: "GitHub（本リポジトリ）"
     url: "https://github.com/kim-xps12/m5core2_dynamixel_wizard"
+  - label: "Qiita 記事（ACCESS Advent Calendar 2024 16 日目）"
+    url: "https://qiita.com/B-SKY-Lab/items/9edf7ffa277933186655"
   - label: "関連作例（DYNAMIXEL 用 IF 基板）"
     url: "/b-sky-lab/portfolio/dynamixel-servo-if-board.html"
 order: 1
@@ -58,6 +60,7 @@ M5Stack Core2 のタッチ液晶 1 枚で DYNAMIXEL サーボの ID / Baudrate �
 ## 開発の経緯
 
 - 2024-10 リポジトリ初版．スキャン・ID/Baud 変更・サンプル実行の 3 機能を揃えてリリース
+- 2024-12 ACCESS Advent Calendar 2024 の 16 日目として，Qiita に [『M5StackからDYNAMIXELの内部パラメータを設定するツールを作った話』](https://qiita.com/B-SKY-Lab/items/9edf7ffa277933186655) を公開．ビルド手順・IF 基板 v1.0/v2.0 のピン差異・各画面の操作フローをスクリーンショット付きで解説し，外部からの導入ハードルを下げる一次情報として運用
 - 以降，現場利用で気付いた UI の取り回しを適宜調整
 - [DYNAMIXEL 用 IF 基板](/b-sky-lab/portfolio/dynamixel-servo-if-board.html) の BOOTH 頒布に合わせ，購入者が動作確認と初期設定を一気通貫で行えるコンパニオンツールとして運用
 
@@ -66,3 +69,4 @@ M5Stack Core2 のタッチ液晶 1 枚で DYNAMIXEL サーボの ID / Baudrate �
 - ROBOTIS [『DYNAMIXEL Wizard 2.0』公式ドキュメント（e-manual）](https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/) — 本ツールが機能を切り出した一次情報源
 - ROBOTIS [『Dynamixel2Arduino』](https://github.com/ROBOTIS-GIT/Dynamixel2Arduino) — Arduino から Protocol 2.0 を叩くためのライブラリ
 - m5stack [『M5Unified』](https://github.com/m5stack/M5Unified) — M5 シリーズの液晶・タッチ・ボタン API を統一するライブラリ
+- B-SKY Lab [『M5StackからDYNAMIXELの内部パラメータを設定するツールを作った話』（Qiita，ACCESS Advent Calendar 2024）](https://qiita.com/B-SKY-Lab/items/9edf7ffa277933186655) — 本ツールの導入経緯と使い方を作者自身がまとめた解説記事
