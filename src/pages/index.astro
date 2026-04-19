@@ -14,10 +14,11 @@ const sortedPortfolio = (await getCollection('portfolio')).sort((a, b) => {
   return b.data.date.getTime() - a.data.date.getTime();
 });
 
-const categoryOrder = ['robot', 'board', 'gadget'] as const;
+const categoryOrder = ['robot', 'board', 'software', 'gadget'] as const;
 const categoryLabels: Record<(typeof categoryOrder)[number], string> = {
   robot: 'ROBOT',
   board: 'BOARD',
+  software: 'SOFTWARE',
   gadget: 'GADGET',
 };
 const portfolioItems = categoryOrder.flatMap((cat) => {
@@ -41,7 +42,7 @@ const portfolioItems = categoryOrder.flatMap((cat) => {
       <div class="mt-4 border-b-2 border-ink-900"></div>
     </header>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
       {portfolioItems.map((item) => (
         <div>
           <div class="flex items-baseline justify-between pb-2 mb-3 border-b border-ink-900">

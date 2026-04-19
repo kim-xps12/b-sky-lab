@@ -19,7 +19,7 @@ const portfolio = defineCollection({
     titleEn: z.string(),
     description: z.string(),
     descriptionEn: z.string(),
-    category: z.enum(['robot', 'board', 'gadget']),
+    category: z.enum(['robot', 'board', 'gadget', 'software']),
     thumbnail: z.string(),
     date: z.coerce.date(),
     tags: z.array(z.string()).optional(),

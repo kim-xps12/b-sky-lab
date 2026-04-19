@@ -5,7 +5,7 @@ interface Props {
   description: string;
   thumbnail: string;
   slug: string;
-  category: 'robot' | 'board' | 'gadget';
+  category: 'robot' | 'board' | 'gadget' | 'software';
   tags?: string[];
 }
 
@@ -16,6 +16,7 @@ const categoryLabels: Record<Props['category'], string> = {
   robot: 'ROBOT',
   board: 'BOARD',
   gadget: 'GADGET',
+  software: 'SOFTWARE',
 };
 const categoryLabel = categoryLabels[category];
 ---
