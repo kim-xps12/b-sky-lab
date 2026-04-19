@@ -102,10 +102,16 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 - 引用 `>`
 - リンク `[text](url)`
 - 数式（既存ブログ由来で `remark-math` + `rehype-katex` が有効）
+- **YouTube / Vimeo の iframe 埋め込み**（既存ブログでも採用済の記法）．レスポンシブ化のため `style="width:100%; max-width:560px; aspect-ratio:16/9; height:auto;"` を付ける運用とする．例:
+
+  ```html
+  <iframe src="https://www.youtube.com/embed/{video-id}" title="{動画タイトル}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; max-width:560px; aspect-ratio:16/9; height:auto;"></iframe>
+  ```
+- **Twitter（X）blockquote 埋め込み**（§12.6 参照．`platform.twitter.com/widgets.js` は `[slug].astro` で読み込み済）
 
 ### 4.2 禁止する記法
 
-- JSX / HTML ブロック（`<div>` 含む）
+- 上記以外の任意の `<div>` や JSX ブロック（汎用 HTML を勝手に挿入しない）
 - 独自 class 付与（`{.foo}` のような attribute syntax）
 - 絵文字装飾（本文内で絵文字アイコンを見出し・箇条書きに使わない）
 - `<br>` による改行（段落で分ける）
@@ -425,12 +431,20 @@ slide/.extracted/
   - EMF/WMF は警告＋ `.excluded/` へ退避
 - **image_map.md**:
   - `| slide | image | shape 内テキスト抜粋 |` 形式でスライド番号と画像ファイル名の対応を残す
-- **スライド合成画像**:
-  - pptx と並置された `{pptx-stem}.pdf` を検出したら `pymupdf` で各ページを長辺 1600px の JPEG（quality 85）へレンダリングし `slides/slide_NN.jpg` に出力
+- **スライド合成画像（1:1 PDF）**:
+  - pptx と並置された `{pptx-stem}.pdf` を検出したら `pymupdf` で各ページを長辺 1600px の JPEG（quality 85）へレンダリングし `slides/slide_NN.jpg` に出力（NN = pptx スライド番号）
   - pptx では別オブジェクトになっている「ロボット写真＋吹き出しラベル＋コネクタ線」等の合成ビジュアルを 1 枚画像で参照できるようにするため
   - PDF が無い場合は警告のみ出して `slides/` 生成はスキップ．既存の text.md / images 抽出は常に成功させる
+- **2-up ハンドアウト PDF の自動分割**:
+  - 「`pptx スライド数 == PDF ページ数 * 2`」かつ「PDF 1 ページ目が縦長」の条件を両方満たすと**2-up ハンドアウト**（1 PDF ページに pptx スライド 2 枚が縦に並ぶ）と判定し，各 PDF ページを上下に分割して `slides/slide_NN_top.jpg` / `slides/slide_NN_bottom.jpg`（NN = PDF ページ番号）として書き出す
+  - 各半分の長辺が 1600px となるよう PDF レンダ時の scale を再計算するため，分割後も解像度は失われない
+  - 補助判定として PDF 1 ページ目の中央水平バンド（高さ 47–53%）の平均輝度を測定し，220 未満（コンテンツ連続を疑う）なら警告を出す
+  - 上記 2 条件のいずれか／両方が外れたら 2-up とは判定せず，`slide_NN.jpg` の 1:1 ファイル化にフォールバック（スライド数不一致時は警告ログを出す）
 - **slides_map.md**:
-  - `| slide | file | title |` 形式でスライド番号と合成画像ファイル，タイトルの対応を残す
+  - `| Slide | File | Title |` 形式．**Slide 列は常に pptx スライド番号**を入れる（1:1 でも 2-up でも一貫）．2-up 時の File 列は `slide_NN_top.jpg` / `slide_NN_bottom.jpg` を pptx スライドと突き合わせて記録
+- **過去除外の保持**:
+  - `images/{fname}` を書き出す前に `.excluded/{fname}` の存在を確認し，あれば `images/` への再展開をスキップして `exclusion_log.md` に「過去の手動除外を継承」と記録する
+  - 第三者画像や SNS UI オーバーレイ画像（§6.5）を一度 `.excluded/` へ寄せておけば，スクリプト再実行時に自動的に温存される
 - **依存管理**: PEP 723 インラインメタデータ（`# /// script` ブロック）で `python-pptx` / `Pillow` / `pymupdf` を宣言．`uv run <script>` 実行時に uv が自動解決・キャッシュする．`pip install` を直接は使わない
 
 ### 12.6 実行時の分岐ポイント
@@ -471,3 +485,4 @@ slide/.extracted/
 | 2026-04-18 | 2.1 | 孔明 / Claude Code | §5 に「推しポイント」節を追加（概要→推しポイント→コンセプトの順）．template.md も追従 |
 | 2026-04-18 | 3.0 | 孔明 / Claude Code | §12 「slide からのブラッシュアップ手順」を新設．pptx 一次情報源・`python-pptx` 抽出・staging → 本配置の段取りを明文化 |
 | 2026-04-19 | 3.1 | 孔明 / Claude Code | §4 に画像クリック拡大（medium-zoom）の挙動と z-index 設定の明記を追加．§6.5 「SNS UI オーバーレイ画像の禁止」を新設し（TikTok 等のハート・コメント等が写った pptx 内動画キャプチャを除外対象に），§9 チェックリストと §12.3 Step 3 にも参照を追加 |
+| 2026-04-19 | 3.2 | 孔明 / Claude Code | §4.1 に YouTube/Vimeo iframe 埋め込みと Twitter blockquote 埋め込みを明示的に許可（既存ブログ記法に追従．レスポンシブ用 inline style 付与の運用を規定）．§4.2 禁止記法を「上記以外の任意の `<div>` / JSX ブロック」に明確化．§12.5 抽出スクリプトに「2-up ハンドアウト PDF の自動分割」と「過去除外の保持」を追記し，slides_map.md の Slide 列が pptx スライド番号で統一されることを明記．`extract_pptx.py` 本体も同仕様に追従 |

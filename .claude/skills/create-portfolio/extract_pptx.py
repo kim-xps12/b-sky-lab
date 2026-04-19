@@ -123,15 +123,87 @@ def normalize_image(blob: bytes, ext: str) -> tuple[bytes, str]:
     return buf.getvalue(), "jpg"
 
 
+def _detect_two_up_layout(
+    doc, pptx_slide_count: int
+) -> tuple[bool, str]:
+    """sidecar PDF が 1 ページに 2 スライド縦積みの 2-up ハンドアウトか判定する．
+    判定条件:
+      1. pptx スライド数 == PDF ページ数 * 2 （strong evidence）
+      2. PDF 1 ページ目が縦長（縦横比 height/width > 1.0）
+    補助: 中央水平バンド（高さの 47-53%）の白色度が高い（独立性の簡易チェック）
+    戻り値: (is_two_up, 判定理由)
+    """
+    n_pages = len(doc)
+    if n_pages == 0:
+        return False, "PDF が空"
+    if pptx_slide_count == n_pages:
+        return False, f"1:1 (pdf {n_pages} = pptx {pptx_slide_count})"
+    if pptx_slide_count != n_pages * 2:
+        return False, (
+            f"スライド数不一致 (pptx {pptx_slide_count} vs pdf {n_pages})．"
+            "1:1 でも 2-up でもないため 1 ページ 1 ファイルにフォールバック"
+        )
+
+    first = doc.load_page(0)
+    if first.rect.height <= first.rect.width:
+        return False, (
+            f"PDF が横長 ({first.rect.width:.0f}x{first.rect.height:.0f})．"
+            "縦積み 2-up と判定せず 1 ページ 1 ファイルにフォールバック"
+        )
+
+    # 中央バンドの白色度を補助判定
+    try:
+        import pymupdf  # type: ignore
+
+        scale = 200.0 / first.rect.width
+        pix = first.get_pixmap(matrix=pymupdf.Matrix(scale, scale), alpha=False)
+        gray = Image.frombytes(
+            "RGB", (pix.width, pix.height), pix.samples
+        ).convert("L")
+        w, h = gray.size
+        band_top = int(h * 0.47)
+        band_bot = int(h * 0.53)
+        band_pixels = list(gray.crop((0, band_top, w, band_bot)).getdata())
+        mean = sum(band_pixels) / len(band_pixels)
+        if mean < 220:
+            return True, (
+                f"2-up 推定（縦横比＋スライド数一致）だが中央バンドの平均輝度が"
+                f"{mean:.0f} と低く独立性が弱い．分割結果を要確認"
+            )
+        return True, (
+            f"2-up 検出（縦横比 portrait＋pptx={pptx_slide_count}=2*pdf={n_pages}＋"
+            f"中央バンド輝度 {mean:.0f}）"
+        )
+    except Exception as e:
+        return True, (
+            f"2-up 推定（縦横比＋スライド数一致．独立性チェックは {e} でスキップ）"
+        )
+
+
+def _save_jpeg(img: Image.Image, path: Path, max_edge: int, quality: int) -> None:
+    long_side = max(img.size)
+    if long_side > max_edge:
+        ratio = max_edge / long_side
+        img = img.resize(
+            (int(img.size[0] * ratio), int(img.size[1] * ratio)), Image.LANCZOS
+        )
+    img.save(str(path), format="JPEG", quality=quality, optimize=True)
+
+
 def render_slides_from_pdf(
     pdf_path: Path,
     slides_dir: Path,
     titles_by_index: dict[int, str],
     max_edge: int,
     quality: int,
+    pptx_slide_count: int,
 ) -> tuple[int, list[str]]:
     """pdf_path の各ページを長辺 max_edge px の JPEG として slides_dir に書き出す．
-    戻り値: (成功ページ数, slides_map.md 用の行リスト)
+    sidecar PDF が 2-up ハンドアウト（1 ページに 2 スライド縦積み）の場合は
+    自動検出して上下分割し，slide_NN_top.jpg / slide_NN_bottom.jpg として
+    書き出す（NN は PDF ページ番号，slides_map.md の Slide 列は pptx スライド
+    番号を入れる）．
+    戻り値: (成功画像数, slides_map.md 用の行リスト)
     """
     try:
         import pymupdf  # type: ignore
@@ -147,28 +219,64 @@ def render_slides_from_pdf(
     ok_count = 0
     doc = pymupdf.open(str(pdf_path))
     try:
+        is_two_up, reason = _detect_two_up_layout(doc, pptx_slide_count)
+        print(f"PDF layout: {reason}", file=sys.stderr)
+
         for page_idx in range(len(doc)):
             page = doc.load_page(page_idx)
-            long_pt = max(page.rect.width, page.rect.height)
-            scale = max_edge / long_pt if long_pt > 0 else 1.0
-            matrix = pymupdf.Matrix(scale, scale)
+            page_w_pt = page.rect.width
+            page_h_pt = page.rect.height
             try:
-                pix = page.get_pixmap(matrix=matrix, alpha=False)
-                img = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-                fname = f"slide_{page_idx + 1:02d}.jpg"
-                img.save(
-                    str(slides_dir / fname),
-                    format="JPEG",
-                    quality=quality,
-                    optimize=True,
-                )
-                ok_count += 1
-                title = titles_by_index.get(page_idx + 1, "")
-                title_cell = title.replace("|", "｜").replace("\n", " ")
-                rows.append(f"| {page_idx + 1:02d} | {fname} | {title_cell} |")
+                if is_two_up:
+                    # 各半分の長辺が max_edge となるようスケール決定
+                    half_w_pt = page_w_pt
+                    half_h_pt = page_h_pt / 2
+                    scale = max_edge / max(half_w_pt, half_h_pt)
+                    pix = page.get_pixmap(
+                        matrix=pymupdf.Matrix(scale, scale), alpha=False
+                    )
+                    full = Image.frombytes(
+                        "RGB", (pix.width, pix.height), pix.samples
+                    )
+                    w, h = full.size
+                    mid = h // 2
+                    top_img = full.crop((0, 0, w, mid))
+                    bottom_img = full.crop((0, mid, w, h))
+                    pdf_n = page_idx + 1
+                    pptx_top = pdf_n * 2 - 1
+                    pptx_bot = pdf_n * 2
+                    top_name = f"slide_{pdf_n:02d}_top.jpg"
+                    bot_name = f"slide_{pdf_n:02d}_bottom.jpg"
+                    _save_jpeg(top_img, slides_dir / top_name, max_edge, quality)
+                    _save_jpeg(
+                        bottom_img, slides_dir / bot_name, max_edge, quality
+                    )
+                    ok_count += 2
+                    for slide_n, fname in (
+                        (pptx_top, top_name),
+                        (pptx_bot, bot_name),
+                    ):
+                        title = titles_by_index.get(slide_n, "")
+                        title_cell = title.replace("|", "｜").replace("\n", " ")
+                        rows.append(f"| {slide_n:02d} | {fname} | {title_cell} |")
+                else:
+                    long_pt = max(page_w_pt, page_h_pt)
+                    scale = max_edge / long_pt if long_pt > 0 else 1.0
+                    pix = page.get_pixmap(
+                        matrix=pymupdf.Matrix(scale, scale), alpha=False
+                    )
+                    img = Image.frombytes(
+                        "RGB", (pix.width, pix.height), pix.samples
+                    )
+                    fname = f"slide_{page_idx + 1:02d}.jpg"
+                    _save_jpeg(img, slides_dir / fname, max_edge, quality)
+                    ok_count += 1
+                    title = titles_by_index.get(page_idx + 1, "")
+                    title_cell = title.replace("|", "｜").replace("\n", " ")
+                    rows.append(f"| {page_idx + 1:02d} | {fname} | {title_cell} |")
             except Exception as e:
                 print(
-                    f"WARN: slide {page_idx + 1} のレンダリング失敗: {e}",
+                    f"WARN: PDF page {page_idx + 1} のレンダリング失敗: {e}",
                     file=sys.stderr,
                 )
     finally:
@@ -293,6 +401,17 @@ def extract(pptx_path: Path, repo_root: Path) -> int:
                 continue
 
             fname = f"{pptx_stem}_{image_counter:02d}.{final_ext}"
+            # 過去の手動除外を尊重: .excluded/{fname} が既にあれば images/ に
+            # 復活させず exclusion_log に「過去除外を継承」として記録する
+            if (excluded_dir / fname).exists():
+                exclusions.append(
+                    (fname, "過去の手動除外を継承（.excluded/ に既存）", "保持")
+                )
+                # images/ にゴーストファイルが残っていたら掃除
+                stale = images_dir / fname
+                if stale.exists():
+                    stale.unlink()
+                continue
             (images_dir / fname).write_bytes(new_blob)
             excerpt = body_digest.replace("|", "｜").replace("\n", " ")
             image_map_rows.append(f"| {slide_idx:02d} | {fname} | {excerpt} |")
@@ -325,6 +444,7 @@ def extract(pptx_path: Path, repo_root: Path) -> int:
             titles_by_index,
             MAX_LONG_SIDE,
             JPEG_QUALITY,
+            len(prs.slides),
         )
         if slides_rows:
             (out_dir / "slides_map.md").write_text(
