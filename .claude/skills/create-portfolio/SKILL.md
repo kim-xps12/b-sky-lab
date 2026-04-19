@@ -121,7 +121,23 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 - 画像 `![alt](path)`
 - 引用 `>`
 - リンク `[text](url)`
-- 数式（既存ブログ由来で `remark-math` + `rehype-katex` が有効）
+- **数式**（`remark-math` + `rehype-katex` が `astro.config.mjs` で有効化済）．構文ルール:
+  - **インライン数式** は `$...$` で囲む．段落中に自然に混ざって良い（例: `$\theta_1$ は x 軸と $j_1$-$j_2$ を結ぶ直線が成す角度`）
+  - **ディスプレイ数式** は `$$` を**行頭・行末に単独で置き**，中身は別行に書く．`$$\begin{align}...\end{align}$$` のように 1 行に詰め込むと remark-math がブロック扱いにせず崩れる．ブロックの前後に**空行**も入れる（他のブロック要素と同じ扱い）．参照実装は `src/content/blog/2021-08-07-DH-method.md`．書式例:
+
+    ```markdown
+    次式で与えられます．
+
+    $$
+    \begin{align}
+    \theta_1 &= \arctan\left(\frac{y}{x}\right) - \arccos\left(\frac{{L_1}^2-{L_2}^2+(x^2+y^2)}{2L_1L_2}\right) \\
+    \theta_2 &= \pi - \arccos\left(\frac{{L_1}^2+{L_2}^2-(x^2+y^2)}{2L_1L_2}\right)
+    \end{align}
+    $$
+
+    ここで，
+    ```
+  - KaTeX がサポートする LaTeX マクロのみ利用可（`\begin{align}` / `\frac` / `\arctan` / `\arccos` / `\theta` / `\boldsymbol` 等）．`\require{...}` 等の MathJax 専用命令は使えない
 - **YouTube / Vimeo の iframe 埋め込み**（既存ブログでも採用済の記法）．レスポンシブ化のため `style="width:100%; max-width:560px; aspect-ratio:16/9; height:auto;"` を付ける運用とする．例:
 
   ```html
@@ -608,3 +624,4 @@ done
 | 2026-04-19 | 3.3 | 孔明 / Claude Code | §12 を「一次情報源からのブラッシュアップ手順」に一般化し，ユーザ指示に従って slide / GitHub リポジトリのいずれかを選ぶ前提を明文化．§12.7 「GitHub リポジトリを一次情報源とする場合」を新設（`gh api` 経由で default branch 非依存で README + 画像を取得，macOS `sips` で §6.2 準拠の整形までを手順化）．§7.3 「BOOTH 頒布品を扱う場合」を新設（デフォルトは完成品．description 末尾・links・「主要スペック」「開発の経緯 / 頒布」での記述書式を揃え，部品未実装などの例外時のみ明示）．§3.1 にプレースホルダ thumbnail → `cover.jpg` 置換時は画像配置を先行させる注意を追加．Feetech IF 基板の既存作例を新 §7.3 デフォルトに合わせて完成品頒布表記に修正 |
 | 2026-04-19 | 3.4 | 孔明 / Claude Code | `software` カテゴリを enum に追加（M5Core2 DYNAMIXEL Wizard の取り込みが契機）．§3 の category 表記を 4 カテゴリ化．§3.2 「カテゴリを追加する手順」を新設し，**更新すべきファイルは 6 箇所**（`config.ts` / `portfolio/[slug].astro` / `portfolio/index.astro` / `pages/index.astro` / `PortfolioCard.astro` / `PortfolioList.astro`）とラベル表記ルール・グリッド段組調整・コミット分離を明文化．§2 の既存 slug 一覧に `m5core2-dynamixel-wizard` を追加．§5.1 主要スペックに `software` カテゴリ用の推奨行（MCU / フレームワーク / 主要ライブラリ / 対応プロトコル / 必要ハードウェア / UI / ライセンス / リポジトリ状態）を追記．DYNAMIXEL IF 基板記事を §12.7 手順で GitHub README から全面再構成 |
 | 2026-04-19 | 3.5 | 孔明 / Claude Code | §5.1 参考節の書式ルールを強化．一次情報が Web 上にあるものは**タイトル部分を Markdown リンク `[タイトル](URL)` で必ずハイパーリンク化する**ことを明記し，書式例を追加．`template.md` の参考節サンプルも URL 埋め込み済みの雛形に差し替え．Feetech / DYNAMIXEL IF 基板 / M5Core2 Wizard の 3 記事で既存プレーンテキストの参考エントリをハイパーリンクに修正 |
+| 2026-04-20 | 3.6 | 孔明 / Claude Code | §4.1 「数式」項目を拡充．`$...$`（インライン）／`$$`（ディスプレイ）の構文ルール，特に**ディスプレイ数式の `$$` は行頭・行末に単独で置き，中身を別行に書く**運用を明記し書式例を追加．参照実装は `src/content/blog/2021-08-07-DH-method.md`．BSL-Plotter 記事取り込み時に `$$\begin{align}...\end{align}$$` の 1 行表記で KaTeX レンダリングが崩れた知見を反映 |
