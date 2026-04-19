@@ -25,9 +25,7 @@ BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は，ヨー 7 軸・ピッチ 6 軸�
 
 開発の途中でししかわ氏（[@meganetaaan](https://twitter.com/meganetaaan)）の Stack-Chan 基板（[m5-pantilt](https://github.com/meganetaaan/stack-chan/tree/dev/v1.0/schematics/m5-pantilt)）の KiCAD データを改造したシリアルサーボ制御基板を立ち上げ，副産物として M5Stack Core2 の LCD に「舌ペロ face」を載せたことで「ヘビ型ｽﾀｯｸﾁｬﾝ」としても展開しています．
 
-![BSL-Snake 全景（受動輪・LCD 顔・DC 給電）](/b-sky-lab/images/portfolio/bsl-snake/cover.jpg)
-
-![ｽﾀｯｸﾁｬﾝ顔つきのｽﾈｰｸﾁｬﾝ全景](/b-sky-lab/images/portfolio/bsl-snake/01_face.jpg)
+![BSL-Snake 全景と各部名称（M5Stack Core2／ヨー 7 軸／ピッチ 6 軸／受動輪／DC 給電／LCD「舌ペロ face」）](/b-sky-lab/images/portfolio/bsl-snake/cover.jpg)
 
 ## 推しポイント
 
