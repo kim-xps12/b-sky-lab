@@ -10,6 +10,8 @@ tags: [Robot, Inverted Pendulum, PID, DYNAMIXEL, M5Stack, OSR]
 links:
   - label: "GitHub"
     url: "https://github.com/kim-xps12/bsl-balancer"
+  - label: "Qiita 記事「対向二輪の倒立振子型ｽﾀｯｸﾁｬﾝ[ﾀｲﾘﾝﾁｬﾝ]を作った話」"
+    url: "https://qiita.com/B-SKY-Lab/items/dd0fac56acc10b8f6887"
   - label: "関連作例（DYNAMIXEL IF 基板）"
     url: "/b-sky-lab/portfolio/dynamixel-servo-if-board.html"
 order: 2
@@ -82,6 +84,7 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は，ししかわ氏（[@meganeta
 - **2024-07-14 スタックチャンお誕生日会 2024**（LT） — 開発記録と OSS 公開方針の発表．本ポートフォリオページは同 LT スライドを一次情報源として再構成
 - **2024-09-07 NT 東京 2024** — 展示＆動作実演
 - **2024-09-15 Maker Faire Tokyo 2024** — BSL-Snake と並列で展示
+- **2024-12-23 ACCESS Advent Calendar 2024**（寄稿） — 「対向二輪の倒立振子型ｽﾀｯｸﾁｬﾝ[ﾀｲﾘﾝﾁｬﾝ]を作った話」を Qiita に公開．開発コンセプト・制御方式・OSS 公開の意図を書き起こし，本ポートフォリオとは別角度の一次情報源として位置づけ
 - **2025-09-06 NT 東京 2025** — 展示＆動作実演と，ﾀｲﾘﾝﾁｬﾝ部品セットの頒布
 - **2025-10-04 Maker Faire Tokyo 2025** — 展示＆動作実演に加え，ﾀｲﾘﾝﾁｬﾝ部品セットの頒布を実施
 
