@@ -45,7 +45,7 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 | サムネ固定名 | `public/images/portfolio/{slug}/cover.jpg`（frontmatter `thumbnail` から参照） |
 
 **slug 設計の注意**:
-- 既存 slug と衝突しないこと．既存は `bsl-snake` `bsl-balancer` `bsl-droid` `feetech-servo-if-board` `dynamixel-servo-if-board` `wireless-split-keyboard`
+- 既存 slug と衝突しないこと．既存は `bsl-snake` `bsl-balancer` `bsl-droid` `feetech-servo-if-board` `dynamixel-servo-if-board` `wireless-split-keyboard` `m5core2-dynamixel-wizard`
 - 将来の URL（`/portfolio/{slug}.html`）にそのまま露出する．リネームは実質不可と考える
 - 予約語: `index`（一覧ページのパス衝突）は使わない
 
@@ -61,7 +61,7 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 | `titleEn` | string | ✓ | 英語タイトル．詳細ページ見出し下・カード英語行に使用 |
 | `description` | string | ✓ | 一文，80 字目安．カード・OG description に使う |
 | `descriptionEn` | string | ✓ | 一文，英語．英語 OG は現状未配信だが将来を見越して必須 |
-| `category` | `'robot' \| 'board' \| 'gadget'` | ✓ | 3 カテゴリの enum．**拡張する場合は `src/content/config.ts` と `src/pages/portfolio/[slug].astro` の `categoryLabels`，`src/pages/portfolio/index.astro` の `categories` 配列を同時改修** |
+| `category` | `'robot' \| 'board' \| 'gadget' \| 'software'` | ✓ | 4 カテゴリの enum．**拡張手順は §3.2 を参照（更新すべきファイルは 6 箇所）** |
 | `thumbnail` | string | ✓ | **絶対パス**で記述: `/b-sky-lab/images/portfolio/{slug}/cover.jpg`．プレースホルダ（`/b-sky-lab/images/icon_mini.jpg`）は初期追加時のみ一時許容 |
 | `date` | date | ✓ | `YYYY-MM-DD` 形式．公開日・完成日・初イベント披露日のいずれか固定運用 |
 | `tags` | string[] | optional | 4〜6 件．PortfolioCard は最大 4 件，PortfolioList は最大 3 件をスラッシュ区切りで表示 |
@@ -74,6 +74,26 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 - `category` の enum 外値はビルド時にエラー（`ZodEnum`）
 - `thumbnail` の BASE_URL（`/b-sky-lab`）を落とすと 404．ローカル `npm run dev` でも同じ
 - `links.url` に内部パスを書く場合は `/b-sky-lab/...` 必須．相対パスにすると `.html` 化で壊れる
+- プレースホルダ `thumbnail: /b-sky-lab/images/icon_mini.jpg` から作例専用 `cover.jpg` へ差し替えるときは，**先に `public/images/portfolio/{slug}/cover.jpg` を配置してから frontmatter を書き換える**．逆順だとビルドやローカル開発で一時的に 404 を踏む
+
+### 3.2 カテゴリを追加する手順
+
+カテゴリ enum を広げるときは **enum とラベル・UI の整合を保つため，以下 6 箇所を同一コミット内で更新する**．どれか 1 つでも忘れるとビルドは通るがカード表示が `undefined` になる．
+
+| # | ファイル | 変更箇所 |
+|---|---|---|
+| 1 | `src/content/config.ts` | `z.enum([...])` にキー追加 |
+| 2 | `src/pages/portfolio/[slug].astro` | `categoryLabels` Record に大文字ラベルを追加 |
+| 3 | `src/pages/portfolio/index.astro` | `categories` 配列末尾に `{ key, label }` を追加．同時に，カテゴリ数が変わると一覧グリッドの段組が乱れるため `grid` 系の Tailwind クラスを必要に応じて調整 |
+| 4 | `src/pages/index.astro` | `categoryOrder` 配列末尾にキー追加，`categoryLabels` Record に大文字ラベル追加．トップページの代表作グリッドは `grid-cols-N` に N が依存するため，カテゴリ数に合わせて `sm:grid-cols-2 lg:grid-cols-N` を見直す |
+| 5 | `src/components/PortfolioCard.astro` | Props の union 型にキーを追加，`categoryLabels` Record に大文字ラベルを追加 |
+| 6 | `src/components/PortfolioList.astro` | `categoryLabels` Record に大文字ラベルを追加 |
+
+**ラベル表記**:
+- `portfolio/index.astro` の `categories` ラベルは頭大文字（例: `'Software'`）．一覧グループ見出し用
+- それ以外の `categoryLabels`（`[slug].astro` / `index.astro` / PortfolioCard / PortfolioList）は全て大文字（例: `'SOFTWARE'`）．カード右上などのモノスペース・アッパーケース表示用
+
+**カテゴリ追加のコミット分離**: カテゴリ基盤追加とコンテンツ追加（作例 `.md`）は別コミットに切る．インフラ変更と作例変更が混ざるとリバート容易性が落ちる．
 
 ---
 
@@ -142,11 +162,11 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 - **概要**: description を繰り返してもよいが，少し肉付けする．「何を／どうやって／誰向けに作ったか」の輪郭まで．技術用語の解説はここでは深追いしない．直下に cover 相当の代表画像を 1 枚置く
 - **推しポイント**: 作品の「見どころ・魅力」を**見る側視点で** 3〜5 項目の短い箇条書きで示す．制作者の動機（コンセプト）や実装の深掘り（技術的なポイント）とは役割を分け，1 項目 1 行で冗長な説明を書かない．読み手のフックとして概要直後に置く
 - **コンセプト**: 「なぜ」「何を目指すか」に絞る．スペックは書かない．箇条書きで「**キーフレーズ** — 一文補足」の書式で統一する
-- **主要スペック**: 数値・型番・ライブラリ名を表で．robot/board/gadget の性質に応じて行を組み替え，文中で同じ情報を繰り返さない．推奨行は template.md を参照
+- **主要スペック**: 数値・型番・ライブラリ名を表で．robot / board / gadget / software の性質に応じて行を組み替え，文中で同じ情報を繰り返さない．推奨行は template.md を参照．`software` カテゴリの場合は**対応 MCU / フレームワーク・ビルド環境 / 主要ライブラリ（バージョン付き） / 対応プロトコル or 対応サーボ / 必要ハードウェア / UI 構成 / ライセンス / リポジトリ状態**の行を中心に組む（ハードウェア行を無理に埋めず，ソフトが何に依存しているかを明示する）
 - **技術的なポイント**: 箇条書きで 3〜6 項目．「**太字キーワード**: 1〜3 文で深掘り」の書式で揃える．複数観点があるときは箇条書きを 2 ブロックに分け，間に詳細画像を挟む
 - **開発の経緯**: 時系列の節目（着想／試作 v0・v1／現行版）を書く．日付は `YYYY-MM-DD` か `YYYY-MM` で揃える．イベント履歴はここに混ぜない
 - **イベント出展履歴**: 展示・登壇・寄稿の対外活動のみ．時系列方向はサイト内で統一し，**昇順（古い順）** で揃える運用．該当が無ければ節ごと削る
-- **参考**: 文献・動画・外部制作物の言及のみ．`links` に入れた GitHub／関連ブログ／相互リンクはここで再掲しない．無ければ節ごと削る
+- **参考**: 文献・動画・外部制作物の言及のみ．`links` に入れた GitHub／関連ブログ／相互リンクはここで再掲しない．**各エントリは一次情報の URL を持っているのが原則**なので，タイトル部分を Markdown リンク `[タイトル](URL)` 記法でハイパーリンク化する．URL が無い書籍・口頭発表などはリンクなしで構わないが，Web 上に一次情報が存在するのにプレーンテキストのまま残さないこと．書式例:<br>`- ROBOTIS [『DYNAMIXEL Wizard 2.0』公式ドキュメント（e-manual）](https://emanual.robotis.com/docs/en/software/dynamixel/dynamixel_wizard2/) — 本ツールが機能を切り出した一次情報源`<br>無ければ節ごと削る
 
 ---
 
@@ -227,6 +247,23 @@ links:
 - 本文内で参照する必要があるのは，節の流れで名指ししたい関連文献・動画など
 - 外部リンクは本文内に書いてもよいが，リンクラベルは文脈で意味が通るようにする
 
+### 7.3 BOOTH 頒布品を扱う場合
+
+作例の一部を BOOTH で頒布している場合，description / links / 本文に以下のルールで盛り込む．
+
+- **デフォルトは「完成品」頒布を前提とする**．B-SKY Lab の BOOTH 出品は基本的に完成品（組み立て・動作確認済み）で，部品未実装基板・キット形態は例外
+- **description** 末尾に頒布状況を一文で添える．例: `…MIT で公開＋ BOOTH で頒布中．`．ライセンスを公開していないものは「MIT で公開＋」を省略可
+- **links** に BOOTH 商品ページを以下の書式で追加．完成品頒布なら `(完成品を頒布中)`，例外時のみ `(部品未実装基板を頒布中)` などを明記:
+
+  ```yaml
+  - label: "BOOTH（完成品を頒布中）"
+    url: "https://b-sky-lab.booth.pm/items/{id}"
+  ```
+
+- **本文の「主要スペック」表**に `頒布` 行を設け，頒布形態・価格・発送目安を 1 行にまとめる（例: `BOOTH にて完成品（￥2,000，発送目安は入金から 4 日以内）`）
+- **本文の「開発の経緯 / 頒布」節**で，BOOTH での頒布開始時期と URL を時系列に 1 項目として残す
+- 例外的に部品未実装・キット形態で頒布する場合のみ，上記 3 箇所すべてで「部品未実装基板」「組立要」等の条件を明示し，購入者の誤認を防ぐ
+
 ---
 
 ## 8. 禁じ手（DESIGN_SPEC §3 / CLAUDE.md §6 の再掲）
@@ -283,9 +320,14 @@ links:
 
 ---
 
-## 12. slide からのブラッシュアップ手順
+## 12. 一次情報源からのブラッシュアップ手順
 
-`slide/` 配下の pptx を一次情報源として，既存ポートフォリオ作例を書き直すためのワークフロー．§2〜§11 は新規追加手順，本節は既存作例を slide 情報で再構成する手順を扱う．
+既存ポートフォリオ作例を一次情報源に基づいて書き直すためのワークフロー．§2〜§11 は新規追加手順，本節は既存作例の再構成を扱う．**一次情報源の種類はユーザ指示に従って選ぶ**（複数併用も可）．情報源ごとに抽出手段は分岐するが，抽出後の §5 構成での執筆・画像配置・検証・コミットは共通．
+
+- §12.1〜§12.6: **slide（pptx）**を一次情報源とする場合
+- §12.7: **GitHub リポジトリ**（README + 画像）を一次情報源とする場合
+
+以下は slide (pptx) を情報源とする場合の前提ツールと手順．
 
 ### 12.1 前提ツール
 
@@ -456,6 +498,81 @@ slide/.extracted/
 - 既存本文に slide に無い情報がある（後日イベント追加・外部発信など） → 参考扱いで本文に残す前にユーザへ確認
 - 対応表が「要確認」のまま未更新 → Step 1 を終わらせずにユーザに問い合わせる
 
+### 12.7 GitHub リポジトリを一次情報源とする場合
+
+作例の GitHub リポジトリに README + 画像が揃っているときに，そこから本文・画像を流し込むワークフロー．抽出手段が pptx 版（§12.1〜§12.6）と違うだけで，**情報統合以降（§12.3 Step 4〜8 相当）は共通**．ユーザが「GitHub リポジトリを使って作り込んで」と指定した場合や，pptx が存在しない作例で本節を使う．
+
+#### 前提ツール
+
+| 用途 | ツール | 備考 |
+|---|---|---|
+| README / 画像リスト取得 | GitHub CLI (`gh`) | `gh auth login` 済みが前提．default branch が `master` 等でも透過的に扱える |
+| 画像ダウンロード | `curl` | `gh api` で取れる `download_url` を `-sL -o` で取得 |
+| 画像整形（macOS） | `sips` | 長辺リサイズ `sips -Z 1600 <f>`，JPEG 品質再保存 `sips -s formatOptions 85 <f> --out <f>` |
+
+**採用根拠**: `raw.githubusercontent.com/{owner}/{repo}/main/README.md` を直叩きすると default branch が `master` や他名の場合に 404．`gh api repos/{owner}/{repo}/contents/...` は default branch を自動解決し，private リポジトリでも `gh` の認証が効く．
+
+#### 実行手順
+
+##### Step 1: 対象リポジトリの確定
+
+- ユーザ指定の GitHub URL を確認（例: `https://github.com/kim-xps12/m5stack_interface_board_feetech_sts`）
+- README と `images/`（または相当ディレクトリ）の存在を確認
+
+##### Step 2: README と画像一覧の取得
+
+```bash
+# README を base64 デコードして取得
+gh api repos/{owner}/{repo}/contents/README.md --jq '.content' | base64 -d > /tmp/readme.md
+
+# 画像ディレクトリの一覧
+gh api repos/{owner}/{repo}/contents/images --jq '.[].name'
+```
+
+- README の **BOM 表・特徴箇条書き・Distribution 節**はそのまま §5 の「主要スペック」「技術的なポイント」「開発の経緯 / 頒布」に配分できる一次情報
+- 画像キャプションは README の文脈（`**組み立て前**` `**完成品**` のような強調見出し）から拾う
+
+##### Step 3: 画像の一括ダウンロード
+
+```bash
+mkdir -p public/images/portfolio/{slug}
+cd public/images/portfolio/{slug}
+for f in $(gh api repos/{owner}/{repo}/contents/images --jq '.[].name'); do
+  gh api repos/{owner}/{repo}/contents/images/$f --jq '.download_url' | xargs curl -sL -o "$f"
+done
+```
+
+##### Step 4: 画像の整形・リネーム
+
+- §6.2 準拠で長辺 1600px 以下・JPEG quality 85 以下に揃える．macOS の `sips` 例:
+
+  ```bash
+  sips -Z 1600 <file>.jpg && sips -s formatOptions 85 <file>.jpg --out <file>.jpg
+  ```
+
+- README の意味ラベル（例: `board_raw` / `board_assembled` / `schematics`）を尊重しつつ `NN_semantic.jpg` へリネーム
+- 代表カットを `cover.jpg` として複製（基板系なら完成品写真が無難）．§3.1 のプレースホルダ差し替え手順に従い，**画像配置 → frontmatter 書き換え**の順で
+
+##### Step 5: BOOTH 頒布がある場合
+
+- README の `Distribution` 節，または BOOTH 商品ページから価格・頒布形態（完成品／部品未実装）・発送目安を取得
+- §7.3 の BOOTH 頒布品書式に従って `description` / `links` / 「主要スペック」「開発の経緯 / 頒布」を組む
+
+##### Step 6: §12.3 Step 4〜8 に合流
+
+- 既存本文と README 情報を統合（最新の実装状況・頒布状況を優先）
+- §5 構成で本文を再構成
+- 検証（`npm run build` / `npm run test:links`）
+- 1 作例 1 コミット．メッセージ例: `content(portfolio): rewrite {slug} body from github readme`
+
+#### 運用時の分岐ポイント
+
+- README が **default branch 以外**に置かれている → `gh api repos/{owner}/{repo}/contents/README.md?ref={branch}` で明示
+- リポジトリが **private** → `gh auth status` で認証済みか確認．未認証なら `gh auth login`
+- README 内画像に**第三者著作物**（論文引用図等）が混ざっている → §6.4 / §6.5 に従い除外
+- README が **英語で書かれている** → 本文は日本語に書き下ろす（§4.3 の表記統一を適用）．BOM 表の英語部品名・型番は原文維持でよい
+- README が古く，BOOTH 頒布形態が実態と異なる → BOOTH ページと README 両方を確認し，食い違う場合はユーザに最新状況を確認
+
 ---
 
 ## 13. 情報源の対応表
@@ -469,8 +586,10 @@ slide/.extracted/
 | §6 画像 | `CLAUDE.md` §2（BASE_URL） |
 | §6.5 SNS UI オーバーレイ禁止 | （本 skill で規定．2026-04-19 ｽﾈｰｸﾁｬﾝ取り込み時の知見） |
 | §7 リンク | `REQUIREMENTS.md` §4.5 / `src/pages/portfolio/[slug].astro` L96-110 |
+| §7.3 BOOTH 頒布品書式 | （本 skill で規定．2026-04-19 Feetech IF 基板取り込み時の知見．デフォルトは完成品頒布） |
 | §8 禁じ手 | `DESIGN_SPEC.md` §3 / `CLAUDE.md` §6 |
-| §12 ブラッシュアップ | `slide/` 配下 pptx / `.claude/skills/create-portfolio/extract_pptx.py` |
+| §12 ブラッシュアップ（slide 由来） | `slide/` 配下 pptx / `.claude/skills/create-portfolio/extract_pptx.py` |
+| §12.7 ブラッシュアップ（GitHub 由来） | GitHub リポジトリ（README + `images/`）／`gh` CLI / `curl` / `sips` |
 | 一覧の並び順 | `src/pages/portfolio/index.astro`（order 昇順 → date 降順） |
 | カード仕様 | `DESIGN_SPEC.md` §5.7（PortfolioCard）/ §5.8（PortfolioList） |
 
@@ -486,3 +605,6 @@ slide/.extracted/
 | 2026-04-18 | 3.0 | 孔明 / Claude Code | §12 「slide からのブラッシュアップ手順」を新設．pptx 一次情報源・`python-pptx` 抽出・staging → 本配置の段取りを明文化 |
 | 2026-04-19 | 3.1 | 孔明 / Claude Code | §4 に画像クリック拡大（medium-zoom）の挙動と z-index 設定の明記を追加．§6.5 「SNS UI オーバーレイ画像の禁止」を新設し（TikTok 等のハート・コメント等が写った pptx 内動画キャプチャを除外対象に），§9 チェックリストと §12.3 Step 3 にも参照を追加 |
 | 2026-04-19 | 3.2 | 孔明 / Claude Code | §4.1 に YouTube/Vimeo iframe 埋め込みと Twitter blockquote 埋め込みを明示的に許可（既存ブログ記法に追従．レスポンシブ用 inline style 付与の運用を規定）．§4.2 禁止記法を「上記以外の任意の `<div>` / JSX ブロック」に明確化．§12.5 抽出スクリプトに「2-up ハンドアウト PDF の自動分割」と「過去除外の保持」を追記し，slides_map.md の Slide 列が pptx スライド番号で統一されることを明記．`extract_pptx.py` 本体も同仕様に追従 |
+| 2026-04-19 | 3.3 | 孔明 / Claude Code | §12 を「一次情報源からのブラッシュアップ手順」に一般化し，ユーザ指示に従って slide / GitHub リポジトリのいずれかを選ぶ前提を明文化．§12.7 「GitHub リポジトリを一次情報源とする場合」を新設（`gh api` 経由で default branch 非依存で README + 画像を取得，macOS `sips` で §6.2 準拠の整形までを手順化）．§7.3 「BOOTH 頒布品を扱う場合」を新設（デフォルトは完成品．description 末尾・links・「主要スペック」「開発の経緯 / 頒布」での記述書式を揃え，部品未実装などの例外時のみ明示）．§3.1 にプレースホルダ thumbnail → `cover.jpg` 置換時は画像配置を先行させる注意を追加．Feetech IF 基板の既存作例を新 §7.3 デフォルトに合わせて完成品頒布表記に修正 |
+| 2026-04-19 | 3.4 | 孔明 / Claude Code | `software` カテゴリを enum に追加（M5Core2 DYNAMIXEL Wizard の取り込みが契機）．§3 の category 表記を 4 カテゴリ化．§3.2 「カテゴリを追加する手順」を新設し，**更新すべきファイルは 6 箇所**（`config.ts` / `portfolio/[slug].astro` / `portfolio/index.astro` / `pages/index.astro` / `PortfolioCard.astro` / `PortfolioList.astro`）とラベル表記ルール・グリッド段組調整・コミット分離を明文化．§2 の既存 slug 一覧に `m5core2-dynamixel-wizard` を追加．§5.1 主要スペックに `software` カテゴリ用の推奨行（MCU / フレームワーク / 主要ライブラリ / 対応プロトコル / 必要ハードウェア / UI / ライセンス / リポジトリ状態）を追記．DYNAMIXEL IF 基板記事を §12.7 手順で GitHub README から全面再構成 |
+| 2026-04-19 | 3.5 | 孔明 / Claude Code | §5.1 参考節の書式ルールを強化．一次情報が Web 上にあるものは**タイトル部分を Markdown リンク `[タイトル](URL)` で必ずハイパーリンク化する**ことを明記し，書式例を追加．`template.md` の参考節サンプルも URL 埋め込み済みの雛形に差し替え．Feetech / DYNAMIXEL IF 基板 / M5Core2 Wizard の 3 記事で既存プレーンテキストの参考エントリをハイパーリンクに修正 |
