@@ -129,9 +129,9 @@ PC 側 ROS 2 ノードで関節角度を計算し，Wi-Fi 経由で M5Stack Core
 
 ## 参考
 
-- 索状能動体に関する研究 — システムの自立化と対地適応推進（遠藤玄・外川圭司・広瀬茂男）
-- 三次元索状能動体 ACM-R3 の設計開発とその基本操舵制御（森淳・山田浩也・広瀬茂男）
-- 森淳『3 次元索条能動体の機構と推進制御の研究』（博士論文）— Serpenoid Curve / Sinus-Lifting / シフト制御・捻転制御の定式化
+- 遠藤玄・外川圭司・広瀬茂男「索状能動体に関する研究 — システムの自立化と対地適応推進」
+- 森淳・山田浩也・広瀬茂男 [「三次元索状能動体 ACM-R3 の設計開発とその基本操舵制御」日本ロボット学会誌 23(7), 2005](https://www.jstage.jst.go.jp/article/jrsj1983/23/7/23_7_886/_article/-char/ja/)
+- 森淳『3 次元索状能動体の機構と推進制御の研究』（博士論文）— Serpenoid Curve / Sinus-Lifting / シフト制御・捻転制御の定式化
 - ししかわ氏（[@meganetaaan](https://twitter.com/meganetaaan)）の Stack-Chan 基板 [m5-pantilt](https://github.com/meganetaaan/stack-chan/tree/dev/v1.0/schematics/m5-pantilt) — シリアルサーボ制御基板の出発点
-- BRIDGE TERMINAL 講演フル版（[YouTube アーカイブ](https://www.youtube.com/watch?v=6VCq5kFy-LE)）
-- MFT2023 申し込み用 5 分ダイジェスト（[YouTube 動画](https://www.youtube.com/watch?v=nSGJDxLPG_U)）
+- [BRIDGE TERMINAL 講演フル版（YouTube アーカイブ）](https://www.youtube.com/watch?v=6VCq5kFy-LE)
+- [MFT2023 申し込み用 5 分ダイジェスト（YouTube 動画）](https://www.youtube.com/watch?v=nSGJDxLPG_U)
