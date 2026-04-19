@@ -44,6 +44,16 @@
   }
 }
 
+/* medium-zoom: ライブラリ既定 CSS には z-index が無く，header (z-30 sticky) /
+   mobile-menu-panel (z-50) / scroll-to-top (z-40) の下に潜って拡大画像が
+   見えなくなる．これらより前面に出すため明示する． */
+.medium-zoom-overlay {
+  z-index: 60;
+}
+.medium-zoom-image--opened {
+  z-index: 61;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

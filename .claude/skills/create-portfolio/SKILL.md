@@ -81,6 +81,7 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 
 - **レンダラ**: `src/pages/portfolio/[slug].astro` が `item.render()` で Content コンポーネント化し，`<div class="prose prose-bsl">` でラップして描画
 - **MDX 非対応**: 生 Markdown のみ．JSX・カスタムコンポーネントの挿入不可
+- **画像クリックで拡大表示（lightbox）**: `[slug].astro` が `medium-zoom` を `.prose img, [data-zoomable]` に対して呼ぶため，`.md` 内の全画像と冒頭のメインビジュアルがクリック／タップで拡大表示される．`.md` 側で別途リンクラップや拡張記法を書く必要はない．拡大時のオーバーレイ／クローン画像が他の要素の下に潜らないよう，`src/styles/global.css` で `.medium-zoom-overlay { z-index: 60 }` ／ `.medium-zoom-image--opened { z-index: 61 }` を明示している（header z-30 / scroll-to-top z-40 / mobile-menu-panel z-50 を上回る指定）．新しい固定要素を追加するときは z-index 60 未満に収めてズーム表示を遮らないこと
 - **prose スタイル**: `DESIGN_SPEC.md` §6.4.1 に準拠
   - 本文: `font.sans` / `text.base` / `ink.900` / line-height 1.85
   - h2: `sans 700 text.2xl`，前 48px 後 16px
@@ -185,6 +186,14 @@ public/images/portfolio/{slug}/
 - 自作画像・自身の撮影写真前提．第三者の著作物を含める場合は引用要件（出典明示・改変なし）を満たすこと
 - Disney Research 等の論文由来の図は直接貼らず，**文献情報のみ記載**して原著を参照してもらう運用
 
+### 6.5 SNS アプリ UI オーバーレイ画像の禁止
+
+pptx に貼り込まれているデモ動画のキャプチャの中に，**TikTok / X (Twitter) / Instagram などの SNS アプリ UI（ハート・コメント・シェア・ブックマーク等のアイコンや残り再生時間バー）が画面に重なった状態のスクリーンショット**が混じっていることがある．これらは作例本体の見た目から離れたノイズになり，ポートフォリオの視覚トーンを乱すため**採用しない**．
+
+- 判定: 画像端や右側にハート／吹き出し／ブックマーク／いいね数などの SNS UI が写っているもの
+- 対処: §12.3 Step 3 と同等に staging の `.excluded/` へ移動し `exclusion_log.md` に記録する．代替として SNS UI の写っていない素のキャプチャやスタジオ撮影写真を選ぶ
+- 例外: ツイート埋め込み（§12.6 の blockquote 経由）として作例側で意図的に引用する場合は，画像ではなく blockquote として扱う
+
 ---
 
 ## 7. リンク記法
@@ -244,6 +253,7 @@ links:
 - [ ] 画像は JPEG/WebP，長辺 1600px 以下，500KB 以下を目安に最適化済み
 - [ ] 本文で §4.2 の禁止記法を使っていない
 - [ ] 本文で §8 の禁じ手に抵触していない
+- [ ] 採用画像に §6.5 の SNS UI オーバーレイ（TikTok / X / Instagram のハート・コメント・シェア等）が写り込んでいない
 - [ ] `npm run build` が警告なく通る
 - [ ] `npm run dev` で `/b-sky-lab/portfolio/` 一覧と `/b-sky-lab/portfolio/{slug}.html` 詳細を目視確認
 - [ ] リンク（GitHub・関連ブログ・相互リンク）が 404 にならない
@@ -345,6 +355,7 @@ slide/.extracted/{event-dir}/{pptx-stem}/
 
 - Claude が `images/` を視認
 - 論文由来（Disney Research 等）・他者作品の写真・明らかな一般フリー素材を判定
+- **§6.5 の SNS UI オーバーレイ画像（TikTok / X / Instagram のハート・コメント・シェア・ブックマーク・残り再生バー等が写ったキャプチャ）も除外対象**．自作デモであっても SNS UI が画面に焼き付いている画像は採用しない
 - 除外対象を `slide/.extracted/{event-dir}/{pptx-stem}/.excluded/` へ移動
 - `exclusion_log.md` に `| ファイル名 | 除外理由 | 推定出典 |` 形式で記録
 - 判定が曖昧なものは**除外側に倒す**（後から戻せる運用）
@@ -439,8 +450,10 @@ slide/.extracted/
 |---|---|
 | §3 Frontmatter | `src/content/config.ts` |
 | §4 レンダリング | `src/pages/portfolio/[slug].astro` / `DESIGN_SPEC.md` §6.4 / §6.4.1 |
+| §4 画像クリック拡大（lightbox） | `src/pages/portfolio/[slug].astro`（`medium-zoom` の呼び出し）/ `src/styles/global.css`（`.medium-zoom-overlay` / `.medium-zoom-image--opened` の z-index） |
 | §5 本文テンプレート | （本 skill で規定） |
 | §6 画像 | `CLAUDE.md` §2（BASE_URL） |
+| §6.5 SNS UI オーバーレイ禁止 | （本 skill で規定．2026-04-19 ｽﾈｰｸﾁｬﾝ取り込み時の知見） |
 | §7 リンク | `REQUIREMENTS.md` §4.5 / `src/pages/portfolio/[slug].astro` L96-110 |
 | §8 禁じ手 | `DESIGN_SPEC.md` §3 / `CLAUDE.md` §6 |
 | §12 ブラッシュアップ | `slide/` 配下 pptx / `.claude/skills/create-portfolio/extract_pptx.py` |
@@ -457,3 +470,4 @@ slide/.extracted/
 | 2026-04-18 | 2.0 | 孔明 / Claude Code | `docs/PORTFOLIO_AUTHORING.md` から skill 化．テンプレート雛形を `template.md` に分離．本 skill を唯一の一次情報源とする |
 | 2026-04-18 | 2.1 | 孔明 / Claude Code | §5 に「推しポイント」節を追加（概要→推しポイント→コンセプトの順）．template.md も追従 |
 | 2026-04-18 | 3.0 | 孔明 / Claude Code | §12 「slide からのブラッシュアップ手順」を新設．pptx 一次情報源・`python-pptx` 抽出・staging → 本配置の段取りを明文化 |
+| 2026-04-19 | 3.1 | 孔明 / Claude Code | §4 に画像クリック拡大（medium-zoom）の挙動と z-index 設定の明記を追加．§6.5 「SNS UI オーバーレイ画像の禁止」を新設し（TikTok 等のハート・コメント等が写った pptx 内動画キャプチャを除外対象に），§9 チェックリストと §12.3 Step 3 にも参照を追加 |
