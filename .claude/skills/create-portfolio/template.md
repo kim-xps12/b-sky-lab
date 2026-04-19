@@ -1,5 +1,5 @@
 ---
-title: "{日本語タイトル} /{半角カタカナ愛称（任意）}"   # 愛称が無ければスラッシュごと省略
+title: "{日本語タイトル} {English Name} [{愛称（任意）}]"   # robot カテゴリの愛称は半角スペース＋角括弧書式（§3.3）．無ければ角括弧ごと省略
 titleEn: "{English Title}"                               # カード英語行・詳細ページ見出し下
 description: "{日本語一文，80字目安}"                    # カード本文・OG description
 descriptionEn: "{English one-sentence summary}"          # 将来の英語 OG 配信用
