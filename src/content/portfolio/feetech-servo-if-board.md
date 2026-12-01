@@ -9,7 +9,7 @@ date: 2023-05-31
 tags: [PCB, Feetech, M5Stack, Serial Servo, KiCad, Interface Board]
 links:
   - label: "GitHub（本基板のリポジトリ）"
-    url: "https://github.com/kim-xps12/m5stack_interface_board_feetech_sts"
+    url: "https://github.com/kim-xps12/m5stack_board_feetech_sts_rs3485"
   - label: "サンプルコード（M5Stack ファーム）"
     url: "https://github.com/kim-xps12/m5stack_uart_feetech_sts"
   - label: "BOOTH（完成品を頒布中）"

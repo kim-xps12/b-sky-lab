@@ -83,7 +83,7 @@ Discordのフレンド未登録の方からのDMは通知が届かずお返事�
 
 BOMや使い方，元データはこちらのリポジトリを参照ください．
 
-[GitHubリンク](https://github.com/kim-xps12/m5stack_interface_board_feetech_sts)
+[GitHubリンク](https://github.com/kim-xps12/m5stack_board_feetech_sts_rs3485)
 
 動作確認用のサンプルコードはこちらで公開しています．
 [GitHubリンク](https://github.com/kim-xps12/m5stack_uart_feetech_sts/)

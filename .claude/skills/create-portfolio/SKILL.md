@@ -552,7 +552,7 @@ slide/.extracted/
 
 ##### Step 1: 対象リポジトリの確定
 
-- ユーザ指定の GitHub URL を確認（例: `https://github.com/kim-xps12/m5stack_interface_board_feetech_sts`）
+- ユーザ指定の GitHub URL を確認（例: `https://github.com/kim-xps12/m5stack_board_feetech_sts_rs3485`）
 - README と `images/`（または相当ディレクトリ）の存在を確認
 
 ##### Step 2: README と画像一覧の取得
