@@ -1,5 +1,5 @@
 {
-  "description": "既存ブログ記事 URL の不変性を守る snapshot．意図的に変更する時のみ --update で上書きする．",
+  "description": "既存ブログ記事 URL の不変性を守る snapshot．新しい記事の URL のみ --update で追加する．",
   "count": 41,
   "urls": [
     "/creation/2020/11/29/hecateIIcoilgun_001.html",

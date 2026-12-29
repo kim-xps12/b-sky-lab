@@ -11,7 +11,7 @@
     "check": "astro check",
     "test:urls": "node scripts/check-blog-urls.mjs",
     "test:links": "linkinator dist --recurse --skip \"^https?://(?!localhost)\" --url-rewrite-search \"/b-sky-lab/\" --url-rewrite-replace \"/\"",
-    "test": "npm run check && npm run build && npm run test:urls && npm run test:links"
+    "test": "npm run check && node --test tests/*.test.mjs && npm run build && npm run test:urls && npm run test:links"
   },
   "engines": {
     "node": ">=20.0.0"

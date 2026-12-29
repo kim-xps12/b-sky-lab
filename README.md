@@ -7,12 +7,12 @@
 
 ## 必要要件
 
-- Node.js 20 以上
+- Node.js 22（CI と同じメジャーバージョンを推奨），npm
 
 ## ローカル開発
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
@@ -28,18 +28,27 @@ npm run preview    # dist/ をローカル配信して確認
 ## テスト
 
 ```bash
-npm test           # 型検査 → ビルド → 既存ブログ URL 不変性検証 → リンク切れ検出
+npm test           # 型検査 → URL 検査の回帰テスト → ビルド → 既存ブログ URL 不変性検証 → リンク切れ検出
 ```
 
-個別に実行する場合は `npm run check` / `npm run test:urls` / `npm run test:links`．
+個別に実行する場合は次の順で確認します．
 
-## デプロイ
+| コマンド | 検査対象 |
+|---|---|
+| `npm run check` | Astro の型検査 |
+| `node --test tests/*.test.mjs` | 一時ディレクトリで URL 一覧の登録・追加・消失時の動作を検査 |
+| `npm run build` | コンテンツのスキーマと静的ページの生成 |
+| `npm run test:urls` | 生成済みの `dist/` と [ブログ URL 一覧](tests/blog-urls.snapshot.json) の一致 |
+| `npm run test:links` | 生成済みの `dist/` を巡回して参照先を検査（外部サイトは対象外） |
 
-`main` ブランチへ push すると `.github/workflows/deploy.yml` が走り，`dist/` を artifact として GitHub Pages に配信する．手動操作は不要．
+記事や経路を変更したら，個別の URL・リンク検査の前に再ビルドします．既存の URL が消えた場合はファイル名，カテゴリ，ルーティングを確認します．記事を追加したときに限り，増分を確認して `npm run test:urls -- --update` で一覧を更新し，差分と `npm test` の結果を確認します．
 
-## 詳細なドキュメント
+## 検証とデプロイ
 
-- [CLAUDE.md](CLAUDE.md) — リポジトリの構造・制約・運用ルール
-- [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) — 要件定義
-- [docs/DESIGN_SPEC.md](docs/DESIGN_SPEC.md) — デザイン仕様書
-- [docs/HANDOFF.md](docs/HANDOFF.md) — 実装段取り
+[GitHub Actions](.github/workflows/deploy.yml) は `main` 向けのプルリクエスト，`main` への push，手動実行で `npm ci` と `npm test` を実行します．プルリクエストでは検証だけを行います．push と手動実行では，検証を通過した `dist/` をそのまま GitHub Pages に配信します．手動実行では選択したブランチが配信対象になります．Pages の Source は GitHub Actions を使用します．
+
+## 作業別の資料
+
+- [AGENTS.md](AGENTS.md) に変更箇所，維持する仕様，完了前の確認をまとめています．
+- [要件定義](docs/REQUIREMENTS.md) と [デザイン仕様](docs/DESIGN_SPEC.md) で機能と表示の要件を確認できます．
+- [作例の執筆手順](.agents/skills/create-portfolio/SKILL.md) に [雛形](.agents/skills/create-portfolio/template.md) と資料からの画像抽出手順があります．

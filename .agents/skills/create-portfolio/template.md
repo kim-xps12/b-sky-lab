@@ -3,7 +3,7 @@ title: "{日本語タイトル} {English Name} [{愛称（任意）}]"   # robot
 titleEn: "{English Title}"                               # カード英語行・詳細ページ見出し下
 description: "{日本語一文，80字目安}"                    # カード本文・OG description
 descriptionEn: "{English one-sentence summary}"          # 将来の英語 OG 配信用
-category: robot                                          # robot / board / gadget のいずれか
+category: robot                                          # robot / board / gadget / software のいずれか
 thumbnail: /b-sky-lab/images/portfolio/{slug}/cover.jpg  # 絶対パス必須．BASE_URL を落とさない
 date: YYYY-MM-DD                                         # 公開日・完成日・初披露日のいずれかで固定
 tags: [Tag1, Tag2, Tag3, Tag4]                           # 4〜6 件．カードは最大 4 件を表示

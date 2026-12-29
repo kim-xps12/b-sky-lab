@@ -1,17 +1,16 @@
 #!/usr/bin/env node
-// 既存ブログ記事 URL の不変性チェック（CLAUDE.md §1 の制約を守る）
+// 既存ブログ記事 URL の不変性チェック（docs/REQUIREMENTS.md §4.5）
 //
 // 使い方:
 //   node scripts/check-blog-urls.mjs          … snapshot と dist/ を照合．差分があれば exit 1
 //   node scripts/check-blog-urls.mjs --init   … snapshot が無ければ新規生成（既存ならエラー）
-//   node scripts/check-blog-urls.mjs --update … snapshot を現状の dist/ で上書き（意図的な変更時）
+//   node scripts/check-blog-urls.mjs --update … snapshot を新しい記事の URL を追加（既存 URL の削除は禁止）
 //
 // 前提: 先に `npm run build` を実行して dist/ を生成しておくこと．
 
-import { readFile, writeFile, readdir, stat, access } from 'node:fs/promises';
-import { join, relative, sep } from 'node:path';
+import { readFile, writeFile, readdir, access } from 'node:fs/promises';
+import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { dirname } from 'node:path';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -58,8 +57,10 @@ async function loadSnapshot() {
   try {
     const raw = await readFile(SNAPSHOT_PATH, 'utf8');
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed.urls)) {
-      throw new Error('snapshot に urls 配列がありません');
+    if (!Array.isArray(parsed.urls) || parsed.urls.length === 0 ||
+        parsed.count !== parsed.urls.length || new Set(parsed.urls).size !== parsed.count ||
+        !parsed.urls.every((url) => typeof url === 'string' && BLOG_URL_PATTERN.test(url))) {
+      throw new Error('snapshot の件数，重複，URL 形式を確認してください．');
     }
     return parsed.urls;
   } catch (err) {
@@ -70,7 +71,7 @@ async function loadSnapshot() {
 
 async function saveSnapshot(urls) {
   const payload = {
-    description: '既存ブログ記事 URL の不変性を守る snapshot．意図的に変更する時のみ --update で上書きする．',
+    description: '既存ブログ記事 URL の不変性を守る snapshot．新しい記事の URL のみ --update で追加する．',
     count: urls.length,
     urls,
   };
@@ -92,6 +93,11 @@ async function main() {
 
   const actual = await collectBlogUrls();
 
+  if ((isInit || isUpdate) && actual.length === 0) {
+    console.error('error: ブログ記事がないため snapshot を書き込みません．');
+    process.exit(2);
+  }
+
   if (isInit) {
     const existing = await loadSnapshot();
     if (existing) {
@@ -103,12 +109,6 @@ async function main() {
     return;
   }
 
-  if (isUpdate) {
-    await saveSnapshot(actual);
-    console.log(`ok: snapshot を上書きしました（${actual.length} 件）`);
-    return;
-  }
-
   const expected = await loadSnapshot();
   if (!expected) {
     console.error('error: snapshot が存在しません．初回は --init を実行してください．');
@@ -116,6 +116,12 @@ async function main() {
   }
 
   const { missing, unexpected } = diff(expected, actual);
+
+  if (isUpdate && missing.length === 0 && unexpected.length > 0) {
+    await saveSnapshot(actual);
+    console.log(`ok: snapshot に URL を追加しました（${unexpected.length} 件）`);
+    return;
+  }
 
   if (missing.length === 0 && unexpected.length === 0) {
     console.log(`ok: ブログ URL は snapshot と一致（${actual.length} 件）`);
@@ -131,7 +137,9 @@ async function main() {
     console.error(`\n増えた URL（${unexpected.length} 件）:`);
     for (const u of unexpected) console.error(`  + ${u}`);
   }
-  console.error('\n意図的な変更なら `node scripts/check-blog-urls.mjs --update` で snapshot を更新してください．');
+  console.error(missing.length
+    ? '既存 URL を復元してください．削除を伴う更新はできません．'
+    : '新規記事の追加を確認後，`npm run test:urls -- --update` で登録してください．');
   process.exit(1);
 }
 

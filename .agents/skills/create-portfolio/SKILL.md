@@ -5,13 +5,9 @@ description: ポートフォリオ作例の .md を `src/content/portfolio/` に
 
 # create-portfolio skill
 
-本 skill は `src/content/portfolio/` 配下に作例の `.md` を追加・追記する際の手順と制約を定めた**唯一の一次情報源**です．ユーザー自身・Claude Code・将来の貢献者いずれもが，本書一枚を見ればフロントマター書式・本文構造・画像配置・リンク記法を再現でき，デザイン仕様書の禁じ手を踏まずに済むことを目的とします．
+作例の追加・改訂では，本文，frontmatter，画像，リンクを本書に従って整えます．
 
-Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが直接 `.md` を編集する際のリファレンスとしての読み方を以下に示します．
-
----
-
-## 0. この skill の起動条件（Claude Code 向け）
+## 0. 適用範囲
 
 以下のいずれかに該当したら，本書の手順に従って作業してください．
 
@@ -29,7 +25,7 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 - **上位ドキュメント**:
   - `docs/REQUIREMENTS.md` §4.4（`.md` 編集体制），§4.5（既存ブログURL保持），§5（コンテンツ構成）
   - `docs/DESIGN_SPEC.md` §3（禁じ手），§5.7〜§5.8（PortfolioCard/List），§5.14（セクション見出し），§6.4（Portfolio detail ページ），§6.4.1（prose スタイル）
-  - `CLAUDE.md`「絶対に守る制約」全般，特に §2（BASE_URL の一貫性），§3（`.md` だけで追加できる体制），§6（禁じ手）
+  - `AGENTS.md`「維持する仕様」（内部パス，Markdown 運用）
 - **本 skill で決めること**: frontmatter 書式 / 本文テンプレート / 画像配置 / リンク記法 / 新規・追記時のチェックリスト
 - **本 skill で決めないこと**: 作例ごとの文章スタイル・内容選定・スペック項目の取捨選択（コンテンツ判断はユーザーの裁量）
 
@@ -45,7 +41,7 @@ Claude Code が本 skill を自律的に呼び出す条件と，ユーザーが�
 | サムネ固定名 | `public/images/portfolio/{slug}/cover.jpg`（frontmatter `thumbnail` から参照） |
 
 **slug 設計の注意**:
-- 既存 slug と衝突しないこと．既存は `bsl-snake` `bsl-balancer` `bsl-droid` `feetech-servo-if-board` `dynamixel-servo-if-board` `wireless-split-keyboard` `m5core2-dynamixel-wizard`
+- `src/content/portfolio/` のファイル名と照合し，既存 slug との衝突を避ける
 - 将来の URL（`/portfolio/{slug}.html`）にそのまま露出する．リネームは実質不可と考える
 - 予約語: `index`（一覧ページのパス衝突）は使わない
 
@@ -191,7 +187,7 @@ robot カテゴリの作例では，**英語名の後ろに半角スペース 1 
 
 以下をスケルトンとして使い，作例の性質に応じて節を増減する．空の節は削る．
 
-コピペ用の雛形ファイルは `.claude/skills/create-portfolio/template.md` に独立配置してあるので，新規作例はそちらをコピーして開始する．
+コピペ用の雛形ファイルは `.agents/skills/create-portfolio/template.md` に独立配置してあるので，新規作例はそちらをコピーして開始する．
 
 ### 5.1 節ごとの書くこと・書かないこと
 
@@ -302,7 +298,7 @@ links:
 
 ---
 
-## 8. 禁じ手（DESIGN_SPEC §3 / CLAUDE.md §6 の再掲）
+## 8. 禁じ手（DESIGN_SPEC §3 の再掲）
 
 ポートフォリオ本文・画像選定で犯してはならない項目:
 
@@ -333,8 +329,8 @@ links:
 - [ ] 本文で §4.2 の禁止記法を使っていない
 - [ ] 本文で §8 の禁じ手に抵触していない
 - [ ] 採用画像に §6.5 の SNS UI オーバーレイ（TikTok / X / Instagram のハート・コメント・シェア等）が写り込んでいない
-- [ ] `npm run build` が警告なく通る
-- [ ] `npm run dev` で `/b-sky-lab/portfolio/` 一覧と `/b-sky-lab/portfolio/{slug}.html` 詳細を目視確認
+- [ ] `npm test` が成功し，ビルドに警告がない
+- [ ] `npm run dev` で `/b-sky-lab/portfolio.html` 一覧と `/b-sky-lab/portfolio/{slug}.html` 詳細を目視確認
 - [ ] リンク（GitHub・関連ブログ・相互リンク）が 404 にならない
 
 ---
@@ -346,13 +342,13 @@ links:
 - [ ] 追記する本文が §5 のテンプレート順に沿って挿入されている
 - [ ] 画像を追加する場合，`public/images/portfolio/{slug}/` 配下に追加し，命名規則に従っている
 - [ ] 相互リンクを `links` に追加する場合，ラベルと URL が既存の書式と揃っている
-- [ ] `npm run build` が警告なく通る
+- [ ] `npm test` が成功し，ビルドに警告がない
 
 ---
 
 ## 11. テンプレート雛形の場所
 
-コピペ用の雛形は `.claude/skills/create-portfolio/template.md` に独立ファイルとして配置している．新規作例はこれを `src/content/portfolio/{slug}.md` にコピーし，`{placeholder}` を埋めて使う．
+コピペ用の雛形は `.agents/skills/create-portfolio/template.md` に独立ファイルとして配置している．新規作例はこれを `src/content/portfolio/{slug}.md` にコピーし，`{placeholder}` を埋めて使う．
 
 ---
 
@@ -372,7 +368,7 @@ links:
 | 依存管理・実行 | `uv` | PEP 723 インラインメタデータで python-pptx / Pillow を自動解決．初回実行時にキャッシュ生成 |
 | pptx パース | Python `python-pptx` | スライド順序・テキスト・スピーカーノート・画像を構造化取得 |
 | 画像変換 | Python `Pillow` | PNG → JPEG 変換，長辺 1600px へのリサイズ |
-| 抽出スクリプト | `.claude/skills/create-portfolio/extract_pptx.py` | 整備済み．実装仕様は §12.5 を参照．shebang `#!/usr/bin/env -S uv run --script` |
+| 抽出スクリプト | `.agents/skills/create-portfolio/extract_pptx.py` | 整備済み．実装仕様は §12.5 を参照．shebang `#!/usr/bin/env -S uv run --script` |
 
 **採用根拠**: `python-pptx` はスライド順とシェイプ種別（text / picture / notes）を保ったまま抽出でき，`unzip` で XML 直読みするより堅牢．`libreoffice --convert-to pdf` → PDF 抽出はテキスト／画像の対応が崩れるため避ける．依存解決は `uv` に統一し，`pip install` を直接使わない（PEP 723 スクリプト形式のため `uv run <script>` で完結）．
 
@@ -406,7 +402,7 @@ links:
 #### Step 2: pptx → staging 抽出
 
 ```bash
-uv run .claude/skills/create-portfolio/extract_pptx.py path/to/event/deck.pptx
+uv run .agents/skills/create-portfolio/extract_pptx.py path/to/event/deck.pptx
 ```
 
 `python` を挟む `uv run python <script>` 形式は PEP 723 メタデータが読まれないため使わない．初回実行時に `uv` が `python-pptx` / `Pillow` / `pymupdf` を自動導入し，以降はキャッシュから起動する．
@@ -473,14 +469,14 @@ slide/.extracted/{event-dir}/{pptx-stem}/
 #### Step 7: 検証
 
 - §9 新規追加チェックリストを適用（全書き直しのため新規準拠）
-- `npm run build` が警告なく通ることを確認
+- `npm test` が成功し，ビルドに警告がないことを確認
 - `npm run dev` で `/b-sky-lab/portfolio/{slug}.html` を目視確認
 
 #### Step 8: コミット
 
 - 1 作例 1 コミット
-- メッセージ例: `content(portfolio): rewrite {slug} body from slide archives`
-- Co-Authored-By は `CLAUDE.md` の規約に従う
+- メッセージ例: `content(portfolio): スライドを基に {slug} の本文を更新`
+- コミットする場合は `AGENTS.md` の規約に従う
 - `slide/.extracted/` は `.gitignore` 対象，本体にコミットしない
 - 複数作例を続けて自動実行する場合でもコミットは作例ごとに分割
 
@@ -494,7 +490,7 @@ slide/.extracted/
 
 ### 12.5 抽出スクリプト `extract_pptx.py` の実装仕様
 
-`.claude/skills/create-portfolio/extract_pptx.py` は以下の仕様で整備済み．改修時は本節の仕様を維持する:
+`.agents/skills/create-portfolio/extract_pptx.py` は以下の仕様で整備済み．改修時は本節の仕様を維持する:
 
 - **入力**: pptx パス（コマンドライン引数 1 個）
 - **出力先**: `slide/.extracted/{event-dir}/{pptx-stem}/`（既存なら上書き可，`.excluded/` は温存）
@@ -527,7 +523,7 @@ slide/.extracted/
 
 ### 12.6 実行時の分岐ポイント
 
-- `uv` 未導入 → `brew install uv`（macOS）等で導入後に `uv run .claude/skills/create-portfolio/extract_pptx.py ...` を実行．`python-pptx` / `Pillow` は PEP 723 メタデータから uv が自動解決する
+- `uv` 未導入 → `brew install uv`（macOS）等で導入後に `uv run .agents/skills/create-portfolio/extract_pptx.py ...` を実行．`python-pptx` / `Pillow` は PEP 723 メタデータから uv が自動解決する
 - 依存解決エラーが出る → `uv cache clean` で uv キャッシュをクリアしてから再実行
 - pptx 内に埋込動画 → 静止画化不可．`exclusion_log.md` に「動画（手動対応必要）」で記録し本文では触れない
 - pptx が複数作例を跨ぐ（Robot Makers Talk 想定） → スライド範囲を作例ごとに区切り，slug ごとに Step 4 以降を独立実行
@@ -598,8 +594,8 @@ done
 
 - 既存本文と README 情報を統合（最新の実装状況・頒布状況を優先）
 - §5 構成で本文を再構成
-- 検証（`npm run build` / `npm run test:links`）
-- 1 作例 1 コミット．メッセージ例: `content(portfolio): rewrite {slug} body from github readme`
+- 検証（`npm test`）
+- 1 作例 1 コミット．メッセージ例: `content(portfolio): GitHub の README を基に {slug} の本文を更新`
 
 #### 運用時の分岐ポイント
 
@@ -619,12 +615,12 @@ done
 | §4 レンダリング | `src/pages/portfolio/[slug].astro` / `DESIGN_SPEC.md` §6.4 / §6.4.1 |
 | §4 画像クリック拡大（lightbox） | `src/pages/portfolio/[slug].astro`（`medium-zoom` の呼び出し）/ `src/styles/global.css`（`.medium-zoom-overlay` / `.medium-zoom-image--opened` の z-index） |
 | §5 本文テンプレート | （本 skill で規定） |
-| §6 画像 | `CLAUDE.md` §2（BASE_URL） |
+| §6 画像 | `AGENTS.md`「維持する仕様」（BASE_URL） |
 | §6.5 SNS UI オーバーレイ禁止 | （本 skill で規定．2026-04-19 ｽﾈｰｸﾁｬﾝ取り込み時の知見） |
-| §7 リンク | `REQUIREMENTS.md` §4.5 / `src/pages/portfolio/[slug].astro` L96-110 |
+| §7 リンク | `REQUIREMENTS.md` §4.5 / `src/pages/portfolio/[slug].astro` |
 | §7.3 BOOTH 頒布品書式 | （本 skill で規定．2026-04-19 Feetech IF 基板取り込み時の知見．デフォルトは完成品頒布） |
-| §8 禁じ手 | `DESIGN_SPEC.md` §3 / `CLAUDE.md` §6 |
-| §12 ブラッシュアップ（slide 由来） | `slide/` 配下 pptx / `.claude/skills/create-portfolio/extract_pptx.py` |
+| §8 禁じ手 | `DESIGN_SPEC.md` §3 |
+| §12 ブラッシュアップ（slide 由来） | `slide/` 配下 pptx / `.agents/skills/create-portfolio/extract_pptx.py` |
 | §12.7 ブラッシュアップ（GitHub 由来） | GitHub リポジトリ（README + `images/`）／`gh` CLI / `curl` / `sips` |
 | 一覧の並び順 | `src/pages/portfolio/index.astro`（order 昇順 → date 降順） |
 | カード仕様 | `DESIGN_SPEC.md` §5.7（PortfolioCard）/ §5.8（PortfolioList） |
@@ -646,3 +642,4 @@ done
 | 2026-04-19 | 3.5 | 孔明 / Claude Code | §5.1 参考節の書式ルールを強化．一次情報が Web 上にあるものは**タイトル部分を Markdown リンク `[タイトル](URL)` で必ずハイパーリンク化する**ことを明記し，書式例を追加．`template.md` の参考節サンプルも URL 埋め込み済みの雛形に差し替え．Feetech / DYNAMIXEL IF 基板 / M5Core2 Wizard の 3 記事で既存プレーンテキストの参考エントリをハイパーリンクに修正 |
 | 2026-04-20 | 3.6 | 孔明 / Claude Code | §4.1 「数式」項目を拡充．`$...$`（インライン）／`$$`（ディスプレイ）の構文ルール，特に**ディスプレイ数式の `$$` は行頭・行末に単独で置き，中身を別行に書く**運用を明記し書式例を追加．参照実装は `src/content/blog/2021-08-07-DH-method.md`．BSL-Plotter 記事取り込み時に `$$\begin{align}...\end{align}$$` の 1 行表記で KaTeX レンダリングが崩れた知見を反映 |
 | 2026-04-20 | 3.7 | 孔明 / Claude Code | §3.3 「タイトル愛称の書式」を新設．robot カテゴリのタイトル愛称を `/{半角カタカナ}` のスラッシュ接尾辞から **`{English Name} [{愛称}]` の半角スペース＋角括弧書式**に統一（`profile.ts` で既に採用されていた `[ ]` 書式に揃える）．角括弧内区切りは半角 `/`．§3 の title 行をこの細則へ誘導するように改訂．`template.md` も追従 |
+| 2026-12-29 | 3.8 | Codex | AGENTS.md と参照先を統一し，一覧 URL，テンプレートのカテゴリ，検証手順を修正 |
