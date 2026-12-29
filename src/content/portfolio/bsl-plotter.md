@@ -19,7 +19,7 @@ order: 4
 
 ## 概要
 
-BSL-Plotter は，Feetech STS3215 シリアルサーボを 3 個使った **2+1 DoF** の平面ペンプロッタロボットです．水平 2 リンクアームが XY 平面内で手先位置を決め，3 つめの関節がマーカーの上げ下げを担当します．描画面はダイソーのホワイトボード（45×60cm）で，強力マグネットプレートで机上に固定します．ソフトウェアは ROS 2 Jazzy + [pixi](https://pixi.sh/) で組み上げ，URDF による実機モデルと RViz 可視化，Feetech サーボ driver，テストスイング IK ノードを 2 パッケージに分離して実装しています．**構造も制御も自作を追体験しやすい最小構成** に絞ってあり，Qiita 記事「[はじめての ROS 入門とハンズオン〜2+1 DoF ロボットアームでおえかき〜](https://qiita.com/B-SKY-Lab/items/e21f8995d43600a48d66)」のハンズオン教材として設計しました．リポジトリは MIT ライセンスで公開．
+BSL-Plotter は，Feetech STS3215 シリアルサーボを 3 個使った **2+1 DoF** の平面ペンプロッタロボットです．水平 2 リンクアームが XY 平面内で手先位置を決め，3 つめの関節がマーカーの上げ下げを担当します．描画面はダイソーのホワイトボード（45×60cm）で，強力マグネットプレートで机上に固定します．ソフトウェアは ROS 2 Jazzy + [pixi](https://pixi.sh/) で組み上げ，URDF による実機モデルと RViz 可視化，Feetech サーボ用ドライバ，テストスイング用 IK ノードを 2 パッケージに分離して実装しています．**構造も制御も自作を追体験しやすい最小構成** に絞ってあり，Qiita 記事「[はじめての ROS 入門とハンズオン〜2+1 DoF ロボットアームでおえかき〜](https://qiita.com/B-SKY-Lab/items/e21f8995d43600a48d66)」のハンズオン教材として設計しました．リポジトリは MIT ライセンスで公開しています．
 
 ![BSL-Plotter の CAD 外観（ベース＋水平 2 リンク＋ペン上下 1 軸）](/b-sky-lab/images/portfolio/bsl-plotter/cover.jpg)
 
@@ -27,14 +27,14 @@ BSL-Plotter は，Feetech STS3215 シリアルサーボを 3 個使った **2+1 
 
 - 2 リンク平面＋ペン上下だけで **ホワイトボードにマーカーで実際に絵を描く**
 - **解析的に解ける逆運動学** を自前で導出・実装．高校〜学部レベルの三角関数で追える
-- ROS 2 Jazzy + pixi 採用で **linux-aarch64（Jetson）/ osx-arm64 を 1 コマンドで環境構築**．docker や apt リポジトリ追加を不要にした
-- URDF + RViz で **実機抜きでも joint slider と TF 可視化** まで遊べる
+- ROS 2 Jazzy + pixi 採用で **linux-aarch64（Jetson）/ osx-arm64 を 1 コマンドで環境構築**．Docker や apt リポジトリ追加を不要にした
+- URDF + RViz で **実機がなくても joint slider と TF 可視化** まで試せる
 - **MIT で公開**．ハンズオン Qiita 記事と合わせて追体験可能な教材として設計
 
 ## コンセプト
 
-- **学習と展示の両立** — 逆運動学・ROS 2・シリアルサーボ制御の初学者向けハンズオン素材として十分に手数がありつつ，実物が机上で動いて絵を描く
-- **最短の 2 リンク＋ペン上下構成** — DoF を増やさず XY 平面＋Z 二値に絞り，理論と実装を見通し良く
+- **学習と展示の両立** — 逆運動学・ROS 2・シリアルサーボ制御の初学者向けハンズオン教材として十分な学習要素を備えつつ，実物が机上で動いて絵を描く
+- **最短の 2 リンク＋ペン上下構成** — DoF を増やさず XY 平面＋Z 二値に絞り，理論と実装の見通しを良くする
 - **家で作れて静か** — Feetech サーボ＋ホワイトボード＋マーカーで騒音・粉塵なし，卓上で完結する
 - **環境構築の壁を下げる** — pixi で ROS 2 の依存解決と設定を 1 コマンドに圧縮し，読者が手元で再現しやすくする
 
@@ -57,10 +57,10 @@ BSL-Plotter は，Feetech STS3215 シリアルサーボを 3 個使った **2+1 
 
 ## 技術的なポイント
 
-- **ROS 2 Jazzy × pixi での依存解決**: `pixi install` 一発で ROS 2 Jazzy・xacro・joint_state_publisher_gui・colcon を含む環境を作れる．`robostack-jazzy` と `conda-forge` の 2 チャネルを組み合わせ，PyPI 側から `feetech-servo-sdk` を引く構成．docker や `apt-key` 系の下準備を読者に要求しない
-- **URDF / xacro によるモデル分離**: `bsl_plotter_description` パッケージに URDF・メッシュ・RViz 設定をまとめ，`display.launch.py` で joint slider 付き可視化を起動できる．実機を接続していなくても IK の挙動確認・幾何パラメータの調整が回せる
-- **driver / controller の分離**: `plotter_controller` パッケージに `feetech_driver.py`（実機サーボ駆動）と `test_swing.py`（IK 指令生成）を分け，RViz 側は `gui:=false` で実機接続モードへ切り替える 3 ターミナル運用として README に明記．ROS 2 のノード分離で役割境界を明確にした
-- **スラストベアリングユニットの BB 弾流用**: 市販スラストベアリングに相当するユニットをダイソーの 6mm BB 弾で内製．家庭で入手可能な部材だけで高トルクのシリアルサーボを受けられるようにし，STL は `stl/` 配下一式に揃えてある
+- **ROS 2 Jazzy × pixi での依存解決**: `pixi install` 一発で ROS 2 Jazzy・xacro・joint_state_publisher_gui・colcon を含む環境を作れる．`robostack-jazzy` と `conda-forge` の 2 チャネルを組み合わせ，PyPI 側から `feetech-servo-sdk` を取得する構成．Docker や `apt-key` などの下準備を読者に要求しない
+- **URDF / xacro によるモデル分離**: `bsl_plotter_description` パッケージに URDF・メッシュ・RViz 設定をまとめ，`display.launch.py` で joint slider 付き可視化を起動できる．実機を接続していなくても IK の挙動確認や幾何パラメータの調整を行える
+- **driver / controller の分離**: `plotter_controller` パッケージに `feetech_driver.py`（実機サーボ駆動）と `test_swing.py`（IK 指令生成）を分け，RViz 側は `gui:=false` で実機接続モードへ切り替える 3 ターミナル起動の運用として README に明記．ROS 2 のノード分離で役割境界を明確にした
+- **スラストベアリングユニットの BB 弾流用**: 市販スラストベアリングに相当するユニットをダイソーの 6mm BB 弾で内製．家庭で入手可能な部材だけで高トルクのシリアルサーボを受けられるようにし，STL ファイルは `stl/` 配下に一式揃えてある
 - **サーボ ID と配線の固定運用**: root=1 / middle=2 / hand=3 に ID を固定し，STS3215 付属の信号線を倍長化（コネクタ延長またははんだ付け）して 3 軸分を取り回す．配線のトポロジは FE-URT-1 からのデイジーチェーン 1 本
 
 ## 順運動学と逆運動学
@@ -77,9 +77,9 @@ BSL-Plotter は，Feetech STS3215 シリアルサーボを 3 個使った **2+1 
 
 ### 逆運動学(Inverse Kinematics)
 
-逆運動学とは **「手先の位置や向きを実現するための，関節角度を求めるモデル」** を指します．こちらも書き下すと「手先を(x, y)=(3, 14)にするには…1個の関節めが30deg, 2個めが45degになっていれば良さそうだね！」という内容を求める計算を意味します．ロボットアームの構造によっては，解析解が求まらないことも多々あり，その場合は数値計算で解くことになります．
+逆運動学とは **「手先の位置や向きを実現するための，関節角度を求めるモデル」** を指します．こちらも書き下すと「手先を(x, y)=(3, 14)にするには…1個めの関節が30deg, 2個めが45degになっていれば良さそうだね！」という内容を求める計算を意味します．ロボットアームの構造によっては，解析解が求まらないことも多々あり，その場合は数値計算で解くことになります．
 
-今回使用するBSL-PLotterの構造であれば解析解を得ることができ，ロボットアームの構造を次図のように定めるとき，
+今回使用するBSL-Plotterの構造であれば解析解を得ることができ，ロボットアームの構造を次図のように定めるとき，
 
 ![ロボットアーム構造図（L1 / L2 / j1 / j2 / j3 / p の定義）](/b-sky-lab/images/portfolio/bsl-plotter/02_arm_kinematics.jpg)
 
@@ -107,11 +107,11 @@ $$
 
 ## 開発の経緯
 
-- 2023 — 初代 BSL-Plotter を製作．当初は ROS 1 Noetic + docker 環境で立ち上げ（`noetic_arm` / `master` ブランチ）．MIT ライセンスで公開
+- 2023 — 初代 BSL-Plotter を製作．当初は ROS 1 Noetic + Docker 環境で立ち上げ（`noetic_arm` / `master` ブランチ）．MIT ライセンスで公開
 - 2024-06-02 — Qiita「[はじめての ROS 入門とハンズオン〜2+1 DoF ロボットアームでおえかき〜](https://qiita.com/B-SKY-Lab/items/e21f8995d43600a48d66)」を公開．ROS の分散処理・Publish / Subscribe の解説と合わせて BSL-Plotter の逆運動学導出・制御実装をハンズオン形式で提示し，教材としての位置づけを固める
-- 2025 以降 — ROS 2 Jazzy + pixi へ全面移行．`ros2_pixi` ブランチで docker 依存を排除し，linux-aarch64（Jetson）と osx-arm64 を pixi の `platforms` に正式サポート．ROS 1 系は README で非推奨（Legacy）扱いに
+- 2025 以降 — ROS 2 Jazzy + pixi へ全面移行．`ros2_pixi` ブランチで Docker 依存を排除し，linux-aarch64（Jetson）と osx-arm64 を pixi の `platforms` に正式サポート．ROS 1 系は README で非推奨（Legacy）扱いに
 
 ## 参考
 
-- [@Ninagawa123](https://qiita.com/Ninagawa123) — 2 リンクアームの逆運動学導出について詳しい Qiita 記事を公開している．本節末尾で参照した一次情報源
-- Prefix Dev [『pixi — Package management made easy』](https://pixi.sh/) — ROS 2 環境を docker なしで組むために採用した一次情報源．`robostack-jazzy` + `conda-forge` 組み合わせの根拠となる公式ドキュメント
+- [@Ninagawa123](https://qiita.com/Ninagawa123) — 2 リンクアームの逆運動学導出について詳しい Qiita 記事を公開している．「順運動学と逆運動学」節の末尾で参照した参考記事
+- Prefix Dev [『pixi — Package management made easy』](https://pixi.sh/) — ROS 2 環境を Docker なしで組むために採用したパッケージマネージャ．`robostack-jazzy` + `conda-forge` の組み合わせの根拠となる公式ドキュメント

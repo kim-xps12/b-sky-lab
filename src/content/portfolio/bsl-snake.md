@@ -21,18 +21,18 @@ order: 1
 
 ## 概要
 
-BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は，ヨー 7 軸・ピッチ 6 軸を交互に接続した三次元動作可能な受動輪型のヘビ型ロボットです．大学院でヘビ型ロボットを研究していた著者が，卒業を機に**公開情報のみで 1 から作り直す**ことをコンセプトに，メカ・エレキ・制御を全てフルスクラッチで開発しています．関節角度の計算と Feetech サーボへの指令を M5Stack Core2 単体で完結させる Standalone 動作と，PC 側 ROS 2 ノードで計算して Wi-Fi で M5Stack に流す Micro-ROS 連携の 2 系統を切り替えられます．
+BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は，ヨー 7 軸・ピッチ 6 軸を交互に接続した三次元動作可能な受動輪型のヘビ型ロボットです．大学院でヘビ型ロボットを研究していた著者が，卒業を機に**公開情報のみで一から作り直す**ことをコンセプトに，メカ・エレキ・制御を全てフルスクラッチで開発しています．関節角度の計算と Feetech サーボへの指令を M5Stack Core2 単体で完結させる Standalone 動作と，PC 側 ROS 2 ノードで計算して Wi-Fi で M5Stack に流す Micro-ROS 連携の 2 系統を切り替えられます．
 
-開発の途中でししかわ氏（[@meganetaaan](https://twitter.com/meganetaaan)）の Stack-Chan 基板（[m5-pantilt](https://github.com/meganetaaan/stack-chan/tree/dev/v1.0/schematics/m5-pantilt)）の KiCAD データを改造したシリアルサーボ制御基板を立ち上げ，副産物として M5Stack Core2 の LCD に「舌ペロ face」を載せたことで「ヘビ型ｽﾀｯｸﾁｬﾝ」としても展開しています．
+開発の途中でししかわ氏（[@meganetaaan](https://twitter.com/meganetaaan)）の Stack-Chan 基板（[m5-pantilt](https://github.com/meganetaaan/stack-chan/tree/dev/v1.0/schematics/m5-pantilt)）の KiCad データを改造したシリアルサーボ制御基板を立ち上げ，副産物として M5Stack Core2 の LCD に「舌ペロ face」を載せたことで「ヘビ型ｽﾀｯｸﾁｬﾝ」としても展開しています．
 
 ![BSL-Snake 全景と各部名称（M5Stack Core2／ヨー 7 軸／ピッチ 6 軸／受動輪／DC 給電／LCD「舌ペロ face」）](/b-sky-lab/images/portfolio/bsl-snake/cover.jpg)
 
 ## 推しポイント
 
 - ヨー 7 軸・ピッチ 6 軸の交互配置で**三次元的な蛇行・捻転・Sinus-Lifting**を実機で見せられる
-- メカ・エレキ・制御を**全部 1 から自作**．古巣ラボのコードや論文化されていないノウハウは流用していない
+- メカ・エレキ・制御を**全部一から自作**．古巣ラボのコードや論文化されていないノウハウは流用していない
 - M5Stack Core2 単体（Standalone）と Micro-ROS 連携の**2 系統アーキテクチャ**を用途で切り替え可能
-- ｽﾀｯｸﾁｬﾝ基板の KiCAD データを改造した自作基板で LCD「舌ペロ face」を搭載し，研究系の運動学と kawaii を融合
+- ｽﾀｯｸﾁｬﾝ基板の KiCad データを改造した自作基板で LCD「舌ペロ face」を搭載し，研究系の運動学と kawaii を融合
 - BRIDGE TERMINAL 講演・Maker Faire Tokyo 2023/2024・スタックチャンお誕生日会 LT など**対外発信の場で繰り返し実演**
 
 ## コンセプト
@@ -50,10 +50,10 @@ BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は，ヨー 7 軸・ピッチ 6 軸�
 | アクチュエータ | Feetech STS3215（シリアルサーボ） |
 | 計算機 | M5Stack Core2（Standalone or Micro-ROS Agent） / ThinkPad X390（PC 側 ROS 2 ノード） |
 | 通信・制御 | M5Stack Core2 単体動作（Standalone）／ROS 2 Humble + Micro-ROS（Wi-Fi 2.4GHz 経由） |
-| 自作基板 | Stack-Chan 基板（m5-pantilt）の KiCAD を改造したシリアルサーボ制御基板 |
+| 自作基板 | Stack-Chan 基板（m5-pantilt）の KiCad データを改造したシリアルサーボ制御基板 |
 | 電源 | DC 7.5V（DC ジャック給電．バッテリ駆動も開発中） |
 | フレーム・外装 | 3D プリント／IEMAI PETG-CF（高負荷部）／Polymaker Polyterra PLA（低負荷部） |
-| 設計環境 | Fusion 360（メカ）／pcbe・KiCAD（エレキ） |
+| 設計環境 | Fusion 360（メカ）／pcbe・KiCad（エレキ） |
 
 ## 技術的なポイント
 
@@ -64,18 +64,19 @@ BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は，ヨー 7 軸・ピッチ 6 軸�
 - **Serpenoid Curve**: 生き物のヘビの滑走形状を定式化した曲線で，体軸に沿って曲率が正弦波状に変化する．各ヨー関節の角度を位相差付きの正弦波で揺らし，体表の摩擦異方性で前進する
 - **Sinus-Lifting**: Serpenoid Curve に加えてピッチ関節も正弦波で揺らし，体の一部を浮かせて推進力を生む接地点に体重を集中させる
 - **シフト制御・捻転制御**: 形状フィッティングの開始位置を体軸上で移動させる「シフト制御」と，初期ねじれ角度を徐々に変化させる「捻転制御」を組み合わせ，円弧軌道や転がり動作を実現する
-- **Standalone と Micro-ROS の 2 系統アーキテクチャ**: 関節角度の計算と Feetech サーボへの角度指令を M5Stack Core2 単体で完結させる Standalone 動作と，PC 側 ROS 2 ノードで計算して Wi-Fi 経由で M5Stack に投擲する Micro-ROS 連携の 2 系統を用途で切り替えられる．通信品質を QoS で制御できる ROS 2 を採用したのは，PC 連携時にダンス等のリアルタイム性を担保するため
+- **Standalone と Micro-ROS の 2 系統アーキテクチャ**: 関節角度の計算と Feetech サーボへの角度指令を M5Stack Core2 単体で完結させる Standalone 動作と，PC 側 ROS 2 ノードで計算して Wi-Fi 経由で M5Stack に送信する Micro-ROS 連携の 2 系統を用途で切り替えられる．通信品質を QoS で制御できる ROS 2 を採用したのは，PC 連携時にダンス等のリアルタイム性を担保するため
 
 ![Fusion 360 によるサーボ連結 CAD（90 度ずつ回した交互配置）](/b-sky-lab/images/portfolio/bsl-snake/03_assy_cad.jpg)
 
 ![サーボ連結アングル単体（4 辺で覆って折り曲げ負荷を部材で受ける）](/b-sky-lab/images/portfolio/bsl-snake/04_servo_bracket_cad.jpg)
 
-- **ｽﾀｯｸﾁｬﾝ基板派生のシリアルサーボ制御基板**: Stack-Chan 基板（[m5-pantilt](https://github.com/meganetaaan/stack-chan/tree/dev/v1.0/schematics/m5-pantilt)）の KiCAD データを改造して RS485 ドライバを統合した独自基板を立ち上げ．M5Stack Core2 の背面にコンパクトに収まり，副産物として LCD に「舌ペロ face」を表示してｽﾀｯｸﾁｬﾝ系列入りした
+- **ｽﾀｯｸﾁｬﾝ基板派生のシリアルサーボ制御基板**: Stack-Chan 基板（[m5-pantilt](https://github.com/meganetaaan/stack-chan/tree/dev/v1.0/schematics/m5-pantilt)）の KiCad データを改造して RS485 ドライバを統合した独自基板を立ち上げ．M5Stack Core2 の背面にコンパクトに収まり，副産物として LCD に「舌ペロ face」を表示してｽﾀｯｸﾁｬﾝ系列入りした
 - **半二重 RS485 変換基板の手ハンダ試作**: ｽﾀｯｸﾁｬﾝ基板派生版に至る前段として，Feetech 純正の変換基板が大きすぎる課題を解消するため pcbe で配線を引き，M5 Proto Module 上に手ハンダで実装した試作版を製作（後に独立成果物として[Feetech サーボ用 IF 基板](/b-sky-lab/portfolio/feetech-servo-if-board.html)へ発展）
 
 ![Feetech 純正変換基板（左）から M5Stack 背面実装の自作 RS485 ドライバ（右）への置換](/b-sky-lab/images/portfolio/bsl-snake/10_board_replacement.jpg)
-- **受動輪のベアリング保持と片手着脱**: 受動輪の車軸はピッチ関節の軸と同軸に配置し，フランジ付ベアリング F684ZZ でホイールを両側から挟み込む．M5Stack マウントは段差を半周分削ってスライド着脱可能とし，パチン嵌め込みで起こりがちな取り外し困難を回避
-- **家庭用 3D プリンタでの異方性対策**: 皿ザグリを避け，積層を剥がす方向に負荷をかけない配置・厚みを確保し，サーボホーンを嵌め込む部材は 4 辺全てで折り曲げ負荷を受ける形状にして組立を片手で完結できるよう設計
+
+- **受動輪のベアリング保持と片手着脱**: 受動輪の車軸はピッチ関節の軸と同軸に配置し，フランジ付ベアリング F684ZZ でホイールを両側から挟み込む．M5Stack マウントは段差を半周分削ってスライド着脱可能とし，はめ込み式で起こりがちな取り外しにくさを回避
+- **家庭用 3D プリンタでの異方性対策**: 皿ザグリを避け，積層を剥がす方向に負荷をかけない配置・厚みを確保した．また，サーボホーンを嵌め込む部材は 4 辺全てで折り曲げ負荷を受ける形状にし，組立を片手で完結できるよう設計している
 
 ![受動輪・ベアリング・タイヤ固定の分解 CAD](/b-sky-lab/images/portfolio/bsl-snake/05_wheel_assy_cad.jpg)
 
@@ -83,7 +84,7 @@ BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は，ヨー 7 軸・ピッチ 6 軸�
 
 ![pcbe 設計＋手ハンダ実装の半二重 RS485 ドライバ試作版](/b-sky-lab/images/portfolio/bsl-snake/07_rs485_proto.jpg)
 
-![Stack-Chan 基板の KiCAD データを改造したシリアルサーボ制御基板](/b-sky-lab/images/portfolio/bsl-snake/08_custom_board.jpg)
+![Stack-Chan 基板の KiCad データを改造したシリアルサーボ制御基板](/b-sky-lab/images/portfolio/bsl-snake/08_custom_board.jpg)
 
 ## 歩容デモ
 
@@ -104,17 +105,17 @@ PC 側 ROS 2 ノードで関節角度を計算し，Wi-Fi 経由で M5Stack Core
 ## 開発の経緯
 
 - 2021〜2022: 大学院でヘビ型ロボットを研究．基礎の受動輪型は研究テーマで扱わなかったため心残りがあった
-- 2022 末: 卒業を機に「秋月で買えるシリアルサーボ STS3215 で公開情報のみで 1 から作り直す」を着想
+- 2022 末: 卒業を機に「秋月で買えるシリアルサーボ STS3215 で公開情報のみで一から作り直す」ことを着想
 - 2023 上半期: ヨー 3 軸の試作 0 号機 v0 → ヨー 5 軸の v1 → ピッチ追加の試作 1 号機 v0 と段階的に更新し，三次元動作に耐える車輪固定とベアリング保持を確立．これら試作機を経て**ﾌﾙｽｸﾗｯﾁ 2 号機**として現行 BSL-Snake／ｽﾈｰｸﾁｬﾝ を立ち上げ
 
 ![試作 0 号機 v0 / v1 / 試作 1 号機 v0 の比較](/b-sky-lab/images/portfolio/bsl-snake/02_prototypes.jpg)
 
 - 2023-04: 半二重 RS485 ドライバを M5 Proto Module 上に手ハンダ実装した試作版を製作（[関連ブログ](/b-sky-lab/technology/2023/05/31/feetech_serial_board.html)）
 - 2023-05: SONY 大崎 BRIDGE TERMINAL にて「生き物に追い付け追い越せ！ ご家庭で挑戦するヘビ型ロボット」と題し 1 時間講演（[ブログ](/b-sky-lab/daily/2023/07/16/sanke-robot-lecture-brideterminal.html)）
-- 2023 半ば: ｽﾀｯｸﾁｬﾝ基板（m5-pantilt）の KiCAD データを改造したシリアルサーボ制御基板を試作．LCD「舌ペロ face」を載せて「ヘビ型ｽﾀｯｸﾁｬﾝ」へ進化
-- 2023-07: Maker Faire Tokyo 2023 出展決定（[ブログ](/b-sky-lab/daily/2023/07/16/MFT2023-Passed.html)）．スタックチャンお誕生日会 2023 にて LT で初お披露目
+- 2023 半ば: ｽﾀｯｸﾁｬﾝ基板（m5-pantilt）の KiCad データを改造したシリアルサーボ制御基板を試作．LCD「舌ペロ face」を載せて「ヘビ型ｽﾀｯｸﾁｬﾝ」へ進化
+- 2023-07: Maker Faire Tokyo 2023 出展決定（[ブログ](/b-sky-lab/daily/2023/07/16/MFT2023-Passed.html)）．スタックチャンお誕生日会 2023 の LT で初お披露目
 - 2023-10: Maker Faire Tokyo 2023 出展．`#オトナブルー` 首振りダンスを実演
-- 2024: スタックチャンお誕生日会 2024 LT で続報を発表，Maker Faire Tokyo 2024 では[BSL-Balancer](/b-sky-lab/portfolio/bsl-balancer.html) と並列展示
+- 2024: スタックチャンお誕生日会 2024 LT で続報を発表，Maker Faire Tokyo 2024 では [BSL-Balancer](/b-sky-lab/portfolio/bsl-balancer.html) と並列展示
 
 ## イベント出展履歴
 
