@@ -4,6 +4,10 @@ titleEn: "Snake Robot BSL-Snake"
 description: "ヨー 7 軸・ピッチ 6 軸を交互接続したフルスクラッチの受動輪型ヘビ型ロボット．Standalone と Micro-ROS の 2 系統で蛇行・捻転・Sinus-Lifting を実演し，ｽﾀｯｸﾁｬﾝ基板派生の自作基板で LCD 顔も搭載する．"
 descriptionEn: "A fully scratch-built passive-wheel snake robot with seven yaw and six pitch joints interleaved, performing serpenoid-curve locomotion, sinus-lifting and rolling either standalone on M5Stack Core2 or via Micro-ROS bridged to ROS 2 on a host PC. Carries an LCD face on a Stack-Chan derived custom servo board."
 category: robot
+card:
+  title: "ヘビ型ロボット BSL-Snake"
+  description: "13軸の関節を交互につなぎ，体をくねらせたり，ひねったりして進みます．"
+  image: /b-sky-lab/images/hero/bsl-snake.jpg
 thumbnail: /b-sky-lab/images/portfolio/bsl-snake/cover.jpg
 date: 2023-07-16
 tags: [Robot, Snake Robot, Feetech, M5Stack, Micro-ROS, Stack-Chan]

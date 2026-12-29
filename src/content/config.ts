@@ -21,6 +21,12 @@ const portfolio = defineCollection({
     descriptionEn: z.string(),
     category: z.enum(['robot', 'board', 'gadget', 'software']),
     thumbnail: z.string(),
+    // 一覧とトップのカード用．省略した項目は詳細ページの値を使う．
+    card: z.object({
+      title: z.string().optional(),
+      description: z.string().optional(),
+      image: z.string().optional(),
+    }).optional(),
     date: z.coerce.date(),
     tags: z.array(z.string()).optional(),
     links: z.array(z.object({ label: z.string(), url: z.string() })).optional(),

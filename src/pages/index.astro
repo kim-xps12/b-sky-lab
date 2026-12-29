@@ -31,65 +31,49 @@ const portfolioItems = categoryOrder.flatMap((cat) => {
   <Hero />
 
   <!-- NO. 01 / PORTFOLIO -->
-  <section class="max-w-wide mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-16 md:pb-24">
-    <header class="mb-8 md:mb-10">
-      <div class="flex items-baseline justify-between">
-        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO. 01</p>
-        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">SELECTED</p>
-      </div>
-      <h2 class="mt-3 font-sans font-bold text-2xl md:text-3xl text-ink-900 tracking-tightish">Portfolio</h2>
-      <p class="mt-1 font-sans text-base text-ink-500">各カテゴリの代表作</p>
-      <div class="mt-4 border-b-2 border-ink-900"></div>
-    </header>
+  <section class="max-w-wide mx-auto px-6 md:px-10 py-10 md:py-16">
+    <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-ink-900 pb-4 mb-5 md:mb-7">
+        <span class="font-mono text-sm tracking-[0.06em] text-accent-500">NO. 01</span>
+        <h2 class="text-2xl md:text-3xl tracking-[-0.035em]">Portfolio</h2>
+        <p class="w-full sm:w-auto sm:ml-auto text-ink-500 text-base">各カテゴリの代表作</p>
+      </header>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8">
       {portfolioItems.map((item) => (
         <div>
-          <div class="flex items-baseline justify-between pb-2 mb-3 border-b border-ink-900">
-            <p class="font-mono text-base md:text-lg font-bold uppercase tracking-mono text-ink-900">
+          <div class="flex items-baseline justify-between mb-3 border-b border-rule-soft">
+            <p class="font-mono text-base font-bold uppercase tracking-[0.07em] text-ink-900">
               {categoryLabels[item.data.category]}
             </p>
             <a
               href={`${base}/portfolio.html#${item.data.category}`}
-              class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+              class="inline-flex min-h-11 items-center gap-2 font-mono text-sm tracking-[0.04em] text-accent-500 hover:text-accent-700"
             >
-              More &rarr;
+              More <span aria-hidden="true">→</span>
             </a>
           </div>
-          <PortfolioCard
-            title={item.data.title}
-            titleEn={item.data.titleEn}
-            description={item.data.description}
-            thumbnail={item.data.thumbnail}
-            slug={item.id.replace(/\.md$/, '')}
-            category={item.data.category}
-            tags={item.data.tags}
-          />
+          <PortfolioCard item={item} variant="home" />
         </div>
       ))}
     </div>
 
-    <div class="mt-10 pt-6 border-t border-rule-soft flex justify-end">
+    <div class="mt-6 pt-3 border-t border-rule-soft flex justify-end">
       <a
         href={`${base}/portfolio.html`}
-        class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+        class="inline-flex min-h-11 items-center gap-2 font-mono text-sm tracking-[0.04em] text-accent-500 hover:text-accent-700"
       >
-        View all &rarr;
+        View all <span aria-hidden="true">→</span>
       </a>
     </div>
   </section>
 
   <!-- NO. 02 / ABOUT -->
   <section class="border-t border-rule-soft">
-    <div class="max-w-wide mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-16 md:pb-24">
-      <header class="mb-8 md:mb-10">
-        <div class="flex items-baseline justify-between">
-          <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO. 02</p>
-          <p class="font-mono text-xs uppercase tracking-mono text-ink-500">PROFILE</p>
-        </div>
-        <h2 class="mt-3 font-sans font-bold text-2xl md:text-3xl text-ink-900 tracking-tightish">About</h2>
-        <p class="mt-1 font-sans text-base text-ink-500">孔明 / 木村優太郎</p>
-        <div class="mt-4 border-b-2 border-ink-900"></div>
+    <div class="max-w-wide mx-auto px-6 md:px-10 py-10 md:py-16">
+      <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-ink-900 pb-4 mb-5 md:mb-7">
+        <span class="font-mono text-sm tracking-[0.06em] text-accent-500">NO. 02</span>
+        <h2 class="text-2xl md:text-3xl tracking-[-0.035em]">About</h2>
+        <p class="w-full sm:w-auto sm:ml-auto text-ink-500 text-base">孔明 / 木村優太郎</p>
       </header>
 
       <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
@@ -120,9 +104,9 @@ const portfolioItems = categoryOrder.flatMap((cat) => {
           <div class="mt-8">
             <a
               href={`${base}/about.html`}
-              class="font-mono text-sm uppercase tracking-mono text-accent-500 underline underline-offset-4 decoration-1 hover:text-accent-700"
+              class="inline-flex min-h-11 items-center gap-2 font-mono text-sm tracking-[0.04em] text-accent-500 hover:text-accent-700"
             >
-              More about me &rarr;
+              More about me <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -132,18 +116,21 @@ const portfolioItems = categoryOrder.flatMap((cat) => {
 
   <!-- NO. 03 / LINKS -->
   <section class="border-t border-rule-soft">
-    <div class="max-w-wide mx-auto px-6 md:px-10 pt-16 md:pt-24 pb-16 md:pb-24">
-      <header class="mb-8 md:mb-10">
-        <div class="flex items-baseline justify-between">
-          <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO. 03</p>
-          <p class="font-mono text-xs uppercase tracking-mono text-ink-500">CONNECT</p>
-        </div>
-        <h2 class="mt-3 font-sans font-bold text-2xl md:text-3xl text-ink-900 tracking-tightish">Links</h2>
-        <p class="mt-1 font-sans text-base text-ink-500">発信・連絡先</p>
-        <div class="mt-4 border-b-2 border-ink-900"></div>
+    <div class="max-w-wide mx-auto px-6 md:px-10 py-10 md:py-16">
+      <header class="flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-ink-900 pb-4 mb-5 md:mb-7">
+        <span class="font-mono text-sm tracking-[0.06em] text-accent-500">NO. 03</span>
+        <h2 class="text-2xl md:text-3xl tracking-[-0.035em]">Links</h2>
+        <p class="w-full sm:w-auto sm:ml-auto text-ink-500 text-base">発信・連絡先</p>
       </header>
 
       <SnsLinks showHeading={false} sectionClass="" />
     </div>
   </section>
 </BaseLayout>
+
+<style is:global>
+  @media(prefers-reduced-motion:no-preference){
+    main a span[aria-hidden="true"]:only-child {transition:transform 160ms ease}
+    main a:is(:hover,:focus-visible) span[aria-hidden="true"]:only-child {transform:translateX(4px)}
+  }
+</style>

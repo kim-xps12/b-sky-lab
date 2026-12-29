@@ -4,21 +4,21 @@ import PortfolioCard from './PortfolioCard.astro';
 
 interface Props {
   items: CollectionEntry<'portfolio'>[];
+  first: boolean;
 }
 
-const { items } = Astro.props;
+const { items, first } = Astro.props;
+// 奇数件のときは先頭を横長にし，残りを偶数枚で並べる．
+const wideFirst = items.length % 2 === 1;
 ---
-
-<div class="border-t border-ink-900 pt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-  {items.map((item) => (
-    <PortfolioCard
-      title={item.data.title}
-      titleEn={item.data.titleEn}
-      description={item.data.description}
-      thumbnail={item.data.thumbnail}
-      slug={item.id.replace(/\.md$/, '')}
-      category={item.data.category}
-      tags={item.data.tags}
-    />
+<div class:list={['gallery', { compact: items.length >= 4 }]}>
+  {items.map((item, i) => (
+    <PortfolioCard item={item} variant={wideFirst && i === 0 ? 'wide' : 'standard'} priority={first && i === 0} />
   ))}
 </div>
+<style>
+  .gallery {display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+  .gallery :global(.wide) {grid-column:1/-1}
+  @media(min-width:640px){.gallery {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}}
+  @media(min-width:1080px){.compact {grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style>

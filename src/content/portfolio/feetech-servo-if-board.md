@@ -4,6 +4,9 @@ titleEn: "Feetech STS Servo Interface Board for M5Stack"
 description: "Feetech STS シリアルサーボを M5Stack から半二重 UART 1 本で駆動する IF 基板．BSL-Snake の支援基板として設計し，MIT で公開＋ BOOTH で頒布中．"
 descriptionEn: "A compact half-duplex UART interface board that lets an M5Stack drive Feetech STS serial servos. Designed to support BSL-Snake, released under MIT and distributed via BOOTH."
 category: board
+card:
+  title: "Feetech STS 用基板"
+  description: "BSL-Snake 用に設計しました．M5Stack から半二重 UART でサーボを駆動します．"
 thumbnail: /b-sky-lab/images/portfolio/feetech-servo-if-board/cover.jpg
 date: 2023-05-31
 tags: [PCB, Feetech, M5Stack, Serial Servo, KiCad, Interface Board]

@@ -4,6 +4,10 @@ titleEn: "Wireless Split Keyboard"
 description: "JIS 配列・ロープロファイル・真っ白デザインの左右分割キーボード．左右間も PC 間も BLE で完全無線．基板・ケース・キーキャップを自設計し ZMK で動かした自作キーボード．"
 descriptionEn: "A JIS-layout low-profile split keyboard with BLE between halves and to the host. Custom PCB, 3D-printed case and keycaps, ZMK firmware."
 category: gadget
+card:
+  title: "完全無線型左右分割キーボード"
+  description: "左右の接続も PC との通信も Bluetooth LE を使う JIS 配列のキーボードです．基板からキーキャップまで自作しました．"
+  image: /b-sky-lab/images/portfolio/wireless-split-keyboard/15_split.jpg
 thumbnail: /b-sky-lab/images/portfolio/wireless-split-keyboard/cover.jpg
 date: 2022-05-08
 tags: [Keyboard, BLE, Split Keyboard, JIS, ZMK, Self-made]

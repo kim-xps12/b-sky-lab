@@ -4,6 +4,9 @@ titleEn: "Feetech TTL Servo Interface Board for M5Stack"
 description: "STS3215・HD-1910・HL-2915 用の 3 種類のコネクタを 50 × 35 mm に載せ，M5Stack から Feetech TTL シリアルサーボを動かす IF 基板．MIT で公開＋ BOOTH で完成品を頒布中．"
 descriptionEn: "A 50 x 35 mm half-duplex UART interface board that drives Feetech TTL serial servos from an M5Stack, with dedicated connectors for the STS3215, HD-1910 and HL-2915. Released under MIT and distributed as an assembled product via BOOTH."
 category: board
+card:
+  title: "Feetech TTL 用基板"
+  description: "3種類のコネクタで STS3215，HD-1910，HL-2915 を M5Stack に接続できます．"
 thumbnail: /b-sky-lab/images/portfolio/feetech-ttl-servo-if-board/cover.jpg
 date: 2026-12-13
 tags: [PCB, Feetech, M5Stack, Serial Servo, KiCad, Interface Board]

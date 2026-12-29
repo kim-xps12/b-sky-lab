@@ -47,6 +47,17 @@ npm test           # 型検査 → URL 検査の回帰テスト → ビルド �
 
 [GitHub Actions](.github/workflows/deploy.yml) は `main` 向けのプルリクエスト，`main` への push，手動実行で `npm ci` と `npm test` を実行します．プルリクエストでは検証だけを行います．push と手動実行では，検証を通過した `dist/` をそのまま GitHub Pages に配信します．手動実行では選択したブランチが配信対象になります．Pages の Source は GitHub Actions を使用します．
 
+## 作品カードの編集
+
+トップページと作品一覧には，作例 Markdown の `card` に指定した短いタイトル，紹介文，画像を表示します．各項目は任意で，省略すると順に `title`，`description`，`thumbnail` を使います．詳細ページの表紙と本文には影響しません．
+
+```yaml
+card:
+  title: "ヘビ型ロボット BSL-Snake"
+  description: "13軸の関節を交互につなぎ，体をくねらせたり，ひねったりして進みます．"
+  image: /b-sky-lab/images/hero/bsl-snake.jpg
+```
+
 ## 作業別の資料
 
 - [AGENTS.md](AGENTS.md) に変更箇所，維持する仕様，完了前の確認をまとめています．

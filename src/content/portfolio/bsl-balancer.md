@@ -4,6 +4,10 @@ titleEn: "Two-Wheeled Inverted Pendulum BSL-Balancer"
 description: "「安全×手軽×かわいい」を掲げ，制御工学を実機で学べる教材として作った対向二輪型倒立振子．M5Stack Core2 と DYNAMIXEL XL330，単4乾電池3本で動き，メカ・エレキ・制御一式を MIT ライセンスの Open Source Robot として公開．"
 descriptionEn: "A two-wheeled inverted pendulum themed on \"Safe × Easy × Cute\", designed as hands-on teaching material for control engineering. Driven by M5Stack Core2, DYNAMIXEL XL330 and three AAA batteries, with full mechanics / electronics / firmware released under the MIT license as an Open Source Robot."
 category: robot
+card:
+  title: "倒立振子 BSL-Balancer"
+  description: "単4電池3本で走る二輪ロボットです．実機でバランス制御を学べます．"
+  image: /b-sky-lab/images/hero/bsl-balancer.jpg
 thumbnail: /b-sky-lab/images/portfolio/bsl-balancer/cover.jpg
 date: 2022-12-31
 tags: [Robot, Inverted Pendulum, PID, DYNAMIXEL, M5Stack, OSR]

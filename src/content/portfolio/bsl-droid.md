@@ -4,6 +4,10 @@ titleEn: "Bipedal Robot BSL-Droid / AOBA"
 description: "Disney Research の二脚キャラクタロボットを参考に，メカ・エレキ・制御をゼロから構築する完全オープンソースの二脚ロボット．両脚 BLDC QDD × 5 軸の高出力構成で「かわいさ」と本格的な運動性能を両立させる挑戦．"
 descriptionEn: "An all-open-source bipedal robot inspired by Disney Research's bipedal character, built from scratch in mechanics, electronics, and control. Targets both kawaii presence and serious mobility with BLDC × 5 axes per leg in a QDD configuration."
 category: robot
+card:
+  title: "二脚ロボット BSL-Droid"
+  description: "片脚に5個のモーターを搭載した「青舶」です．機構から歩行制御まで自作しています．"
+  image: /b-sky-lab/images/hero/bsl-droid.jpg
 thumbnail: /b-sky-lab/images/portfolio/bsl-droid/cover.jpg
 date: 2025-10-04
 tags: [Robot, Bipedal, BLDC, QDD, Jetson, Reinforcement Learning]

@@ -15,33 +15,62 @@ items.sort((a, b) => {
 
 // Group by category
 const categories = [
-  { key: 'robot', label: 'Robot' },
-  { key: 'board', label: 'Board' },
-  { key: 'software', label: 'Software' },
-  { key: 'gadget', label: 'Gadget' },
+  { key: 'robot', label: 'Robot', ja: 'ロボット' },
+  { key: 'board', label: 'Board', ja: '基板' },
+  { key: 'software', label: 'Software', ja: 'ソフトウェア' },
+  { key: 'gadget', label: 'Gadget', ja: 'ガジェット' },
 ] as const;
 
 const grouped = categories
-  .map(({ key, label }) => ({
+  .map(({ key, label, ja }) => ({
     key,
     label,
+    ja,
     items: items.filter((item) => item.data.category === key),
   }))
   .filter((group) => group.items.length > 0);
 ---
 
-<BaseLayout title="Portfolio" description="B-SKY Lab ポートフォリオ — ロボット・基板・ガジェットの制作実績">
-  <div class="max-w-5xl mx-auto px-4 py-12">
-    <h1 class="text-2xl md:text-3xl font-bold text-ink-900 mb-2">Portfolio</h1>
-    <p class="text-ink-500 mb-10">これまでの製作実績の一覧です</p>
-
-    {grouped.map(({ key, label, items: groupItems }) => (
-      <section class="mb-12 scroll-mt-20 md:scroll-mt-24" id={key}>
-        <h2 class="text-xl font-bold text-ink-900 mb-6 border-b border-rule-soft pb-2">
+<BaseLayout title="Portfolio" description="B-SKY Lab の製作実績．ロボット，基板，ソフトウェア，ガジェットを紹介します．">
+  <div class="catalog max-w-wide mx-auto px-5 md:px-10 pt-9 md:pt-14 pb-16">
+    <header class="flex items-baseline justify-between gap-2">
+      <h1 class="font-mono font-medium tracking-[-0.06em]">Portfolio</h1>
+      <p class="text-sm md:text-base text-ink-500">全 {items.length} 件</p>
+    </header>
+    <nav class="jump" aria-label="作品カテゴリ">
+      {grouped.map(({ key, ja, items }) => (
+        <a href={`#${key}`}>{ja}<span>{items.length} ↓</span></a>
+      ))}
+    </nav>
+    {grouped.map(({ key, label, ja, items }, index) => (
+      <section class="scroll-mt-20 md:scroll-mt-24" id={key}>
+        <h2>
+          <span class="font-mono text-accent-500 text-sm font-medium">NO. {String(index + 1).padStart(2,'0')}</span>
           {label}
+          <span class="ml-auto text-ink-500 font-normal text-sm md:text-base">{ja}</span>
         </h2>
-        <PortfolioGrid items={groupItems} />
+        <PortfolioGrid items={items} first={index === 0} />
       </section>
     ))}
   </div>
 </BaseLayout>
+<style>
+  h1 {font-size:clamp(2.25rem,5vw,4rem);line-height:1.1}
+  .jump {display:grid;grid-template-columns:repeat(4,1fr);margin-top:28px;border-block:1px solid theme('colors.accent.200');background:theme('colors.accent.50')}
+  .jump a {display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:54px;padding:0 20px;font-size:15px;font-weight:500;color:theme('colors.ink.900')}
+  .jump span {font:500 14px theme('fontFamily.mono');color:theme('colors.accent.500')}
+  .jump a:hover {background:theme('colors.accent.100');text-decoration:none}
+  .jump a + a {border-left:1px solid theme('colors.accent.200')}
+  section {margin-top:clamp(40px,5vw,72px)}
+  h2 {display:flex;align-items:baseline;gap:16px;border-bottom:1px solid;padding-bottom:14px;margin-bottom:24px;font-size:clamp(1.75rem,3vw,2.5rem);line-height:1.2;letter-spacing:-.035em}
+  h2 span {letter-spacing:normal}
+  @media(max-width:767px){
+    .jump {grid-template-columns:repeat(2,1fr);margin-top:20px}
+    .jump a {font-size:14px;min-height:48px;padding:0 10px}
+    .jump a:nth-child(odd) {border-left:none}
+    .jump a:nth-child(n+3) {border-top:1px solid theme('colors.accent.200')}
+    .jump span {font-size:12px}
+    h2 {gap:10px;margin-bottom:16px;padding-bottom:10px}
+  }
+  @media(max-width:359px){.jump a {font-size:13px;padding:0 6px}}
+</style>

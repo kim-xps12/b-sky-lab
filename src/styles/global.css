@@ -76,3 +76,20 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* トップと作例一覧のナビゲーションと補助情報 */
+body:has(.intro, .catalog) {
+  & > header a, & > footer a {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    min-width:44px;
+  }
+  & > header nav a {letter-spacing:.065em}
+  & > header a > span {font-weight:700;font-size:16px}
+  & > footer li {margin-top:0}
+  & .tracking-mono {letter-spacing:.07em}
+  & .text-xs {font-size:.75rem;line-height:1.5}
+  & .sns-link {height:auto;min-height:68px;padding-block:10px;overflow-wrap:anywhere}
+}
