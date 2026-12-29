@@ -15,7 +15,7 @@ order: 1
 
 ## 概要
 
-JIS 配列・ロープロファイル・完全無線・真っ白デザインを満たす左右分割キーボードを自作した作例です．左右のハーフ間も PC 間もすべて BLE（Bluetooth Low Energy）でつながっており，ケーブルを一切使わずに運用できます．市販されていない JIS × ロープロファイル × 白のキーキャップセットを Fusion 360 で全キー起こし，基板・ケースとあわせて家庭の 3D プリンタで仕上げました．ファームウェアは ZMK Firmware ベース．全体プロデュースとメカ／基板レイアウトを孔明，回路設計と ZMK 整備を妻（[@eternalfriend17](https://x.com/eternalfriend17)）が担当した夫婦ペア開発です．
+JIS 配列・ロープロファイル・完全無線・真っ白デザインを満たす左右分割キーボードを自作した作例です．左右のハーフ間も PC 間もすべて BLE（Bluetooth Low Energy）でつながっており，ケーブルを一切使わずに運用できます．市販されていない JIS × ロープロファイル × 白のキーキャップセットを Fusion 360 で全キー分設計し，基板・ケースとあわせて家庭の 3D プリンタで仕上げました．ファームウェアは ZMK Firmware ベース．全体プロデュースとメカ／基板レイアウトを孔明，回路設計と ZMK 整備を妻（[@eternalfriend17](https://x.com/eternalfriend17)）が担当した夫婦ペア開発です．
 
 ![合体状態の全景．左右ハーフ間も PC 間もケーブルが一切無く，キャップ・ケースを真っ白で揃えた](/b-sky-lab/images/portfolio/wireless-split-keyboard/00_hero.jpg)
 
@@ -29,8 +29,8 @@ JIS 配列・ロープロファイル・完全無線・真っ白デザインを�
 
 ## コンセプト
 
-- **理想の左右分割キーボードを自作する** — 既成品で「左右分割／PC 無線／左右間無線／JIS 配列／真っ白」の 5 要件を同時に満たすものが見つからなかったため，最初から作る方針に切り替えた
-- **sphh jp v2 inspired の JIS 寄せレイアウト** — 分割面の噛み合わせが綺麗な a bit keys の `sphh jp v2` を下敷きにしつつ，JIS 配列へ極力近づけ，手癖に合わせて微調整
+- **理想の左右分割キーボードを自作する** — 既製品で「左右分割／PC 無線／左右間無線／JIS 配列／真っ白」の 5 要件を同時に満たすものが見つからなかったため，最初から作る方針に切り替えた
+- **`sphh jp v2` に着想を得た JIS 寄せレイアウト** — 分割面の噛み合わせが綺麗な a bit keys の `sphh jp v2` を下敷きにしつつ，JIS 配列へ極力近づけ，手癖に合わせて微調整
 - **夫婦ペア開発** — 全体プロデュース・基板レイアウト・キーキャップ／ケース 3D 設計を孔明，環境設営・回路設計・ZMK ファーム整備を妻（[@eternalfriend17](https://x.com/eternalfriend17)）が担当する分担で開発
 
 ## 主要スペック
@@ -47,16 +47,16 @@ JIS 配列・ロープロファイル・完全無線・真っ白デザインを�
 | キースイッチ | Kailh White Rain Switch（POM，ロープロファイル） |
 | キーキャップ | Fusion 360 自設計 + 3D プリント（Polyterra PLA 白＋ eSUN PLA+ シルバー刻印） |
 | ケース | Fusion 360 自設計 + 3D プリント（Polyterra PLA 白） |
-| 基板設計 | KiCAD |
+| 基板設計 | KiCad |
 | 基板製造 | JLCPCB（試作は緑，本番は白予定） |
 | 運用形態 | 完全無線（ケーブルレス） |
-| 現状 | 試作完了．キット化に向けた微調整中，Booth での頒布を予定 |
+| 現状 | 試作完了．キット化に向けた微調整中，BOOTH での頒布を予定 |
 
 ## 制作プロセス
 
 ### キーレイアウトを決める
 
-着地点の雛形は a bit keys の `sphh jp v2`．HHKB 系の並びをベースにしながら，JIS 配列に極力寄せ，手癖に合わせて数キーを微調整した．下図は左半分のトッププレートの初期案で，分割面の切れ込み（右側との噛み合わせ）がそのまま基板・プレート・ケースの輪郭に引き継がれている．
+設計のベースとしたのは a bit keys の `sphh jp v2`．HHKB 系の並びをベースにしながら，JIS 配列に極力寄せ，手癖に合わせて数キーを微調整した．下図は左半分のトッププレートの初期案で，分割面の切れ込み（右側との噛み合わせ）がそのまま基板・プレート・ケースの輪郭に引き継がれている．
 
 ![sphh jp v2 を下敷きにした左半分の初期レイアウト案．分割面の切れ込みが基板・ケースの輪郭まで連動する](/b-sky-lab/images/portfolio/wireless-split-keyboard/01_layout_initial.png)
 
@@ -66,11 +66,11 @@ JIS 配列・ロープロファイル・完全無線・真っ白デザインを�
 
 ### 回路と基板を設計する
 
-回路は妻（[@eternalfriend17](https://x.com/eternalfriend17)）が KiCAD で起こし，Charlieplex のお手本回路をベースに左右のキー数へ枝打ちした．ERC のエラー・警告が完全に消えるまで修正を重ねている．
+回路は妻（[@eternalfriend17](https://x.com/eternalfriend17)）が KiCad で起こし，Charlieplex のお手本回路をベースに左右のキー数に合わせて構成した．ERC のエラー・警告が完全に消えるまで修正を重ねている．
 
-![左キーボードの回路図．Charlieplex のお手本回路を左 31 キー用に枝打ち](/b-sky-lab/images/portfolio/wireless-split-keyboard/02_circuit_left.png)
+![左キーボードの回路図．Charlieplex のお手本回路を左 31 キー用に構成](/b-sky-lab/images/portfolio/wireless-split-keyboard/02_circuit_left.png)
 
-![右キーボードの回路図．右側は 39 キーと多いため枝の数も増える](/b-sky-lab/images/portfolio/wireless-split-keyboard/03_circuit_right.png)
+![右キーボードの回路図．右側は 39 キーと多いため配線数も増える](/b-sky-lab/images/portfolio/wireless-split-keyboard/03_circuit_right.png)
 
 基板パターンは孔明が担当．マイコンを両端外側に暫定配置して配線を引き，`sphh jp v2` と同じく分割面が噛み合うシルエットへ仕上げた．右ハーフはキー数が多い分だけ横幅が広がり，XIAO の配置分でさらに伸びている．
 
@@ -86,9 +86,9 @@ JIS 配列・ロープロファイル・完全無線・真っ白デザインを�
 
 ### スイッチプレートも基板化する
 
-トッププレート（スイッチプレート）とボトムプレートも KiCAD 上で基板として設計している．XIAO が載る領域は厚み的に干渉するため逃がしを入れた．試作は 3D プリントで代用，本番は JLCPCB に他の基板と同時発注する流れを想定．
+トッププレート（スイッチプレート）とボトムプレートも KiCad 上で基板として設計している．XIAO が載る領域は厚みが干渉するため逃げ（切り欠き）を設けた．試作は 3D プリントで代用，本番は JLCPCB に他の基板と同時発注する流れを想定．
 
-![左トッププレート．キースイッチ用の角穴と XIAO 逃がしを持つ](/b-sky-lab/images/portfolio/wireless-split-keyboard/08_plate_left.png)
+![左トッププレート．キースイッチ用の角穴と XIAO 用の逃げを持つ](/b-sky-lab/images/portfolio/wireless-split-keyboard/08_plate_left.png)
 
 ![右トッププレート．キー数が多いぶん穴数も増える](/b-sky-lab/images/portfolio/wireless-split-keyboard/09_plate_right.png)
 
@@ -106,17 +106,17 @@ JIS × ロープロファイル × 刻印入りのキーキャップセットは
 
 ### ケースと基板カバーを設計する
 
-ケースは**側面まで真っ白に覆う**ボトム形状．KiCAD から出力した基板 STEP を Fusion 360 に取り込み，マージン付きの壁と支柱を生やす形で設計している．左右の基板カバーも同じファイルで整備し，基板形状を片側（KiCAD）だけで一元管理できるようにした．
+ケースは**側面まで真っ白に覆う**ボトム形状．KiCad から出力した基板 STEP を Fusion 360 に取り込み，マージン付きの壁と支柱を生やす形で設計している．左右の基板カバーも同じファイルで整備し，基板形状を片側（KiCad）だけで一元管理できるようにした．
 
 ![Fusion 360 でのケース 3D 設計．基板 STEP をインポートし壁・支柱を生やす](/b-sky-lab/images/portfolio/wireless-split-keyboard/13_case_3d.png)
 
-見た目重視で薄く作ったため，試作の壁は簡単に割れそうなペラッペラ感に仕上がっている．キット化にあたっては強度確保のため**上下サンドイッチ式**に変更する予定．
+見た目重視で薄く作ったため，試作の壁は薄く割れやすい仕上がりになっている．キット化にあたっては強度確保のため**上下サンドイッチ式**に変更する予定．
 
 ![3D プリントで出力したケース．試作は見た目重視で壁が薄い．キット化時は上下サンドイッチ式へ強化予定](/b-sky-lab/images/portfolio/wireless-split-keyboard/14_case_printed.jpg)
 
 ### ファームウェアを入れる
 
-nRF52840 系の定番である **ZMK Firmware** を採用．将来的なトラックボール追加などの拡張を見据えた選択で，細かな設定は公式ドキュメントのお作法に沿う．キット化時はリポジトリに設定ファイル込みで公開する予定．
+nRF52840 系の定番である **ZMK Firmware** を採用．将来的なトラックボール追加などの拡張を見据えた選択で，細かな設定は公式ドキュメントの手順に沿う．キット化時はリポジトリに設定ファイル込みで公開する予定．
 
 ### 組み立て・完成
 
@@ -147,9 +147,9 @@ ZMK ファームを焼き込んだ後の動作確認の様子を，妻（[@etern
 ## 開発の経緯
 
 - 既存分割キーボード（KeyBall61）を BLE Micro Pro で完全無線化した経験をきっかけに，JIS × 完全無線 × 真っ白の左右分割キーボードを自作する構想が立ち上がる
-- a bit keys の `sphh jp v2` に出会い，分割面の噛み合わせデザインと JIS 配列の魅力を下敷きにすることを決定．自作キーボード設計ガイド（サリチル酸氏）で設計知識を仕入れる
+- a bit keys の `sphh jp v2` に出会い，分割面の噛み合わせデザインと JIS 配列の魅力を下敷きにすることを決定．自作キーボード設計ガイド（サリチル酸氏）で設計知識を習得する
 - Fusion 360 で JIS ロープロファイルキーキャップ全種を 3D 設計し，自宅 3D プリンタで多色印刷．想定以上に綺麗な仕上がりを確認
-- KiCAD で左 31 キー／右 39 キーの Charlieplex 回路と基板を設計．妻（[@eternalfriend17](https://x.com/eternalfriend17)）が回路，孔明が基板パターンとレイアウトを担当
+- KiCad で左 31 キー／右 39 キーの Charlieplex 回路と基板を設計．妻（[@eternalfriend17](https://x.com/eternalfriend17)）が回路，孔明が基板パターンとレイアウトを担当
 - JLCPCB に試作ロット（左右各 5 枚，約 $30）を発注．到着後に 3D プリントのケース・キーキャップと組み合わせて試作を完成
 - ZMK Firmware を焼き込み，`Kailh White Rain Switch` を装着して動作確認
 - 2025-12-31 に [開発記事（note）](https://note.com/b_sky_lab/n/n9fbacc2c5264) で経緯を公開．キット化に向けた微調整を継続中（本番基板は白，ケースは上下サンドイッチ式への強度強化を予定）
@@ -158,7 +158,7 @@ ZMK ファームを焼き込んだ後の動作確認の様子を，妻（[@etern
 
 - a bit keys [『sphh jp v2 ビルドガイド』](https://abitkeys.com/sphhjp/build_v2.html) — 分割面の噛み合わせデザインと JIS 寄せレイアウトの下敷きにした市販キット
 - a bit keys [『sphh jp v2（BOOTH）』](https://booth.pm/ja/items/4678724) — 上記キットの頒布ページ
-- サリチル酸 [『自作キーボード設計ガイド』](https://salicylic-acid3.hatenablog.com/entry/guide1-introduction) — 設計知識をまとめて仕入れた入門資料（BOOTH で紙＋ PDF セット購入）
+- サリチル酸 [『自作キーボード設計ガイド』](https://salicylic-acid3.hatenablog.com/entry/guide1-introduction) — 設計知識をまとめて学んだ入門資料（BOOTH で紙＋ PDF セット購入）
 - 秋月電子通商 [『Seeed XIAO BLE nRF52840』](https://akizukidenshi.com/catalog/g/g117341/) — 採用マイコンの入手ページ
 - Self-Made Keyboards in Japan [『Cherry MX』](https://scrapbox.io/self-made-kbds-ja/Cherry_MX) — キーキャップ寸法の参考にした一次情報
 - ZMK Project [『Introduction to ZMK』](https://zmk.dev/docs) — 採用したファームウェアの公式ドキュメント

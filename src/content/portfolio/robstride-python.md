@@ -1,7 +1,7 @@
 ---
 title: "RobStride QDD BLDC 用 Python 制御ライブラリ robstride-python"
 titleEn: "robstride-python"
-description: "RobStride 社の QDD BLDC モータを Ubuntu + SocketCAN から Python で制御するためのライブラリ．運控（MIT 方式）／PP／速度／電流／CSP の 6 種制御モードに対応し，MIT で公開．"
+description: "RobStride 社の QDD BLDC モータを Ubuntu + SocketCAN から Python で制御するためのライブラリ．運控（運動制御・MIT 方式）／PP／速度／電流／CSP の 5 種の制御モードとゼロ点設定に対応し，MIT ライセンスで公開．"
 descriptionEn: "A Python library for driving RobStride QDD BLDC motors from Ubuntu via SocketCAN. Supports six control modes including MIT-style joint control (Mode 0) and profile position, released under MIT."
 category: software
 thumbnail: /b-sky-lab/images/portfolio/robstride-python/cover.jpg
@@ -19,9 +19,9 @@ order: 2
 
 ## 概要
 
-RobStride 社の QDD（Quasi Direct Drive）BLDC モータ RS02 系を，Ubuntu + SocketCAN 経由で Python から制御するための自作ライブラリです．公式の [RobStride ROS Bridge（C++）](https://github.com/RobStride/robstride_actuator_bridge) を参照しつつ Python へ移植し，`ROBSTRIDE_00` 〜 `ROBSTRIDE_06` の型違いを `ActuatorType` enum で吸収．運控（MIT 方式）／位置 PP ／速度／電流／CSP の 5 種の制御指令と，ゼロ点設定・ID / Baudrate 変更・スキャン用のユーティリティを `examples/` に 10 本揃え，`uv sync` → `uv run examples/...` でそのまま試せる体裁で MIT 公開しています．
+RobStride 社の QDD（Quasi Direct Drive）BLDC モータ RS02 系を，Ubuntu + SocketCAN 経由で Python から制御するための自作ライブラリです．公式の [RobStride ROS Bridge（C++）](https://github.com/RobStride/robstride_actuator_bridge) を参照しつつ Python へ移植し，`ROBSTRIDE_00` 〜 `ROBSTRIDE_06` の型違いを `ActuatorType` enum で吸収．運控（運動制御・MIT 方式）／位置 PP ／速度／電流／CSP の 5 種の制御指令と，ゼロ点設定・ID / Baudrate 変更・スキャン用のユーティリティを `examples/` に 10 本揃え，`uv sync` → `uv run examples/...` でそのまま試せる構成で MIT ライセンスのもと公開しています．
 
-![ライブラリの全体構成．Python アプリケーションから SocketCAN を介して RobStride モータを叩くまでの層構造](/b-sky-lab/images/portfolio/robstride-python/01_architecture.jpg)
+![ライブラリの全体構成．Python アプリケーションから SocketCAN を介して RobStride モータを制御するまでの層構造](/b-sky-lab/images/portfolio/robstride-python/01_architecture.jpg)
 
 ## 推しポイント
 
@@ -33,10 +33,10 @@ RobStride 社の QDD（Quasi Direct Drive）BLDC モータ RS02 系を，Ubuntu 
 
 ## コンセプト
 
-- **Python で触りたい** — 公式は C++ ROS Bridge．ロボットプロトタイピングの現場では Python から叩きたい．ROS をビルドせずに import 一発で使える導線を作る
-- **ROS レスで動かす** — SocketCAN と `python-can` だけで済ませ，重い依存を入れない．Jetson やラップトップ単体でも完結できる
-- **仕様書実装を諦めて移植へ切り替え** — 当初は RobStride 仕様書ベースで一から書いたが，実装の勘所（デフォルト ID 0x7F・29-bit 拡張フレームのビット配置・エラーハンドル）を揃える労力が重く，公式 C++ 実装を読み解いて Python へ写経する方針に途中で切り替え
-- **アドベントカレンダーのネタ化** — ACCESS Advent Calendar 2025 の一記事として公開し，BLDC に興味を持つ人が辿れる場所に置く．解説は Qiita 側，コードはここに置くという役割分担にする
+- **Python で手軽に扱いたい** — 公式は C++ ROS Bridge．ロボットプロトタイピングの現場では Python から手軽に制御したい．ROS をビルドせずに import 一発で使える導線を作る
+- **ROS レスで動かす** — SocketCAN と `python-can` だけで済ませ，重い依存を入れない．Jetson やラップトップ単体でも動かせる
+- **仕様書実装を諦めて移植へ切り替え** — 当初は RobStride 仕様書ベースで一から書いたが，実装の勘所（デフォルト ID 0x7F・29-bit 拡張フレームのビット配置・エラーハンドル）を揃える労力が重く，公式 C++ 実装を読み解いて Python へ移植する方針に途中で切り替えた
+- **アドベントカレンダー記事としての公開** — ACCESS Advent Calendar 2025 の一記事として公開し，BLDC に興味を持つ人が辿れる場所に置く．解説は Qiita 側，コードはここに置くという役割分担にする
 
 ## 主要スペック
 
@@ -54,12 +54,12 @@ RobStride 社の QDD（Quasi Direct Drive）BLDC モータ RS02 系を，Ubuntu 
 
 ## 技術的なポイント
 
-- **運控モード（Mode 0，MIT 方式）**: 毎制御周期に torque / position / velocity / Kp / Kd の 5 パラメータをまとめて送信し，モータ側で弾性制御する方式．DYNAMIXEL の内部 PID 相当を毎ステップ書き換えながら位置指令を投げているイメージに近く，関節の柔らかさを動的に変えられる．`examples/enable_torque_mit.py --kp 2 --kd 0.02` のように Kp / Kd を下げれば手で押し戻せる柔らかさまで落とせる
-- **6 種の制御モードを単一クラスで切り替え**: `RobStrideMotor` に `send_motion_command` / `send_position_pp_command` / `send_velocity_command` / `send_current_command` / `send_position_csp_command` / `set_zero_position` を揃え，`ActuatorType` ごとの位置・速度・トルク・Kp / Kd の上限を内部テーブルで吸収．利用側は型違いを気にせず同じ API で叩ける
+- **運控モード（Mode 0，MIT 方式）**: 毎制御周期に torque / position / velocity / Kp / Kd の 5 パラメータをまとめて送信し，モータ側で弾性制御する方式．DYNAMIXEL の内部 PID 相当を毎ステップ書き換えながら位置指令を送っているイメージに近く，関節の柔らかさを動的に変えられる．`examples/enable_torque_mit.py --kp 2 --kd 0.02` のように Kp / Kd を下げれば手で押し戻せる柔らかさまで落とせる
+- **5 種の制御モードとゼロ点設定を単一クラスで統一**: `RobStrideMotor` に `send_motion_command` / `send_position_pp_command` / `send_velocity_command` / `send_current_command` / `send_position_csp_command` / `set_zero_position` を揃え，`ActuatorType` ごとの位置・速度・トルク・Kp / Kd の上限を内部テーブルで吸収．利用側は型違いを気にせず同じ API で制御できる
 - **CAN 29-bit 拡張フレームの分解**: 上位 5 bit に `Comm Type`，続いて Pattern / Error Code / Master ID / Motor ID を割り付ける RobStride 独自フォーマットを `types.py` のビットフィールド定義に落とし込み，送受信時に encode / decode する．仕様書では図解されない細部（ping 的な使い方や `zero_sta` による 0〜2π / -π〜π 切替）も C++ 実装を突き合わせて再現
-- **公式 C++ ROS Bridge をリファレンス実装として移植**: 仕様書だけでは曖昧になる部分（デフォルト ID 0x7F・`zero_sta` モード・ゼロ点設定のタイミング・エラーコードの意味付け）を [RobStride/robstride_actuator_bridge](https://github.com/RobStride/robstride_actuator_bridge) に当てて Python へ写経し，移植元と挙動を揃えた
+- **公式 C++ ROS Bridge をリファレンス実装として移植**: 仕様書だけでは曖昧になる部分（デフォルト ID 0x7F・`zero_sta` モード・ゼロ点設定のタイミング・エラーコードの意味付け）を [RobStride/robstride_actuator_bridge](https://github.com/RobStride/robstride_actuator_bridge) に当てて Python へ移植し，移植元と挙動を揃えた
 - **サンプル＝CLI ツール化**: `scan_motors.py --start 0x7F --end 0x7F` で ping，`set_motor_id.py --current-id 127 --new-id 1 --save` で ID 変更，`move_to_zero_mit_plot.py` で指令値と実測値をリアルタイムプロット．ライブラリのショーケース兼セットアップユーティリティとして機能する
-- **`uv` によるモダンな依存管理**: `uv sync` → `uv run` で仮想環境を意識せず即実行．`pyproject.toml` + `uv.lock` による再現性と，`ruff` / `mypy` 等開発者ツールの一括解決を両立
+- **`uv` によるモダンな依存管理**: `uv sync` → `uv run` で仮想環境を意識せず即実行．`pyproject.toml` + `uv.lock` による再現性と，`ruff` / `mypy` 等の開発ツールの一括管理を両立
 
 ![RobStrideMotor クラスと MotorFeedback / ActuatorType / ControlMode 等の関係図](/b-sky-lab/images/portfolio/robstride-python/02_class_diagram.jpg)
 
@@ -73,11 +73,11 @@ RS02 のゼロ点復帰デモ：現在位置をゼロ点に設定 → 指で軸�
 
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">RobStride RS02のPython向けライブラリとUbuntuでぐるぐるするサンプル、置いておきますね。流行りのuvで依存解消できて便利に仕上げました！！（おしごとで使って覚えた<a href="https://twitter.com/hashtag/RobStride?src=hash&amp;ref_src=twsrc%5Etfw">#RobStride</a> <a href="https://t.co/BgWFQBOKPs">https://t.co/BgWFQBOKPs</a> <a href="https://t.co/FO8dCXBvOf">pic.twitter.com/FO8dCXBvOf</a></p>&mdash; 孔明@B-SKY Lab (@eternalfriend17) <a href="https://twitter.com/eternalfriend17/status/1986799558635212810?ref_src=twsrc%5Etfw">November 7, 2025</a></blockquote>
 
-RobStride EduLite 05 の正弦波振動デモ：運控モードで正弦波指令を送り続けると「ﾌﾞﾝﾌﾞﾝﾌﾞﾝﾌﾞﾝ…ﾋﾞﾀｯ…」と振動してぴたっと止まる挙動が出せます．運控モードの応答性を示すカットとしてわかりやすいため掲載．
+RobStride EduLite 05 の正弦波振動デモ：運控モードで正弦波指令を送り続けると「ﾌﾞﾝﾌﾞﾝﾌﾞﾝﾌﾞﾝ…ﾋﾞﾀｯ…」と振動してぴたっと止まる挙動が出せます．運控モードの応答性を示すカットとしてわかりやすいため掲載しています．
 
 <blockquote class="twitter-tweet"><p lang="ja" dir="ltr">ﾌﾞﾝﾌﾞﾝﾌﾞﾝﾌﾞﾝ…ﾋﾞﾀｯ…<br><br>RobStride EduLite 05、良い動き<a href="https://twitter.com/hashtag/RobStride?src=hash&amp;ref_src=twsrc%5Etfw">#RobStride</a> <a href="https://twitter.com/RobStride_com?ref_src=twsrc%5Etfw">@RobStride_com</a><br><br>（vive coding便利ですね、そのうち弊社アドカレあたりで書こうと思います） <a href="https://t.co/0I6JtyXWqN">pic.twitter.com/0I6JtyXWqN</a></p>&mdash; 孔明@B-SKY Lab (@eternalfriend17) <a href="https://twitter.com/eternalfriend17/status/1994401814104695286?ref_src=twsrc%5Etfw">November 28, 2025</a></blockquote>
 
-QDD / BLDC / CAN の用語解説やハードウェア選定の理由，SocketCAN セットアップ手順などの背景解説は Qiita 側 [『流行りのQDD BLDCをUbuntuからCAN通信で回したい！』](https://qiita.com/B-SKY-Lab/items/efc4848be1a10e475bfc) にまとめています．そちらも合わせてどうぞ．
+QDD / BLDC / CAN の用語解説やハードウェア選定の理由，SocketCAN セットアップ手順などの背景解説は Qiita 側 [『流行りのQDD BLDCをUbuntuからCAN通信で回したい！』](https://qiita.com/B-SKY-Lab/items/efc4848be1a10e475bfc) にまとめています．そちらも併せてご覧ください．
 
 ## 開発の経緯
 
@@ -92,5 +92,5 @@ QDD / BLDC / CAN の用語解説やハードウェア選定の理由，SocketCAN
 ## 参考
 
 - RobStride [『robstride_actuator_bridge』（公式 ROS Bridge，C++）](https://github.com/RobStride/robstride_actuator_bridge) — 本ライブラリが参照した一次実装
-- B-SKY Lab [『流行りのQDD BLDCをUbuntuからCAN通信で回したい！』（Qiita，ACCESS Advent Calendar 2025）](https://qiita.com/B-SKY-Lab/items/efc4848be1a10e475bfc) — 用語解説・ハードウェア選定・実機デモを含む解説記事（本ポートフォリオの補完元）
+- B-SKY Lab [『流行りのQDD BLDCをUbuntuからCAN通信で回したい！』（Qiita，ACCESS Advent Calendar 2025）](https://qiita.com/B-SKY-Lab/items/efc4848be1a10e475bfc) — 用語解説・ハードウェア選定・実機デモを含む解説記事（本ページの補足記事）
 - DSD TECH [『SH-C30G USB-CAN アダプタ』（Amazon）](https://amzn.asia/d/4n2BXfD) — 検証に使用した CANable 互換アダプタ
