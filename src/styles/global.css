@@ -38,6 +38,20 @@
     outline-offset: 2px;
   }
 
+  /* 記事本文の固定幅の埋め込みと長い文字列が，狭い画面で横にはみ出すのを防ぐ */
+  .prose {
+    overflow-wrap: break-word;
+  }
+
+  .prose iframe {
+    max-width: 100%;
+  }
+
+  .prose .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
   .prose img,
   [data-zoomable] {
     cursor: zoom-in;
