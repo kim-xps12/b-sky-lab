@@ -16,7 +16,7 @@ links:
     url: "/b-sky-lab/portfolio/feetech-servo-if-board.html"
   - label: "関連作例（DYNAMIXEL 用 IF 基板）"
     url: "/b-sky-lab/portfolio/dynamixel-servo-if-board.html"
-order: 3
+order: 4
 ---
 
 ## 概要

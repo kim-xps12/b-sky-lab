@@ -20,7 +20,7 @@ links:
     url: "/b-sky-lab/portfolio/bsl-snake.html"
   - label: "関連作例（DYNAMIXEL 用 IF 基板）"
     url: "/b-sky-lab/portfolio/dynamixel-servo-if-board.html"
-order: 1
+order: 3
 ---
 
 ## 概要

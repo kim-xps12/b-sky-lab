@@ -20,7 +20,7 @@ links:
     url: "/b-sky-lab/portfolio/m5core2-dynamixel-wizard.html"
   - label: "関連作例（Feetech 用 IF 基板）"
     url: "/b-sky-lab/portfolio/feetech-servo-if-board.html"
-order: 2
+order: 1
 ---
 
 ## 概要
