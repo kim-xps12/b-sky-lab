@@ -47,6 +47,7 @@ const ogImageURL = new URL(ogImage, Astro.site);
     <!-- SEO / OGP -->
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" type="application/rss+xml" title="B-SKY Lab" href={`${base}/feed.xml`} />
     <meta property="og:title" content={siteTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImageURL} />
