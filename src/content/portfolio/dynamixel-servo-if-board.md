@@ -25,7 +25,7 @@ order: 1
 
 ## 概要
 
-ROBOTIS 社の DYNAMIXEL TTL シリアルサーボ（XL330 系など Protocol 2.0 対応モデル）を M5Stack から制御するための半二重 UART インターフェース基板です．M5Stack の GROVE ケーブル 1 本で指令値送信と FB 値受信の双方向通信を完結でき，[BSL-Balancer](/b-sky-lab/portfolio/bsl-balancer.html) の支援基板として設計しました．KiCad 7 で回路図・パターンを起こし，余剰ロットを完成品として BOOTH で頒布，回路データ一式を MIT ライセンスで GitHub 公開しています．
+ROBOTIS 社の DYNAMIXEL TTL シリアルサーボ（XL330 系など Protocol 2.0 対応モデル）を M5Stack から制御するための半二重 UART インターフェース基板です．M5Stack の GROVE ケーブル 1 本で指令値送信とフィードバック（FB）値受信の双方向通信を完結でき，[BSL-Balancer](/b-sky-lab/portfolio/bsl-balancer.html) の支援基板として設計しました．KiCad 7 で回路図・パターンを起こし，余剰ロットを完成品として BOOTH で頒布し，回路データ一式を MIT ライセンスで GitHub に公開しています．
 
 ![ピンアサインと対応サーボの概要](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/04_pin_assign.jpg)
 
@@ -60,18 +60,18 @@ ROBOTIS 社の DYNAMIXEL TTL シリアルサーボ（XL330 系など Protocol 2.
 
 ## 技術的なポイント
 
-- **MAX3485 による半二重 UART 変換**: DYNAMIXEL Protocol 2.0 の 1 線式半二重プロトコルを M5Stack 側の通常 UART（TX/RX 分離）から扱えるよう，MAX3485ED で送受切替をハードウェアに寄せる．ソフト側は送受方向を明示するだけで衝突回避を書かずに済む
+- **MAX3485 による半二重 UART 変換**: DYNAMIXEL Protocol 2.0 の 1 線式半二重プロトコルを M5Stack 側の通常 UART（TX/RX 分離）から扱えるよう，MAX3485ED で送受切替をハードウェア側で行う．ソフト側は送受方向を明示するだけで衝突回避を書かずに済む
 - **サーボ側は EH 2.5mm コネクタ**: DYNAMIXEL XL330 等に合わせて 3 極 EH コネクタを採用．Feetech 用 IF 基板とはコネクタピッチが異なるため混用できない
 - **M5Stack 親和形状**: GROVE 互換 PH 4 ピンで M5Stack Core2 / Basic / StickC 系から統一的に挿せる．内部は HY2.0-4P コネクタで基板間接続を分離可能
 - **FB 値取得にも対応**: 位置・電流・温度などサーボ側の FB を Protocol 2.0 経由で読み出せるため，PID 応答の可視化や外乱観測にも使える
 - **BOM は秋月・千石・スイッチサイエンスで完結**: 主要部品はすべて国内通販で入手でき，README の BOM 表に購入リンクをまとめた．個人・教育機関レベルでも再現性が高い
-- **フットプリント運用の注意**: `HY2.0-4P.kicad_mod` はリポジトリ直下に同梱している．自分のライブラリ（作者はグローバルライブラリに投入）へインポートしてから KiCad プロジェクトを開くと不足なく展開できる
+- **フットプリント運用の注意**: `HY2.0-4P.kicad_mod` はリポジトリ直下に同梱している．自分のライブラリ（作者はグローバルライブラリに登録）へインポートしてから KiCad プロジェクトを開くとフットプリントの欠落なく展開できる
 
-![KiCAD 回路図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/02_schematic.jpg)
+![KiCad 回路図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/02_schematic.jpg)
 
 ![外形寸法（単位: mm）](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/05_size.jpg)
 
-![KiCAD パターン図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/03_pattern.jpg)
+![KiCad パターン図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/03_pattern.jpg)
 
 ## 実際の動作の様子
 
