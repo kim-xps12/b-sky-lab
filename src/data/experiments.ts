@@ -17,11 +17,11 @@ export const experiments = [
     description: 'Radxa Zero 3E とセンサをフレキケーブル1本で接続し，手をかざして距離の変化を見ました．',
   },
   {
-    title: '1枚の基板で\u200b3種類のサーボを駆動',
-    tag: 'ELECTRONICS',
-    image: 'feetech-board.jpg',
-    post: 'https://x.com/eternalfriend17/status/2131401860364030328',
-    description: 'コネクタの異なる Feetech 製サーボ3種類を，M5Stack から動かせる基板を作りました．',
+    title: 'M5AtomS3Rを\u200bROS 2用のIMUに',
+    tag: 'SENSING',
+    image: 'ros2-imu.jpg',
+    post: 'https://x.com/eternalfriend17/status/2068187435373342824',
+    description: '二脚ロボット「青舶」への搭載を想定し，M5AtomS3Rの内蔵IMUで姿勢を推定しました．ROS 2で姿勢を可視化し，時間とともに生じるずれを確認しました．',
   },
   {
     title: 'ジャンパ線で HD-1910 を動かす',
@@ -34,12 +34,6 @@ export const experiments = [
     tag: 'ROBOTICS',
     image: 'wireless-snake.jpg',
     post: 'https://x.com/eternalfriend17/status/2080590781665223107',
-  },
-  {
-    title: 'M5AtomS3R で試す ROS 2 用の IMU',
-    tag: 'SENSING',
-    image: 'ros2-imu.jpg',
-    post: 'https://x.com/eternalfriend17/status/2068187435373342824',
   },
   {
     title: '青舶が歩いた日',
