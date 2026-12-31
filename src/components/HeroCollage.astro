@@ -2,8 +2,8 @@
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const photos = [
   ['snake', 'Snake', 'ヘビ型ロボット BSL-Snake'],
-  ['plotter', 'Plotter', 'ペンプロッタ BSL-Plotter の CAD モデル'],
-  ['balancer', 'Balancer', '倒立振子ロボット BSL-Balancer'],
+  ['droid', 'Droid', 'フローリングの上で台に支えられ，片足を上げたBSL-Droid', 'portfolio/bsl-droid/11_pose.jpg'],
+  ['balancer', 'Balancer', '木のテーブルの上で正面を向く倒立振子ロボットBSL-Balancer', 'hero/bsl-balancer-table.jpg'],
 ];
 ---
 <div class="collage">
@@ -15,40 +15,41 @@ const photos = [
     <a class="caption" href={`${base}/portfolio/bsl-droidu.html`}>BSL-DroidU ↗</a>
     <button type="button" aria-label="↻ 360° 表示，押すたびに30度回転">↻ 360°</button>
   </div>
-  {photos.map(([id, name, alt]) => (
+  {photos.map(([id, name, alt, image = `hero/bsl-${id}.jpg`]) => (
     <a class={`print ${id}`} href={`${base}/portfolio/bsl-${id}.html`}>
-      <img src={`${base}/images/hero/bsl-${id}.jpg`} alt={alt} loading="eager" />
+      <img src={`${base}/images/${image}`} alt={alt} loading="eager" />
       <span>BSL-{name}</span>
     </a>
   ))}
 </div>
 
 <style>
-  .collage {position:relative;aspect-ratio:7/6;isolation:isolate;font:500 clamp(10px,1vw,13px) theme('fontFamily.mono')}
+  .collage {position:relative;aspect-ratio:1.06;isolation:isolate;font:500 clamp(10px,1vw,13px) theme('fontFamily.mono')}
   .model,.print {position:absolute;color:theme('colors.ink.700')}
-  .model {left:0;top:0;width:55%;height:67%}
+  .model {left:0;top:0;width:55%;height:61%;z-index:1}
   .model img {position:absolute;width:136%;max-width:none;left:-17%;top:-20%}
   .caption {position:absolute;top:0;left:0;border-bottom:1px solid;padding-bottom:4px}
   .print {background:white;padding:5px;border:1px solid theme('colors.rule.soft')}
   .print img {width:100%;object-fit:cover}
   .print span {display:block;padding:5px 3px 0}
-  .snake {width:41%;top:0;right:0}
+  .snake {width:41%;top:0;right:0;z-index:1}
   .snake img {aspect-ratio:1;object-position:top}
-  .plotter {width:45%;left:14%;bottom:0}
-  .plotter img {aspect-ratio:2.2;object-fit:contain}
-  .balancer {right:6%;bottom:5%;width:40%}
+  .droid {width:40%;left:1%;bottom:0;rotate:-2deg}
+  .droid img {aspect-ratio:0.9}
+  .balancer {right:3%;bottom:12%;width:48%;rotate:1.5deg}
   .balancer img {aspect-ratio:1.28}
   a:hover,.print:focus-visible {color:theme('colors.accent.500');border-color:currentColor}
   .print:focus-visible {z-index:2}
   @media(max-width:540px){
     .print {padding:3px}
+    .balancer {bottom:7%}
     .print span {padding:3px 1px 0}
     .caption {top:-5%}
   }
   #turntable {touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
   #turntable:active {cursor:grabbing}
   #turntable:focus-visible {outline-offset:-10px}
-  .model button {position:absolute;bottom:2%;left:0;min-height:44px;min-width:44px;color:theme('colors.accent.500');font-size:12px}
+  .model button {position:absolute;top:-6%;right:9%;min-height:44px;min-width:44px;color:theme('colors.accent.500');font-size:12px}
   .model .caption {display:flex;min-height:44px;align-items:center;top:-6%;border:none;color:theme('colors.accent.500')}
   .print:hover {z-index:3}
   @media(hover:hover) and (prefers-reduced-motion:no-preference) {
