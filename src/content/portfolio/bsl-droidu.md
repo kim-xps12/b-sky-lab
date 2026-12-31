@@ -31,6 +31,12 @@ BSL-DroidUは，Unitree J288とM5AtomS3Rで構成した小型二脚ロボット�
 
 上の画像は外観を検討中のCADデザインです．
 
+## 歩行シミュレーション
+
+<iframe src="https://www.youtube.com/embed/xVF3wcpuF2o" title="BSL-DroidUの歩行シミュレーション｜自作二脚ロボットの歩容獲得" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; max-width:560px; aspect-ratio:16/9; height:auto; border:0;"></iframe>
+
+[YouTubeで見る](https://youtu.be/xVF3wcpuF2o)
+
 ## 推しポイント
 
 - 横から見ると，顔を支える梁や電池の位置まで分かる開放的な構造です．
