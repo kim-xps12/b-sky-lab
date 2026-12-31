@@ -4,9 +4,9 @@ export const experiments = [
     title: 'Unitree J288 で\u200bバイラテラル制御',
     tag: 'CONTROL',
     image: 'unitree-j288.jpg',
-    post: 'https://x.com/eternalfriend17/status/2116713639394893985',
+    post: 'https://x.com/eternalfriend17/status/2117177510639423690',
     youtube: 'https://www.youtube.com/watch?v=ek83A9hOxsY',
-    description: '2台のモーターをつないで，片方を手で動かすともう片方がどう応じるかを試しました．',
+    description: 'SO-101の手先と同じ構成のグリッパーを2つ用意し，片方を手で動かしてもう片方でボールをつかみました．',
   },
   {
     title: 'VL53L9CX で\u200b距離を可視化',

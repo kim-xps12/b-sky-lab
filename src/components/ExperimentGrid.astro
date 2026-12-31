@@ -11,7 +11,7 @@ const more = experiments.filter(item => !item.description);
 <div class:list={['featured', { home }]}>
   {featured.map(item => (
     <article>
-      <a class="entry" href={item.youtube ?? item.post} target="_blank" rel="noopener">
+      <a class="entry" href={item.post} target="_blank" rel="noopener">
         <img src={`${base}/images/experiments/${item.image}`} alt="" loading="lazy" />
         <div>
           <small class="font-mono text-accent-500">{item.tag}</small>
