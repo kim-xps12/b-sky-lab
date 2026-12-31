@@ -12,8 +12,10 @@ category: robot
 card:
   title: "二脚ロボット BSL-Droid"
   description: "片脚に5個のモーターを搭載した「青舶」です．機構から歩行制御まで自作しています．"
-  image: /b-sky-lab/images/hero/bsl-droid.jpg
 thumbnail: /b-sky-lab/images/portfolio/bsl-droid/cover.jpg
+cover:
+  src: /b-sky-lab/images/portfolio/bsl-droid/11_pose.jpg
+  alt: "フローリングの上で台に支えられ，片足を上げた BSL-Droid"
 date: 2025-10-04
 tags: [Robot, Bipedal, BLDC, QDD, Jetson, Reinforcement Learning]
 links:
@@ -30,7 +32,24 @@ order: 3
 
 BSL-Droid（プロジェクト名 **青舶 / AOBA = All Open source Bipedal Automata**）は，Disney Research の二脚キャラクタロボット[1]を参考に，メカ・エレキ・制御すべてをフルスクラッチで構築する完全オープンソースの二脚ロボットです．片脚あたり BLDC QDD モータ × 5 軸，両脚で計 10 軸の高出力構成を核に据え，「かわいいロボットを最大限の技術力で作る」という一点を目的に掲げています．現物をこの目で見るためだけにディズニーランドへ 2 度通い，入手可能な部材で外観と構成を作り直しています．ハードウェアからソフトウェアまで一式を公開対象とするプロジェクトです．
 
-![BSL-Droid 機体全景（v1 CAD）](/b-sky-lab/images/portfolio/bsl-droid/01_overview.jpg)
+![展示中の BSL-Droid を正面から見た様子](/b-sky-lab/images/portfolio/bsl-droid/12_front.jpg)
+![頭部を取り外した BSL-Droid の胴体上部と配線](/b-sky-lab/images/portfolio/bsl-droid/13_chassis.jpg)
+
+![BSL-Droid の全体 CAD モデル](/b-sky-lab/images/portfolio/bsl-droid/01_overview.webp)
+
+## 歩行動画
+
+<blockquote class="twitter-tweet" data-lang="ja" data-dnt="true">
+  <a href="https://x.com/eternalfriend17/status/2040556624377729487">BSL-Droid の歩行テスト（@eternalfriend17）を X で見る</a>
+</blockquote>
+
+<blockquote class="twitter-tweet" data-lang="ja" data-dnt="true">
+  <a href="https://x.com/beet_lex/status/2041113826360541468">秋葉原ロボットほこ天での歩行動画（@beet_lex）を X で見る</a>
+</blockquote>
+
+<blockquote class="twitter-tweet" data-lang="ja" data-dnt="true">
+  <a href="https://x.com/skylark_mmm/status/2040677281862156305">秋葉原ロボットほこ天での歩行動画（@skylark_mmm）を X で見る</a>
+</blockquote>
 
 ## 推しポイント
 
@@ -69,13 +88,16 @@ BSL-Droid（プロジェクト名 **青舶 / AOBA = All Open source Bipedal Auto
 - **USB-CAN 200Hz の鬼門**: Jetson 内蔵 CAN（mttcan）は外付けトランシーバが必須だが，絶縁型で適合する既製品が見つからず USB-CAN アダプタで妥協．USB 経由でジッタが大きくなるため送信と受信を別スレッドに分割しており，制御ループに収められる限界周波数を今後検証する予定．海外の先行事例（n=2）はいずれも mttcan 採用で，USB-CAN 系での解はまだ少ない
 - **強化学習の半自動化**: Genesis 標準の犬型ロボサンプルが完成度が高すぎて「動く基準」がズレがちだったため，Claude Code で**シミュレータ上の定量分析 → 改善案考察 → レポート執筆 → 実装**までを自動化．人間は目視評価と作業開始の指示に専念する体制にし，試行錯誤のスループットを確保している
 
-![QDD サーボ v0（GIM6010-8）→ v1（RS02）切り替えの根拠となった固定穴ズレと挙動問題](/b-sky-lab/images/portfolio/bsl-droid/10_qdd_issue.jpg)
+固定穴の位置を確認するため，GIM6010-8 にねじを通した様子です．
+
+![GIM6010-8 の両側の固定穴にねじを通した状態](/b-sky-lab/images/portfolio/bsl-droid/10_qdd_issue.jpg)
+![別の角度から見た固定ねじのずれ](/b-sky-lab/images/portfolio/bsl-droid/14_qdd_side.jpg)
 
 - **とにかく安全第一のエレキ設計**: 駆動系（36V → RS02 × 10）と制御系（Jetson + ZBRRA）を電源分離し，制御系の電源が喪失したら駆動系パワーリレーが必ず開放されるフェイルセーフ構造にした．「遠隔」非常停止の無線部分は自作せず，Harmony ZBRRA の産業グレード既製品を採用した
 - **3D プリント × 切削 + CFRP への差し替え可能な設計**: 大腿は BLDC を板材でサンドする構造にし，他は「樹脂マシマシ」の前提で PPS-CF / PPA-CF で印刷している．将来的に切削 + CFRP への置き換えを視野に入れて分割線を引いてある
 - **再現可能な調達経路**: OSS 公開時に読者が同じ部品を手配できるよう，BLDC は Taobao の優良セラー経由，その他は国内大手通販で統一．安全部品はグレードを落とさない
 
-![駆動系と制御系を分離する安全設計の全体ブロック（Harmony ZBRRA + OMRON パワーリレー）](/b-sky-lab/images/portfolio/bsl-droid/09_safety.jpg)
+![駆動系と制御系を分離する安全設計の全体ブロック（Harmony ZBRRA + OMRON パワーリレー）](/b-sky-lab/images/portfolio/bsl-droid/09_safety.webp)
 
 ## 開発の経緯
 
@@ -85,19 +107,27 @@ BSL-Droid（プロジェクト名 **青舶 / AOBA = All Open source Bipedal Auto
 - 2026-03 **ロボット夜話** — プロジェクト名「青舶 / AOBA」を正式公開．v0（GIM6010-8）から v1（RS02）へのアクチュエータ切替，Genesis 上の PPO 予備実験，USB-CAN 200Hz 問題，強化学習の半自動化までを一気に共有
 - 2026-04 時点 — v1 メカ設計中．歩容獲得の予備実験完了．ROS 2 システム全体構成 + 一部モジュール実装まで到達
 
-![試作 v0（GIM6010-8 採用版）の機体](/b-sky-lab/images/portfolio/bsl-droid/02_v0_prototype.jpg)
+**試作機 v0 と脚部の CAD モデル**
 
-![試作 v1（RS02 採用版）の CAD](/b-sky-lab/images/portfolio/bsl-droid/03_v1_cad.jpg)
+![試作 v0（GIM6010-8 採用版）の機体](/b-sky-lab/images/portfolio/bsl-droid/02_v0_prototype.jpg)
+![大腿部の板材と各関節の配置が分かる脚部の CAD モデル](/b-sky-lab/images/portfolio/bsl-droid/03_leg_cad.webp)
+
+**BLDC モータの位置制御試験**
 
 ![BLDC モータの MIT 方式位置制御動作確認](/b-sky-lab/images/portfolio/bsl-droid/04_bldc_test.jpg)
 
-![QIDI Q2 Combo による ABS-GF25 の印刷完了直後](/b-sky-lab/images/portfolio/bsl-droid/05_print.jpg)
+**3D プリント直後の部品と組み立てた脚部**
 
+![QIDI Q2 Combo による ABS-GF25 の印刷完了直後](/b-sky-lab/images/portfolio/bsl-droid/05_print.jpg)
 ![腰 + 左脚ユニット試作の組立状態](/b-sky-lab/images/portfolio/bsl-droid/06_waist_leg.jpg)
+
+**Genesis での歩行学習**
 
 ![Genesis による PPO 歩容獲得の予備実験](/b-sky-lab/images/portfolio/bsl-droid/07_genesis.jpg)
 
-![ROS 2 システム構成（一部モジュール実装済）](/b-sky-lab/images/portfolio/bsl-droid/08_ros2.jpg)
+**ROS 2 のシステム構成**
+
+![ROS 2 システム構成（一部モジュール実装済）](/b-sky-lab/images/portfolio/bsl-droid/08_ros2.webp)
 
 ## イベント出展履歴
 
