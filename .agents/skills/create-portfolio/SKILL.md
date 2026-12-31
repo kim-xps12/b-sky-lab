@@ -49,7 +49,7 @@ description: ポートフォリオ作例の .md を `src/content/portfolio/` に
 
 ## 3. Frontmatter 書式
 
-`src/content/config.ts` の zod スキーマに準拠．以下の項目を YAML frontmatter に記述する．
+`src/content.config.ts` の zod スキーマに準拠．以下の項目を YAML frontmatter に記述する．
 
 | 項目 | 型 | 必須 | 書式・注意 |
 |---|---|---|---|
@@ -78,7 +78,7 @@ description: ポートフォリオ作例の .md を `src/content/portfolio/` に
 
 | # | ファイル | 変更箇所 |
 |---|---|---|
-| 1 | `src/content/config.ts` | `z.enum([...])` にキー追加 |
+| 1 | `src/content.config.ts` | `z.enum([...])` にキー追加 |
 | 2 | `src/pages/portfolio/[slug].astro` | `categoryLabels` Record に大文字ラベルを追加 |
 | 3 | `src/pages/portfolio/index.astro` | `categories` 配列末尾に `{ key, label }` を追加．同時に，カテゴリ数が変わると一覧グリッドの段組が乱れるため `grid` 系の Tailwind クラスを必要に応じて調整 |
 | 4 | `src/pages/index.astro` | `categoryOrder` 配列末尾にキー追加，`categoryLabels` Record に大文字ラベル追加．トップページの代表作グリッドは `grid-cols-N` に N が依存するため，カテゴリ数に合わせて `sm:grid-cols-2 lg:grid-cols-N` を見直す |
@@ -611,7 +611,7 @@ done
 
 | 本 skill の章 | 一次情報源 |
 |---|---|
-| §3 Frontmatter | `src/content/config.ts` |
+| §3 Frontmatter | `src/content.config.ts` |
 | §4 レンダリング | `src/pages/portfolio/[slug].astro` / `DESIGN_SPEC.md` §6.4 / §6.4.1 |
 | §4 画像クリック拡大（lightbox） | `src/pages/portfolio/[slug].astro`（`medium-zoom` の呼び出し）/ `src/styles/global.css`（`.medium-zoom-overlay` / `.medium-zoom-image--opened` の z-index） |
 | §5 本文テンプレート | （本 skill で規定） |

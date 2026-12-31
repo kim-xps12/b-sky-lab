@@ -10,16 +10,18 @@
     "astro": "astro",
     "check": "astro check",
     "test:urls": "node scripts/check-blog-urls.mjs",
-    "test:links": "linkinator dist --recurse --skip \"^https?://(?!localhost)\" --url-rewrite-search \"/b-sky-lab/\" --url-rewrite-replace \"/\"",
+    "test:links": "node scripts/check-links.mjs",
     "test": "npm run check && node --test tests/*.test.mjs && npm run build && npm run test:urls && npm run test:links"
   },
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22.23.4",
+    "npm": ">=9.6.5"
   },
   "dependencies": {
-    "@astrojs/tailwind": "^6.0.2",
+    "@astrojs/markdown-remark": "^7.4.0",
     "@tailwindcss/typography": "^0.5.16",
-    "astro": "^5.7.10",
+    "astro": "^7.5.5",
+    "katex": "^0.19.6",
     "medium-zoom": "^1.1.0",
     "rehype-external-links": "^3.0.0",
     "rehype-katex": "^7.0.1",
@@ -27,8 +29,23 @@
     "tailwindcss": "^3.4.17"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "linkinator": "^6.1.2",
+    "@astrojs/check": "^0.9.12",
+    "autoprefixer": "^10.4.21",
+    "linkinator": "^8.1.0",
+    "postcss": "^8.5.23",
     "typescript": "^5.7.3"
+  },
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    },
+    "katex": "$katex",
+    "linkinator": {
+      "glob": "^15.0.14"
+    },
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.1.0"
+    }
   }
 }

@@ -22,7 +22,7 @@ Astro と Tailwind CSS で構築した日本語中心のポートフォリオ兼
 
 - 既存ブログ41件のファイル名，frontmatter，本文，公開 URL を保持します．URL は先頭カテゴリの小文字表記とファイル名の日付・大文字小文字を含む slug から生成します．[URL 一覧](tests/blog-urls.snapshot.json) を検査失敗の解消目的で上書きしません．
 - `astro.config.mjs` の `base: '/b-sky-lab'` と `build.format: 'file'` を維持します．コードでは `import.meta.env.BASE_URL` の末尾のスラッシュを除いてからパスを連結します．Markdown の画像・内部リンク・frontmatter では `/b-sky-lab/` から始めます．一覧は `/b-sky-lab/portfolio.html`，詳細は `/b-sky-lab/portfolio/{slug}.html` です．
-- [スキーマ](src/content/config.ts) との互換性を保ち，Markdown と画像だけで作例を追加できる構成を維持します．ブログの数式表示，GA4（`G-LX0RWLGPK6`），SNS のみの連絡手段を維持します．
+- [スキーマ](src/content.config.ts) との互換性を保ち，Markdown と画像だけで作例を追加できる構成を維持します．ブログの数式表示，GA4（`G-LX0RWLGPK6`），SNS のみの連絡手段を維持します．
 - `node_modules/`，`.astro/`，`dist/` は生成物です．修正は生成元で行います．`slide/` の元資料や抽出物は公開用の変更に含めません．
 
 ## 完了前

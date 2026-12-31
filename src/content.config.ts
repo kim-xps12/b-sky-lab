@@ -1,7 +1,14 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  type: 'content',
+  loader: glob({
+    base: './src/content/blog',
+    pattern: '**/*.md',
+    // 既存の公開URLではファイル名の大文字と小文字を区別する．
+    generateId: ({ entry }) => entry,
+  }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
@@ -13,7 +20,7 @@ const blog = defineCollection({
 });
 
 const portfolio = defineCollection({
-  type: 'content',
+  loader: glob({ base: './src/content/portfolio', pattern: '**/*.md' }),
   schema: z.object({
     title: z.string(),
     titleEn: z.string(),
@@ -22,7 +29,7 @@ const portfolio = defineCollection({
     category: z.enum(['robot', 'board', 'gadget', 'software']),
     thumbnail: z.string(),
     cover: z.object({ src: z.string(), alt: z.string() }).optional(),
-    highlights: z.record(z.string()).optional(),
+    highlights: z.record(z.string(), z.string()).optional(),
     // 一覧とトップのカード用．省略した項目は詳細ページの値を使う．
     card: z.object({
       title: z.string().optional(),

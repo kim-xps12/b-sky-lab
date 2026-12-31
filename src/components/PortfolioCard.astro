@@ -16,7 +16,7 @@ const visibleTags = tags.filter(tag => tag.toLowerCase() !== category).slice(0, 
 ---
 
 <article class:list={[variant, category]}>
-  <a href={`${base}/portfolio/${item.slug}.html`} class="group">
+  <a href={`${base}/portfolio/${item.id}.html`} class="group">
     <div class="photo">
       <img
         src={card?.image ?? thumbnail}
