@@ -1,23 +1,16 @@
 ---
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const photos = [
+  ['droidu', 'DroidU', '小型二脚ロボットBSL-DroidUのCADモデル', 'portfolio/bsl-droidu/cover.jpg'],
   ['snake', 'Snake', 'ヘビ型ロボット BSL-Snake'],
   ['droid', 'Droid', 'フローリングの上で台に支えられ，片足を上げたBSL-Droid', 'portfolio/bsl-droid/11_pose.jpg'],
   ['balancer', 'Balancer', '木のテーブルの上で正面を向く倒立振子ロボットBSL-Balancer', 'hero/bsl-balancer-table.jpg'],
 ];
 ---
 <div class="collage">
-  <div class="model">
-    <img id="turntable" src={`${base}/images/hero/droidu/0.webp`} width="960" height="960"
-      alt="BSL-DroidU の外観を回転して見る" fetchpriority="high" draggable="false"
-      role="slider" tabindex="0" aria-label="BSL-DroidU の表示角度" aria-valuemin="0"
-      aria-valuemax="350" aria-valuenow="0" aria-valuetext="0度" />
-    <a class="caption" href={`${base}/portfolio/bsl-droidu.html`}>BSL-DroidU ↗</a>
-    <button type="button" aria-label="↻ 360° 表示，押すたびに30度回転">↻ 360°</button>
-  </div>
   {photos.map(([id, name, alt, image = `hero/bsl-${id}.jpg`]) => (
     <a class={`print ${id}`} href={`${base}/portfolio/bsl-${id}.html`}>
-      <img src={`${base}/images/${image}`} alt={alt} loading="eager" />
+      <img src={`${base}/images/${image}`} alt={alt} loading="eager" fetchpriority={id === 'droidu' ? 'high' : 'auto'} />
       <span>BSL-{name}</span>
     </a>
   ))}
@@ -25,13 +18,11 @@ const photos = [
 
 <style>
   .collage {position:relative;aspect-ratio:1.06;isolation:isolate;font:500 clamp(10px,1vw,13px) theme('fontFamily.mono')}
-  .model,.print {position:absolute;color:theme('colors.ink.700')}
-  .model {left:0;top:0;width:55%;height:61%;z-index:1}
-  .model img {position:absolute;width:136%;max-width:none;left:-17%;top:-20%}
-  .caption {position:absolute;top:0;left:0;border-bottom:1px solid;padding-bottom:4px}
-  .print {background:white;padding:5px;border:1px solid theme('colors.rule.soft')}
+  .print {position:absolute;color:theme('colors.ink.700');background:white;padding:5px;border:1px solid theme('colors.rule.soft')}
   .print img {width:100%;object-fit:cover}
   .print span {display:block;padding:5px 3px 0}
+  .droidu {width:54%;left:3%;top:0;z-index:1}
+  .droidu img {aspect-ratio:1.25}
   .snake {width:41%;top:0;right:0;z-index:1}
   .snake img {aspect-ratio:1;object-position:top}
   .droid {width:40%;left:1%;bottom:0;rotate:-2deg}
@@ -41,23 +32,14 @@ const photos = [
   a:hover,.print:focus-visible {color:theme('colors.accent.500');border-color:currentColor}
   .print:focus-visible {z-index:2}
   @media(max-width:540px){
+    .collage {aspect-ratio:0.98}
     .print {padding:3px}
-    .balancer {bottom:7%}
+    .balancer {bottom:12%}
     .print span {padding:3px 1px 0}
-    .caption {top:-5%}
   }
-  #turntable {touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
-  #turntable:active {cursor:grabbing}
-  #turntable:focus-visible {outline-offset:-10px}
-  .model button {position:absolute;top:-6%;right:9%;min-height:44px;min-width:44px;color:theme('colors.accent.500');font-size:12px}
-  .model .caption {display:flex;min-height:44px;align-items:center;top:-6%;border:none;color:theme('colors.accent.500')}
   .print:hover {z-index:3}
   @media(hover:hover) and (prefers-reduced-motion:no-preference) {
     .print {transition:transform 160ms ease}
     .print:hover {transform:translateY(-4px)}
   }
 </style>
-
-<script>
-  import '../scripts/turntable';
-</script>
