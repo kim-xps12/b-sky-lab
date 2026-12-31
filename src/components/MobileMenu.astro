@@ -7,6 +7,7 @@ const path = stripped === '' ? '/' : stripped;
 const navItems = [
   { key: 'top',       label: 'TOP',       href: `${base}/`,              title: 'トップ' },
   { key: 'portfolio', label: 'PORTFOLIO', href: `${base}/portfolio.html`, title: 'ポートフォリオ' },
+  { key: 'contributions', label: 'CONTRIBUTIONS', href: `${base}/contributions.html`, title: '執筆・開発協力' },
   { key: 'blog',      label: 'BLOG ARCHIVE', href: `${base}/blog.html`,   title: 'ブログアーカイブ' },
   { key: 'about',     label: 'ABOUT',     href: `${base}/about.html`,     title: 'プロフィール・略歴' },
 ];
@@ -18,6 +19,7 @@ function isActive(key: string): boolean {
   if (key === 'portfolio') {
     return path === '/portfolio.html' || path.startsWith('/portfolio/');
   }
+  if (key === 'contributions') return path === '/contributions.html';
   if (key === 'blog') {
     if (path === '/blog.html' || path.startsWith('/blog/')) return true;
     return /^\/[^/]+\/\d{4}\/\d{2}\/\d{2}\/.+\.html$/.test(path);

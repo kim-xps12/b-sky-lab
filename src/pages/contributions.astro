@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const contributions = [
+  {
+    type: '執筆',
+    date: '2026-11',
+    period: '2026年11月号',
+    title: 'CQ出版『Interface』',
+    description: '特設「ロボット・アームで体験！はじめてのフィジカルAI」の第2章と第3章を執筆しました．第2章では模倣学習とVLAを解説し，第3章では手持ちのPCとGoogle Colabでロボットアームを動かす方法を紹介しました．',
+    source: '目次（155〜174ページ）',
+    url: 'https://interface.cqpub.co.jp/magazine/202611/',
+    post: '2103476321481531670',
+  },
+  {
+    type: '開発協力',
+    date: '2024-11',
+    period: '2024年11月〜現在',
+    title: 'Palmimo（旧Mi-Mo）',
+    description: '株式会社Jizaiの汎用AIロボット「Palmimo」の開発のお手伝い',
+    source: 'Jizaiの製品紹介',
+    url: 'https://jizai.ai/services/palmimo/',
+    post: '1869709630550806893',
+  },
+];
+---
+<BaseLayout title="Contributions" description="CQ出版『Interface』でのフィジカルAIの記事執筆と，Jizaiの汎用AIロボットPalmimo（旧Mi-Mo）の開発協力を紹介します．">
+  <div class="max-w-wide mx-auto px-5 md:px-10 py-10 md:py-16">
+    <header class="flex flex-wrap items-baseline gap-x-6 gap-y-1 border-b border-ink-900 pb-4">
+      <h1 class="font-mono text-[clamp(2rem,10vw,2.5rem)] md:text-4xl tracking-[-0.05em]">Contributions</h1>
+      <p class="sm:ml-auto text-ink-500">執筆・開発協力</p>
+    </header>
+    <div class="grid lg:grid-cols-2 gap-10 lg:gap-x-14 lg:gap-y-0 mt-7 md:mt-10">
+      {contributions.map(item => {
+        const post = `https://x.com/eternalfriend17/status/${item.post}`;
+        return (
+          <article class="min-w-0">
+            <span class="text-sm text-accent-500 font-bold">{item.type}</span>
+            <h2 class="mt-2 text-xl sm:text-2xl tracking-tightish">{item.title}</h2>
+            <time class="block mt-1 text-[1.125rem] font-semibold text-ink-700 tabular-nums" datetime={item.date}>{item.period}</time>
+            <p class="mt-3 leading-relaxed">{item.description}</p>
+            <div class="flex flex-wrap items-center justify-between gap-x-3 mt-2 text-sm text-accent-500">
+              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.source} ↗</a>
+              <a href={post} target="_blank" rel="noopener noreferrer" aria-label={`${item.title}の投稿をXで見る`}>Xで見る ↗</a>
+            </div>
+            <blockquote class="twitter-tweet" data-lang="ja" data-dnt="true" data-conversation="none" data-align="center">
+              <a href={post}>{item.title}についての投稿</a>
+            </blockquote>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>
+
+<script is:inline async src="https://platform.twitter.com/widgets.js"></script>
+
+<style>
+  article a {display:inline-flex;align-items:center;min-height:44px}
+  @media (min-width:1024px) {
+    article {display:grid;grid-template-rows:subgrid;grid-row:span 6}
+  }
+</style>

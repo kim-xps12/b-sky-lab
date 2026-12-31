@@ -10,6 +10,7 @@ export const GET: APIRoute = async ({ site }) => {
   const paths = [
     '/',
     '/portfolio.html',
+    '/contributions.html',
     '/blog.html',
     '/about.html',
     ...portfolio.map((item) => `/portfolio/${item.id.replace(/\.md$/, '')}.html`),
