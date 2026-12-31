@@ -20,5 +20,5 @@ dist/
 # macOS
 .DS_Store
 
-# slide pptx 抽出の中間成果物（pptx から再生成可能）
-slide/.extracted/
+# ローカル保管のスライド元資料と抽出物
+/slide/
