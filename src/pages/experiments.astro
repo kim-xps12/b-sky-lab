@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ExperimentGrid from '../components/ExperimentGrid.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<BaseLayout title="Experiments" description="ロボットの制御，センサーの動作確認，自作基板の試作など，B-SKY Lab の技術実験を紹介します．">
+  <div class="max-w-wide mx-auto px-5 md:px-10 pt-9 md:pt-14 pb-16">
+    <a class="inline-flex min-h-11 items-center text-accent-500 font-mono text-sm" href={`${base}/#experiments`}>← B-SKY Lab</a>
+    <header class="flex flex-wrap items-baseline gap-3 border-b border-ink-900 pb-4 mb-6">
+      <h1 class="font-mono text-3xl md:text-4xl tracking-[-0.05em]">Experiments</h1>
+      <span class="ml-auto text-ink-500 text-sm">技術実験</span>
+    </header>
+    <ExperimentGrid />
+  </div>
+</BaseLayout>
