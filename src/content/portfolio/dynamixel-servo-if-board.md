@@ -75,11 +75,11 @@ ROBOTIS 社の DYNAMIXEL TTL シリアルサーボ（XL330 系など Protocol 2.
 - **BOM は秋月・千石・スイッチサイエンスで完結**: 主要部品はすべて国内通販で入手でき，README の BOM 表に購入リンクをまとめた．個人・教育機関レベルでも再現性が高い
 - **フットプリント運用の注意**: `HY2.0-4P.kicad_mod` はリポジトリ直下に同梱している．自分のライブラリ（作者はグローバルライブラリに登録）へインポートしてから KiCad プロジェクトを開くとフットプリントの欠落なく展開できる
 
-![KiCad 回路図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/02_schematic.jpg)
+![KiCad 回路図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/02_schematic.webp)
 
-![外形寸法（単位: mm）](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/05_size.jpg)
+![外形寸法（単位: mm）](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/05_size.webp)
 
-![KiCad パターン図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/03_pattern.jpg)
+![KiCad パターン図](/b-sky-lab/images/portfolio/dynamixel-servo-if-board/03_pattern.webp)
 
 ## 実際の動作の様子
 

@@ -28,7 +28,8 @@ order: 2
 
 ## 概要
 
-BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は，ししかわ氏（[@meganetaaan](https://github.com/meganetaaan)）のすーぱーかわいいオープンソースロボット [ｽﾀｯｸﾁｬﾝ](https://github.com/meganetaaan/stack-chan) の派生開発として制作した，M5Stack Core2 と DYNAMIXEL XL330，単 4 乾電池 3 本で動く対向二輪型の倒立振子ロボットです．「制御が専門であるにもかかわらず自分で倒立振子を作ったことがなかった」という反省をきっかけに，**「制御工学を実機で手軽に学べる教材」** を目指してメカ・エレキ・制御・ソフトをフルスクラッチで開発しました．大輪の花を象ったｽﾀｯｸﾁｬﾝ風の顔（大輪の花 face）が特徴で，成果物一式を MIT ライセンスで公開し，Open Source Robot (OSR) を実践しています．開発の動機・コンセプト・制御方式・OSS 公開の意図は，ACCESS Advent Calendar 2024 寄稿の Qiita 記事「[対向二輪の倒立振子型ｽﾀｯｸﾁｬﾝ[ﾀｲﾘﾝﾁｬﾝ]を作った話](https://qiita.com/B-SKY-Lab/items/dd0fac56acc10b8f6887)」にもまとめているので，本ページと併せて参照いただくと理解が深まります．
+BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は，ししかわ氏（[@meganetaaan](https://github.com/meganetaaan)）のすーぱーかわいいオープンソースロボット [ｽﾀｯｸﾁｬﾝ](https://github.com/meganetaaan/stack-chan) の派生開発として制作した倒立振子です．
+M5Stack Core2 と DYNAMIXEL XL330，単4乾電池x3本で動く対向二輪型の倒立振子に仕上げました．「制御が専門であるにもかかわらず自分で倒立振子を作ったことがなかった」という反省をきっかけに，**「制御工学を実機で手軽に学べる教材」** を目指してメカ・エレキ・制御・ソフトをフルスクラッチで開発しました．大輪の花を象ったｽﾀｯｸﾁｬﾝ風の顔（大輪の花 face）が特徴で，成果物一式を MIT ライセンスで公開し，Open Source Robot (OSR) を実践しています．開発の動機・コンセプト・制御方式・OSS 公開の意図は，ACCESS Advent Calendar 2024 寄稿の Qiita 記事「[対向二輪の倒立振子型ｽﾀｯｸﾁｬﾝ[ﾀｲﾘﾝﾁｬﾝ]を作った話](https://qiita.com/B-SKY-Lab/items/dd0fac56acc10b8f6887)」にもまとめているので，本ページと併せて参照いただくと理解が深まります．
 
 ![BSL-Balancer 機体全景](/b-sky-lab/images/portfolio/bsl-balancer/01_overview.jpg)
 
@@ -69,9 +70,9 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は，ししかわ氏（[@meganeta
 - **KiCad で IF 基板を自作**: DYNAMIXEL の半二重 UART を M5Stack の GROVE 1 本で扱えるよう，指令送信とフィードバック（FB）受信を両立させた IF 基板を設計．MAX3485 をベースに独自回路で実装し，指令値と FB 値を 1 本のシリアルラインでやり取りする
 - **M5Stack 画面を調整パネルに流用**: 通常はスタックチャン顔を表示し，ボタン操作でゲイン調整画面に切り替えることで，Ref / Kp / Ki / Kd を画面上でその場で調整できる．教材として「ゲインを触って挙動がどう変わるか」を即座に体感できる
 
-![Fusion 360 によるメカ分解 CAD](/b-sky-lab/images/portfolio/bsl-balancer/02_mech_cad.jpg)
+![Fusion 360 によるメカ分解 CAD](/b-sky-lab/images/portfolio/bsl-balancer/02_mech_cad.webp)
 
-![KiCad による IF 基板の回路図](/b-sky-lab/images/portfolio/bsl-balancer/03_pcb_schematic.jpg)
+![KiCad による IF 基板の回路図](/b-sky-lab/images/portfolio/bsl-balancer/03_pcb_schematic.webp)
 
 - **PID 制御 + カルマンフィルタ**: 出力 y を「倒立振子胴体の現在角度」，目標値 r を「胴体を直立に保つ角度」として PID 制御を構成．角度推定は M5Stack Core2 内蔵 MPU6886 の加速度・ジャイロの計測値をカルマンフィルタで融合している
 - **RTOS × マルチコアで制御周期を担保**: FreeRTOS の `vTaskDelayUntil` で一定周期の制御ループを実現し，画面描画タスク（uiLoopTask）と制御計算タスク（controlLoopTask）を `xTaskCreatePinnedToCore` で別コアに割り当て．GUI が制御周期を乱さない構造とした
@@ -79,7 +80,7 @@ BSL-Balancer（愛称 ﾀｲﾘﾝﾁｬﾝ）は，ししかわ氏（[@meganeta
 
 ![M5Stack 画面上のゲイン調整パネル](/b-sky-lab/images/portfolio/bsl-balancer/04_ui_gain_panel.jpg)
 
-![FreeRTOS による制御ループのコード](/b-sky-lab/images/portfolio/bsl-balancer/05_rtos_code.jpg)
+![FreeRTOS による制御ループのコード](/b-sky-lab/images/portfolio/bsl-balancer/05_rtos_code.webp)
 
 ## 開発の経緯
 

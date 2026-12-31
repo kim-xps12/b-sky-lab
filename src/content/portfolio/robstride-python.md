@@ -29,7 +29,9 @@ order: 2
 
 RobStride 社の QDD（Quasi Direct Drive）BLDC モータ RS02 系を，Ubuntu + SocketCAN 経由で Python から制御するための自作ライブラリです．公式の [RobStride ROS Bridge（C++）](https://github.com/RobStride/robstride_actuator_bridge) を参照しつつ Python へ移植し，`ROBSTRIDE_00` 〜 `ROBSTRIDE_06` の型違いを `ActuatorType` enum で吸収．運控（運動制御・MIT 方式）／位置 PP ／速度／電流／CSP の 5 種の制御指令と，ゼロ点設定・ID / Baudrate 変更・スキャン用のユーティリティを `examples/` に 10 本揃え，`uv sync` → `uv run examples/...` でそのまま試せる構成で MIT ライセンスのもと公開しています．
 
-![ライブラリの全体構成．Python アプリケーションから SocketCAN を介して RobStride モータを制御するまでの層構造](/b-sky-lab/images/portfolio/robstride-python/01_architecture.jpg)
+移植元の ROS 2 パッケージでは，制御ノードから SocketCAN を介してモータに指令を送ります．
+
+![移植元の ROS 2 ノードから Linux カーネルの SocketCAN を経由してモータに至る構成図](/b-sky-lab/images/portfolio/robstride-python/01_architecture.webp)
 
 ## 推しポイント
 
@@ -69,9 +71,9 @@ RobStride 社の QDD（Quasi Direct Drive）BLDC モータ RS02 系を，Ubuntu 
 - **サンプル＝CLI ツール化**: `scan_motors.py --start 0x7F --end 0x7F` で ping，`set_motor_id.py --current-id 127 --new-id 1 --save` で ID 変更，`move_to_zero_mit_plot.py` で指令値と実測値をリアルタイムプロット．ライブラリのショーケース兼セットアップユーティリティとして機能する
 - **`uv` によるモダンな依存管理**: `uv sync` → `uv run` で仮想環境を意識せず即実行．`pyproject.toml` + `uv.lock` による再現性と，`ruff` / `mypy` 等の開発ツールの一括管理を両立
 
-![RobStrideMotor クラスと MotorFeedback / ActuatorType / ControlMode 等の関係図](/b-sky-lab/images/portfolio/robstride-python/02_class_diagram.jpg)
+![移植元の C++ 実装における MotorControlSample，RobStrideMotor，ActuatorType の関係図](/b-sky-lab/images/portfolio/robstride-python/02_class_diagram.webp)
 
-![RobStride 独自プロトコルにおける CAN 29-bit 拡張フレームのフィールド割付](/b-sky-lab/images/portfolio/robstride-python/04_can_protocol.jpg)
+![RobStride 独自プロトコルにおける CAN 29-bit 拡張フレームのフィールド割付](/b-sky-lab/images/portfolio/robstride-python/04_can_protocol.webp)
 
 ## 実機デモ
 

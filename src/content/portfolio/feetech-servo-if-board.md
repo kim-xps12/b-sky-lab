@@ -72,7 +72,7 @@ Feetech STS シリーズのシリアルサーボを M5Stack から操作する�
 - **秋月・千石で揃う BOM**: 主要部品は秋月電子と千石電商の通販品に統一し，BOM 表に購入リンクを並べた．手配しやすさを優先したため，研究室や個人でも再現性が高い
 - **データシート準拠のリファレンス回路**: 回路は秋月電子で公開されている Feetech digital servo 用 IF 基板の回路図をリファレンスとし，変更点と削除点を GitHub README に明記している
 
-![KiCad 回路図](/b-sky-lab/images/portfolio/feetech-servo-if-board/03_schematics.jpg)
+![KiCad 回路図](/b-sky-lab/images/portfolio/feetech-servo-if-board/03_schematics.webp)
 
 ![組み立て前の生基板](/b-sky-lab/images/portfolio/feetech-servo-if-board/02_raw.jpg)
 

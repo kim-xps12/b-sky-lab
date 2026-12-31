@@ -64,11 +64,11 @@ M5Stack から Feetech の TTL シリアルバスサーボを動かすための�
 - **電圧変動の抑制**: 電源コネクタの隣に 100 µF・35 V の電解コンデンサを置き，サーボの電流が急に変化したときの電圧低下を抑える
 - **ピンの並びの統一**: 6 個のサーボ用コネクタは，表から見て左から GND，V+，SIG の順にそろえ，ピン名を基板上に印刷している
 
-![回路図](/b-sky-lab/images/portfolio/feetech-ttl-servo-if-board/02_schematic.jpg)
+![回路図](/b-sky-lab/images/portfolio/feetech-ttl-servo-if-board/02_schematic.webp)
 
-![表面のパターン図](/b-sky-lab/images/portfolio/feetech-ttl-servo-if-board/04_pattern_front.jpg)
+![表面のパターン図](/b-sky-lab/images/portfolio/feetech-ttl-servo-if-board/04_pattern_front.webp)
 
-![外形と取付穴の寸法図](/b-sky-lab/images/portfolio/feetech-ttl-servo-if-board/03_dimensions.jpg)
+![外形と取付穴の寸法図](/b-sky-lab/images/portfolio/feetech-ttl-servo-if-board/03_dimensions.webp)
 
 ## 使用上の注意
 

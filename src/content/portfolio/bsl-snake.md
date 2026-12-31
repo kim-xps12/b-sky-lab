@@ -68,28 +68,28 @@ BSL-Snake（愛称 ｽﾈｰｸﾁｬﾝ）は，ヨー 7 軸・ピッチ 6 軸�
 
 ヘビ型ロボットが車輪を能動駆動せずに前進できる根拠は，ヘビの体表が持つ**摩擦の異方性**（体軸方向には滑りやすく，体軸と直交する方向には滑りにくい）にある．イメージとしてはスケートの滑走を全身で行う動きで，滑らない箇所（赤）で踏ん張り，滑る箇所（緑）で体を支えるサイクルを繰り返すことで，全体が前進する．以下の歩容や制御は全てこの摩擦異方性を前提に組み立てている．
 
-![摩擦の異方性とスケートの滑走イメージ（自作概念図．赤＝踏ん張る，緑＝滑る）](/b-sky-lab/images/portfolio/bsl-snake/09_skate_anisotropy.jpg)
+![摩擦の異方性とスケートの滑走イメージ（自作概念図．赤＝踏ん張る，緑＝滑る）](/b-sky-lab/images/portfolio/bsl-snake/09_skate_anisotropy.webp)
 
 - **Serpenoid Curve**: 生き物のヘビの滑走形状を定式化した曲線で，体軸に沿って曲率が正弦波状に変化する．各ヨー関節の角度を位相差付きの正弦波で揺らし，体表の摩擦異方性で前進する
 - **Sinus-Lifting**: Serpenoid Curve に加えてピッチ関節も正弦波で揺らし，体の一部を浮かせて推進力を生む接地点に体重を集中させる
 - **シフト制御・捻転制御**: 形状フィッティングの開始位置を体軸上で移動させる「シフト制御」と，初期ねじれ角度を徐々に変化させる「捻転制御」を組み合わせ，円弧軌道や転がり動作を実現する
 - **Standalone と Micro-ROS の 2 系統アーキテクチャ**: 関節角度の計算と Feetech サーボへの角度指令を M5Stack Core2 単体で完結させる Standalone 動作と，PC 側 ROS 2 ノードで計算して Wi-Fi 経由で M5Stack に送信する Micro-ROS 連携の 2 系統を用途で切り替えられる．通信品質を QoS で制御できる ROS 2 を採用したのは，PC 連携時にダンス等のリアルタイム性を担保するため
 
-![Fusion 360 によるサーボ連結 CAD（90 度ずつ回した交互配置）](/b-sky-lab/images/portfolio/bsl-snake/03_assy_cad.jpg)
+![Fusion 360 によるサーボ連結 CAD（90 度ずつ回した交互配置）](/b-sky-lab/images/portfolio/bsl-snake/03_assy_cad.webp)
 
-![サーボ連結アングル単体（4 辺で覆って折り曲げ負荷を部材で受ける）](/b-sky-lab/images/portfolio/bsl-snake/04_servo_bracket_cad.jpg)
+![サーボ連結アングル単体（4 辺で覆って折り曲げ負荷を部材で受ける）](/b-sky-lab/images/portfolio/bsl-snake/04_servo_bracket_cad.webp)
 
 - **ｽﾀｯｸﾁｬﾝ基板派生のシリアルサーボ制御基板**: Stack-Chan 基板（[m5-pantilt](https://github.com/meganetaaan/stack-chan/tree/dev/v1.0/schematics/m5-pantilt)）の KiCad データを改造して RS485 ドライバを統合した独自基板を立ち上げ．M5Stack Core2 の背面にコンパクトに収まり，副産物として LCD に「舌ペロ face」を表示してｽﾀｯｸﾁｬﾝ系列入りした
 - **半二重 RS485 変換基板の手ハンダ試作**: ｽﾀｯｸﾁｬﾝ基板派生版に至る前段として，Feetech 純正の変換基板が大きすぎる課題を解消するため pcbe で配線を引き，M5 Proto Module 上に手ハンダで実装した試作版を製作（後に独立成果物として[Feetech サーボ用 IF 基板](/b-sky-lab/portfolio/feetech-servo-if-board.html)へ発展）
 
-![Feetech 純正変換基板（左）から M5Stack 背面実装の自作 RS485 ドライバ（右）への置換](/b-sky-lab/images/portfolio/bsl-snake/10_board_replacement.jpg)
+![Feetech 純正変換基板（左）から M5Stack 背面実装の自作 RS485 ドライバ（右）への置換](/b-sky-lab/images/portfolio/bsl-snake/10_board_replacement.webp)
 
 - **受動輪のベアリング保持と片手着脱**: 受動輪の車軸はピッチ関節の軸と同軸に配置し，フランジ付ベアリング F684ZZ でホイールを両側から挟み込む．M5Stack マウントは段差を半周分削ってスライド着脱可能とし，はめ込み式で起こりがちな取り外しにくさを回避
 - **家庭用 3D プリンタでの異方性対策**: 皿ザグリを避け，積層を剥がす方向に負荷をかけない配置・厚みを確保した．また，サーボホーンを嵌め込む部材は 4 辺全てで折り曲げ負荷を受ける形状にし，組立を片手で完結できるよう設計している
 
-![受動輪・ベアリング・タイヤ固定の分解 CAD](/b-sky-lab/images/portfolio/bsl-snake/05_wheel_assy_cad.jpg)
+![受動輪・ベアリング・タイヤ固定の分解 CAD](/b-sky-lab/images/portfolio/bsl-snake/05_wheel_assy_cad.webp)
 
-![M5Stack Core2 マウントアングルの CAD](/b-sky-lab/images/portfolio/bsl-snake/06_m5_mount_cad.jpg)
+![M5Stack Core2 マウントアングルの CAD](/b-sky-lab/images/portfolio/bsl-snake/06_m5_mount_cad.webp)
 
 ![pcbe 設計＋手ハンダ実装の半二重 RS485 ドライバ試作版](/b-sky-lab/images/portfolio/bsl-snake/07_rs485_proto.jpg)
 
