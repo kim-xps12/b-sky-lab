@@ -20,7 +20,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
         </div>
         <div class="col-span-8 md:col-span-9">
           <h3 class="font-sans font-bold text-lg text-ink-900">{title}</h3>
-          <p class="font-sans text-base text-ink-500 mt-2">{description}</p>
+          <p class="font-sans text-base text-ink-500 mt-2 whitespace-pre-line">{description}</p>
           {link && (
             <a
               href={`${base}${link.href}`}
