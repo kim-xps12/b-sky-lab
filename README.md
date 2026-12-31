@@ -21,9 +21,16 @@ npm run dev
 ## 本番ビルド・プレビュー
 
 ```bash
-npm run build      # dist/ に静的ファイルを生成
+npx playwright install --with-deps --only-shell chromium  # 初回とPlaywright更新時
+npm run build      # dist/ に静的ファイルとトップの共有画像を生成
 npm run preview    # dist/ をローカル配信して確認
 ```
+
+### トップの共有画像
+
+`npm run build` はAstroのビルド後に[共有画像生成スクリプト](scripts/generate-home-preview.mjs)を実行します．`npm test` とGitHub Actionsでも同じ処理が走ります．初回のテスト前にも上記のChromiumのセットアップが必要です．
+
+[トップの紹介文](src/components/Hero.astro)や[コラージュ](src/components/HeroCollage.astro)を変更すると，次のビルドで1200×630pxのJPEGが `dist/images/home-preview-<ハッシュ>.jpg` に生成されます．画像の内容に応じてトップの `og:image` と `twitter:image` のURLが変わります．撮影用のスタイルとフォントは共有画像にだけ適用されます．確認には `npm run preview` を使います．
 
 ## テスト
 

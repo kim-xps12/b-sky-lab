@@ -9,7 +9,7 @@ import ScrollToTop from '../components/ScrollToTop.astro';
 interface Props {
   title?: string;
   description?: string;
-  ogImage?: string | { image: ImageMetadata; alt: string };
+  ogImage?: string | { image: Pick<ImageMetadata, 'src' | 'width' | 'height'>; alt: string };
   ogType?: 'website' | 'article';
 }
 

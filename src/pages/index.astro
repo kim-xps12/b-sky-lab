@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
-import homePreview from '../assets/home-preview.jpg';
 import ExperimentGrid from '../components/ExperimentGrid.astro';
 import PortfolioCard from '../components/PortfolioCard.astro';
 import SnsLinks from '../components/SnsLinks.astro';
@@ -27,9 +26,14 @@ const portfolioItems = categoryOrder.flatMap((cat) => {
   const item = sortedPortfolio.find((i) => i.data.category === cat);
   return item ? [item] : [];
 });
+
+const homePreview = {
+  image: { src: `${base}/images/home-preview.jpg`, width: 1200, height: 630 },
+  alt: 'B-SKY Labの紹介とロボット作品のコラージュ',
+};
 ---
 
-<BaseLayout ogImage={{ image: homePreview, alt: 'B-SKY Lab「可愛く動く機械が好きです」二脚ロボット2体，ヘビ型ロボット，倒立振子ロボットのコラージュ' }}>
+<BaseLayout ogImage={import.meta.env.PROD ? homePreview : undefined}>
   <Hero />
 
   <!-- NO. 01 / PORTFOLIO -->
