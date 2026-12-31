@@ -3,6 +3,11 @@ title: "二脚ロボット BSL-Droid [青舶/AOBA]"
 titleEn: "Bipedal Robot BSL-Droid / AOBA"
 description: "Disney Research の二脚キャラクタロボットを参考に，メカ・エレキ・制御をゼロから構築する完全オープンソースの二脚ロボット．両脚 BLDC QDD × 5 軸の高出力構成で「かわいさ」と本格的な運動性能を両立させる挑戦．"
 descriptionEn: "An all-open-source bipedal robot inspired by Disney Research's bipedal character, built from scratch in mechanics, electronics, and control. Targets both kawaii presence and serious mobility with BLDC × 5 axes per leg in a QDD configuration."
+highlights:
+  関節: "両脚 10 軸"
+  モーター: "RobStride RS02"
+  計算機: "Jetson Orin Nano Super"
+  駆動系電源: "DC 36 V"
 category: robot
 card:
   title: "二脚ロボット BSL-Droid"

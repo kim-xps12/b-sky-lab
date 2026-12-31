@@ -3,6 +3,11 @@ title: "RobStride QDD BLDC 用 Python 制御ライブラリ robstride-python"
 titleEn: "robstride-python"
 description: "RobStride 社の QDD BLDC モータを Ubuntu + SocketCAN から Python で制御するためのライブラリ．運控（運動制御・MIT 方式）／PP／速度／電流／CSP の 5 種の制御モードとゼロ点設定に対応し，MIT ライセンスで公開．"
 descriptionEn: "A Python library for driving RobStride QDD BLDC motors from Ubuntu via SocketCAN. Supports six control modes including MIT-style joint control (Mode 0) and profile position, released under MIT."
+highlights:
+  対応OS: "Ubuntu 24.04"
+  実行環境: "Python 3.11 以上"
+  通信: "SocketCAN"
+  ビットレート: "1 Mbps"
 category: software
 card:
   title: "robstride-python"

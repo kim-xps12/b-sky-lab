@@ -4,129 +4,513 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
   const items = await getCollection('portfolio');
-  return items.map((item) => ({
-    params: { slug: item.id.replace(/\.md$/, '') },
-    props: { item },
-  }));
+  return items.map(item => {
+    const refs = item.data.links?.map(link => link.url) ?? [];
+    const related = items.filter(other =>
+      other.slug !== item.slug && refs.some(url => url.endsWith('/portfolio/' + other.slug + '.html'))
+    );
+    return { params: { slug: item.slug }, props: { item, related } };
+  });
 }
 
-const { item } = Astro.props;
-const { Content } = await item.render();
-const { title, titleEn, description, thumbnail, date, tags, links, category, order } = item.data;
-
+const { item, related } = Astro.props;
+const { Content, headings } = await item.render();
+const { title, titleEn, description, thumbnail, date, tags, links, category, card, highlights, cover } = item.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
-const y = date.getFullYear();
-const m = String(date.getMonth() + 1).padStart(2, '0');
-const d = String(date.getDate()).padStart(2, '0');
-const formattedDate = `${y}.${m}.${d}`;
-
-const categoryLabels: Record<string, string> = {
-  robot: 'ROBOT',
-  board: 'BOARD',
-  gadget: 'GADGET',
-  software: 'SOFTWARE',
-};
-const categoryLabel = categoryLabels[category] ?? category.toUpperCase();
-
-const noLabel = order !== undefined ? String(order).padStart(2, '0') : '—';
+const sections = headings.filter(heading => heading.depth === 2);
+const resources = (links ?? []).filter(link =>
+  !related.some(other => link.url === `${base}/portfolio/${other.slug}.html`)
+);
+const day = date.toISOString().slice(0, 10);
+const spin = item.slug === 'bsl-droidu';
 ---
-
 <BaseLayout title={title} description={description} ogImage={thumbnail} ogType="article">
-  <article class="max-w-prose mx-auto px-6 md:px-10 py-12 md:py-20">
-    <!-- Back link -->
-    <p class="mb-10">
-      <a
-        href={`${base}/portfolio.html`}
-        class="font-mono text-xs uppercase tracking-mono text-ink-500 no-underline hover:text-accent-500 hover:no-underline"
-      >
-        ← PORTFOLIO
-      </a>
-    </p>
-
-    <!-- Page heading (§5.14) -->
-    <header>
-      <div class="flex items-baseline justify-between">
-        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">NO.&nbsp;{noLabel}</p>
-        <p class="font-mono text-xs uppercase tracking-mono text-ink-500">[{categoryLabel}]</p>
+  <article class="project max-w-wide mx-auto px-5 md:px-10">
+    <div class="trail">
+      <a href={`${base}/portfolio.html#${category}`}>← Portfolio</a>
+      <span>{category}</span>
+      <time datetime={day}>{day.replaceAll('-', '.')}</time>
+    </div>
+    <header class="lead">
+      <div class="intro-copy">
+        <h1 class:list={{robot: category === "robot"}}>{title}</h1>
+        <p class="english">{titleEn}</p>
+        <p class="summary">{card?.description ?? description}</p>
+        {resources.length > 0 && (
+          <nav class="resources" aria-label="関連資料">
+            {resources.map(({label, url}) => (
+              <a href={url} target={url.startsWith('http') ? '_blank' : undefined}
+                 rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                {label.replace('BSL-DroidU｜', '')}
+                <span aria-hidden="true">{url.startsWith('http') ? '↗' : '→'}</span>
+              </a>
+            ))}
+          </nav>
+        )}
       </div>
-      <h1 class="mt-3 font-sans font-bold text-3xl md:text-4xl text-ink-900 tracking-tightish">
-        {title}
-      </h1>
-      <p class="mt-2 font-mono text-xs uppercase tracking-mono text-ink-500">{titleEn}</p>
-      <div class="mt-4 border-b-2 border-ink-900"></div>
+      <div class:list={['visual', {spin}]}>
+        {spin ? (
+          <>
+            <img id="turntable" src={`${base}/images/hero/droidu/0.webp`} width="960" height="960"
+              alt="BSL-DroidU" role="slider" tabindex="0" aria-label="BSL-DroidU の表示角度"
+              aria-valuemin="0" aria-valuemax="350" aria-valuenow="0" aria-valuetext="0度"
+              fetchpriority="high" draggable="false" />
+            <button type="button" aria-label="30° 回転">↻ 30° 回転</button>
+            <span>左右にドラッグ</span>
+          </>
+        ) : (
+          <img src={cover?.src ?? card?.image ?? thumbnail} alt={cover?.alt ?? title} fetchpriority="high" loading="eager" data-zoomable />
+        )}
+      </div>
     </header>
-
-    <!-- Main visual -->
-    <div class="mt-10 aspect-[16/9] border border-ink-900 overflow-hidden bg-paper-100">
-      <img
-        src={thumbnail}
-        alt={title}
-        class="w-full h-full object-cover"
-        loading="eager"
-        fetchpriority="high"
-        data-zoomable
-      />
+    {highlights && (
+      <dl class="spec">
+        {Object.entries(highlights).map(([label, value]) => (
+          <div><dt>{label}</dt><dd>{value}</dd></div>
+        ))}
+      </dl>
+    )}
+    <div class="reading">
+      {sections.length > 2 && (
+        <nav class="outline-nav" aria-label="記事の目次">
+          <h2>目次</h2>
+          {sections.map(({slug, text}, i) => (
+            <a href={`#${slug}`}><span>{String(i + 1).padStart(2, '0')}</span>{text}</a>
+          ))}
+        </nav>
+      )}
+      <div class="prose prose-bsl"><Content /></div>
     </div>
-
-    <!-- Meta block -->
-    <dl class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-6 font-mono text-xs uppercase tracking-mono border-t border-b border-rule-soft py-6">
-      <div>
-        <dt class="text-ink-500">DATE</dt>
-        <dd class="mt-2 text-ink-900">{formattedDate}</dd>
-      </div>
-      <div>
-        <dt class="text-ink-500">CATEGORY</dt>
-        <dd class="mt-2 text-ink-900">[{categoryLabel}]</dd>
-      </div>
-      <div>
-        <dt class="text-ink-500">TAGS</dt>
-        <dd class="mt-2 text-ink-900 leading-relaxed break-words">
-          {(tags ?? []).length > 0
-            ? (tags ?? []).map((t, idx) => (
-                <>
-                  {idx > 0 && <span class="text-ink-300">&nbsp;·&nbsp;</span>}
-                  <span>#{t}</span>
-                </>
-              ))
-            : <span class="text-ink-500">—</span>}
-        </dd>
-      </div>
-      <div>
-        <dt class="text-ink-500">LINKS</dt>
-        <dd class="mt-2 text-ink-900 leading-relaxed break-words">
-          {links && links.length > 0
-            ? links.map(({ label, url }, idx) => (
-                <>
-                  {idx > 0 && <span class="text-ink-300">&nbsp;·&nbsp;</span>}
-                  <a
-                    href={url}
-                    target={url.startsWith('http') ? '_blank' : undefined}
-                    rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                    class="text-accent-500 no-underline hover:underline hover:text-accent-700"
-                  >
-                    {label}{url.startsWith('http') && <span aria-hidden="true">&nbsp;↗</span>}
-                  </a>
-                </>
-              ))
-            : <span class="text-ink-500">—</span>}
-        </dd>
-      </div>
-    </dl>
-
-    <!-- Body -->
-    <div class="prose prose-bsl mt-12">
-      <Content />
-    </div>
+    <p class="tags">{tags?.join('　/　')}</p>
+    {related.length > 0 && (
+      <section class="related">
+        <h2>関連作品</h2>
+        <div>
+          {related.map(({slug, data}) => (
+            <a href={`${base}/portfolio/${slug}.html`}>
+              <img src={data.card?.image ?? data.thumbnail} alt="" loading="lazy" />
+              {data.card?.title ?? data.title} →
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+    <a class="back" href={`${base}/portfolio.html`}>← 作品一覧へ</a>
   </article>
-  <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
 
+  <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
   <script>
+    import '../../scripts/turntable';
     import mediumZoom from 'medium-zoom';
-    mediumZoom('.prose img, [data-zoomable]', {
-      background: '#0c0c0c',
-      margin: 24,
-      scrollOffset: 40,
+    const zoom = mediumZoom('.prose img, [data-zoomable]', {
+      background: '#0c0c0c', margin: 24, scrollOffset: 40,
+    });
+    zoom.getImages().forEach(image => {
+      image.tabIndex = 0;
+      image.setAttribute('role', 'button');
+      image.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          zoom.toggle({target:image});
+        }
+      });
     });
   </script>
 </BaseLayout>
+<style>
+  .project {
+    --line: theme('colors.rule.soft');
+    --blue: theme('colors.accent.500');
+    --mono: theme('fontFamily.mono');
+    padding-bottom: 56px;
+    overflow-wrap: anywhere;
+  }
+  .trail,
+  .tags,
+  .english {
+    font: 400 13px/1.7 var(--mono);
+    color: theme('colors.ink.500');
+  }
+  .trail {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 0;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--line);
+  }
+  .trail span {
+    text-transform: uppercase;
+    border-left: 1px solid var(--line);
+    padding-left: 20px;
+    letter-spacing: 0.1em;
+  }
+  time {
+    margin-left: auto;
+  }
+  a,
+  button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(30px, 3vw, 46px);
+    line-height: 1.35;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    word-break: normal;
+  }
+  .english {
+    margin-top: 10px;
+  }
+  .summary {
+    font-size: 17px;
+    line-height: 1.95;
+    margin: 22px 0;
+  }
+  .visual {
+    background: theme('colors.paper.100');
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 0;
+  }
+  .visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    max-height: 450px;
+  }
+  .spin {
+    background-color: theme('colors.accent.50');
+    background-image:
+      linear-gradient(#0b4fad0c 1px, transparent 1px),
+      linear-gradient(90deg, #0b4fad0c 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  #turntable {
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+    aspect-ratio: 1;
+    min-height: 0;
+  }
+  #turntable:active {
+    cursor: grabbing;
+  }
+  .visual button,
+  .visual span {
+    position: absolute;
+    bottom: 4px;
+    font-size: 13px;
+  }
+  .visual button {
+    right: 10px;
+    color: var(--blue);
+    font-weight: 700;
+    padding-inline: 6px;
+  }
+  .visual span {
+    left: 16px;
+    bottom: 16px;
+    color: theme('colors.ink.500');
+  }
+  .resources a {
+    gap: 12px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .resources span {
+    flex: none;
+  }
+  .spec {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px 16px;
+  }
+  dt {
+    font-size: 13px;
+    color: theme('colors.ink.500');
+  }
+  dd {
+    margin-top: 6px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .reading {
+    margin: 54px auto;
+    display: grid;
+    grid-template-columns: 240px minmax(0, 720px);
+    gap: 8%;
+    justify-content: center;
+    align-items: start;
+  }
+  .outline-nav {
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow: auto;
+    padding: 4px;
+  }
+  .outline-nav h2 {
+    font-size: 17px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid;
+  }
+  .outline-nav a {
+    display: flex;
+    gap: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    color: theme('colors.ink.700');
+  }
+  .outline-nav span {
+    color: var(--blue);
+    font: 500 12px var(--mono);
+  }
+  .prose {
+    min-width: 0;
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 1.95;
+  }
+  .prose :global(h2) {
+    font-size: clamp(22px, 2.2vw, 30px);
+    scroll-margin-top: 96px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 12px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(.katex-display) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .prose :global(table) {
+    font-size: 15px;
+    table-layout: fixed;
+    width: 100%;
+    line-height: 1.75;
+  }
+  .prose :global(:is(td, th)) {
+    padding: 12px;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+  .prose :global(tr > :first-child:nth-last-child(2)) {
+    width: 26%;
+    font-weight: 500;
+  }
+  .prose :global(thead) {
+    background: theme('colors.accent.50');
+  }
+  .prose :global(p > img:only-child) {
+    width: auto;
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .prose :global(p:has(> img:first-child + img:last-child)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .prose :global(iframe) {
+    height: auto;
+    aspect-ratio: 16/9;
+  }
+  .tags {
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+  }
+  .related {
+    margin: 48px 0 30px;
+  }
+  .related h2 {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+  .related div {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .related a {
+    gap: 14px;
+    font-weight: 500;
+    font-size: 15px;
+  }
+  .related img {
+    width: 32%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    object-position: top;
+  }
+  .back {
+    margin-top: 16px;
+    font-weight: 500;
+  }
+  @media (max-width: 899px) {
+    .trail {
+      margin-bottom: 22px;
+      padding: 6px 0;
+      gap: 10px;
+      font-size: 12px;
+    }
+    .trail span {
+      padding-left: 10px;
+    }
+    .summary {
+      font-size: 16px;
+      margin: 16px 0;
+    }
+    .spec {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    dd {
+      font-size: 15px;
+    }
+    .reading {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+      margin-block: 36px;
+      align-items: center;
+    }
+    .outline-nav,
+    .prose {
+      width: 100%;
+      max-width: 720px;
+    }
+    .outline-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 18px;
+      position: static;
+      max-height: none;
+    }
+    .outline-nav h2 {
+      grid-column: 1/-1;
+    }
+    .outline-nav a {
+      gap: 6px;
+      font-size: 13px;
+    }
+    .related div {
+      grid-template-columns: 1fr;
+    }
+    .related img {
+      max-width: 120px;
+    }
+    .prose :global(:is(td, th)) {
+      padding: 10px 5px;
+      font-size: 14px;
+    }
+    .visual img {
+      max-height: 350px;
+    }
+    .spin {
+      padding-bottom: 28px;
+    }
+    .visual button {
+      bottom: 0;
+    }
+    .visual span {
+      bottom: 12px;
+    }
+  }
+  @media (max-width: 370px) {
+    .outline-nav {
+      grid-template-columns: 1fr;
+    }
+    h1 {
+      font-size: 26px;
+    }
+  }
+  .prose :global(a) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose :global(a:hover) {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 600px) {
+    .prose :global(tr > :first-child:nth-last-child(2)) {
+      width: 32%;
+    }
+  }
+  .reading > .prose:only-child {
+    grid-column: 1/-1;
+    margin: auto;
+  }
+  h1.robot {
+    word-break: keep-all;
+  }
+  .project :global(:focus-visible) {
+    scroll-margin-block: 100px;
+  }
+  .visual button:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .lead {
+    display: grid;
+    grid-template-columns: 44% 52%;
+    gap: 4%;
+    align-items: center;
+  }
+  .resources {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+  }
+  .resources a {
+    border-bottom: 1px solid var(--blue);
+  }
+  .visual {
+    height: clamp(360px, 33vw, 450px);
+  }
+  .visual img {
+    position: absolute;
+    inset: 0;
+  }
+  .spec {
+    padding: 26px 0;
+    margin-top: 34px;
+    border-block: 1px solid var(--line);
+  }
+  .spec div {
+    border-left: 2px solid var(--blue);
+    padding-left: 14px;
+  }
+  @media (max-width: 899px) {
+    .intro-copy {
+      display: contents;
+    }
+    .lead {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .visual {
+      order: 2;
+      height: clamp(250px, 72vw, 360px);
+      margin-top: 18px;
+    }
+    .summary {
+      order: 3;
+    }
+    .resources {
+      order: 4;
+    }
+    .spec {
+      margin-top: 26px;
+    }
+    .visual.spin img {
+      height: calc(100% - 28px);
+    }
+  }
+</style>

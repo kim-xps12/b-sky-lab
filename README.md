@@ -58,6 +58,16 @@ card:
   image: /b-sky-lab/images/hero/bsl-snake.jpg
 ```
 
+作品詳細の冒頭に主要仕様を表示する場合は，frontmatter の `highlights` に項目名と値を指定します．値は文字列で記述し，PC で 4 列，スマートフォンで 2 列に並べます．省略すると仕様欄は表示されません．
+
+```yaml
+highlights:
+  関節: "両脚 10 軸"
+  歩行学習: "MuJoCo"
+  制御基板: "AtomS3R"
+  歩行検証: "シミュレーション"
+```
+
 ## 作業別の資料
 
 - [AGENTS.md](AGENTS.md) に変更箇所，維持する仕様，完了前の確認をまとめています．

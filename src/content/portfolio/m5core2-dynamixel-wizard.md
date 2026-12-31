@@ -3,6 +3,11 @@ title: "M5Core2 DYNAMIXEL Wizard"
 titleEn: "M5Core2 DYNAMIXEL Wizard"
 description: "M5Core2 のタッチ液晶で DYNAMIXEL サーボの ID / Baudrate を設定・確認できる GUI ツール．ROBOTIS 純正 DYNAMIXEL Wizard 2.0 の中核機能を M5Core2 側で再現し，MIT で公開．"
 descriptionEn: "A touchscreen GUI tool running on M5Core2 that reproduces the core features of ROBOTIS DYNAMIXEL Wizard 2.0 — scanning servos, changing ID / Baudrate, and exercising position / velocity control samples. Released under MIT."
+highlights:
+  対応サーボ: "DYNAMIXEL TTL"
+  マイコン: "M5Stack Core2"
+  開発環境: "PlatformIO・Arduino"
+  操作: "タッチ画面・ボタン"
 category: software
 card:
   title: "M5Core2 DYNAMIXEL Wizard"

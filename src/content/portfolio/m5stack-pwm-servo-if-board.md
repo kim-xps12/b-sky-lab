@@ -3,6 +3,11 @@ title: "M5Stack 用 Grove PWM サーボ IF 基板"
 titleEn: "Grove PWM Servo Interface Board for M5Stack"
 description: "M5Stack の Grove ポートから SG90 等の PWM サーボ 2 軸を直結駆動するミニマルな受動基板．ｽﾀｯｸﾁｬﾝ系キットでも採用，MIT で公開＋ BOOTH で頒布中（未組立キット／組立済の 2 種）．"
 descriptionEn: "A minimal passive board that lets an M5Stack drive two PWM servos (e.g. SG90) directly from its Grove port. Adopted in some stack-chan kits, released under MIT and distributed via BOOTH as both an unassembled kit and a pre-assembled unit."
+highlights:
+  対応サーボ: "SG90 など"
+  信号: "PWM 2 軸"
+  接続: "Grove 4 ピン"
+  設計: "KiCad 7"
 category: board
 card:
   title: "PWM サーボ用基板"

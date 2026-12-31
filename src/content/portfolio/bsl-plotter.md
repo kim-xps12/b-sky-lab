@@ -3,6 +3,11 @@ title: "2 リンクアーム型ペンプロッタ BSL-Plotter"
 titleEn: "Two-Link Pen Plotter BSL-Plotter"
 description: "Feetech STS3215 サーボ 3 個で駆動する 2+1 DoF の平面ペンプロッタ．ROS 2 Jazzy + pixi + URDF で構成し，解析的に解ける逆運動学でホワイトボードにマーカー作図するハンズオン教材．MIT で公開．"
 descriptionEn: "A 2+1 DoF planar pen plotter driven by three Feetech STS3215 serial servos. Built on ROS 2 Jazzy with pixi and URDF, it draws on a whiteboard via a closed-form inverse kinematics solution. A hands-on teaching rig released under MIT."
+highlights:
+  関節: "水平 2 軸・上下 1 軸"
+  サーボ: "Feetech STS3215"
+  IF基板: "Feetech FE-URT-1"
+  描画面: "45 × 60 cm"
 category: robot
 card:
   title: "ペンプロッタ BSL-Plotter"

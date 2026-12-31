@@ -3,6 +3,11 @@ title: "DYNAMIXELサーボ用M5Stack向けIF基板"
 titleEn: "DYNAMIXEL Servo Interface Board for M5Stack"
 description: "DYNAMIXEL TTL 系シリアルサーボ（XL330 ほか Protocol 2.0）を M5Stack の GROVE ポートから 1 本で制御する半二重 UART IF 基板．BSL-Balancer の支援基板として設計し，MIT で公開＋ BOOTH で完成品を頒布中．"
 descriptionEn: "A compact half-duplex UART interface board that lets an M5Stack drive DYNAMIXEL TTL servos (XL330 and other Protocol 2.0 families) over a single GROVE cable. Designed to support BSL-Balancer, released under MIT and distributed as an assembled product via BOOTH."
+highlights:
+  対応サーボ: "DYNAMIXEL TTL"
+  通信: "半二重 UART"
+  接続: "Grove 4 ピン"
+  設計: "KiCad 7"
 category: board
 card:
   title: "DYNAMIXEL 用基板"

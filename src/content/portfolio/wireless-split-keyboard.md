@@ -3,6 +3,11 @@ title: "完全無線型左右分割キーボード"
 titleEn: "Wireless Split Keyboard"
 description: "JIS 配列・ロープロファイル・真っ白デザインの左右分割キーボード．左右間も PC 間も BLE で完全無線．基板・ケース・キーキャップを自設計し ZMK で動かした自作キーボード．"
 descriptionEn: "A JIS-layout low-profile split keyboard with BLE between halves and to the host. Custom PCB, 3D-printed case and keycaps, ZMK firmware."
+highlights:
+  配列: "JIS ベース"
+  キー数: "左 31・右 39"
+  通信: "Bluetooth LE"
+  ファームウェア: "ZMK Firmware"
 category: gadget
 card:
   title: "完全無線型左右分割キーボード"

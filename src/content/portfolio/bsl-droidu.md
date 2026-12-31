@@ -3,6 +3,11 @@ title: "小型二脚ロボット BSL-DroidU"
 titleEn: "BSL-DroidU Miniature Bipedal Robot"
 description: "丸いレンズと四角い画面を両目にした小型二脚ロボット．MuJoCo で前後進・左右の並進と旋回を学習し，AtomS3R で両脚10関節の目標角を計算します．"
 descriptionEn: "A small biped with a round lens and a rectangular display for eyes, trained in MuJoCo to walk and turn in six directions, with joint targets computed on an AtomS3R."
+highlights:
+  関節: "両脚 10 軸"
+  歩行学習: "MuJoCo"
+  制御基板: "AtomS3R"
+  歩行検証: "シミュレーション"
 category: robot
 card:
   title: "小型二脚ロボット BSL-DroidU"
